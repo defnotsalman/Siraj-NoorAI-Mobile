@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import UserMenu from "./Auth/UserMenu";
+import ThemeToggle from "./ThemeToggle";
 import { BookOpen, Sparkles, Brain, Home, BookHeart, Bookmark, Trophy, Clock } from 'lucide-react';
 
 function Navbar() {
@@ -150,6 +151,9 @@ function Navbar() {
             </div>
           )}
         </div>
+
+        {/* Always visible: mobile + desktop, logged in or out */}
+        <ThemeToggle />
 
       </div>
     </nav>
