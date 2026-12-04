@@ -282,7 +282,7 @@ export default function SurahDetails() {
             <button
               type="button"
               onClick={() => handleWordTap(tok.text, quranWord)}
-              className="inline cursor-pointer rounded-lg px-1 -mx-0.5 hover:bg-amber-400/25 active:bg-amber-400/40 transition-colors"
+              className="inline cursor-pointer rounded-lg px-1 -mx-0.5 hover:bg-palm-500/15 active:bg-palm-500/30 transition-colors"
               aria-label={`Word meaning: ${tok.text}`}
             >
               {tajweedOn
@@ -323,23 +323,27 @@ export default function SurahDetails() {
     <div className="max-w-3xl mx-auto px-4 py-8">
       {/* Header */}
       <div className="mb-8">
-        <Link to="/quran" className="inline-flex items-center gap-2 text-slate-400 hover:text-amber-500 transition-colors mb-4">
+        <Link to="/quran" className="inline-flex items-center gap-2 min-h-[44px] text-slate-500 dark:text-slate-400 hover:text-palm-600 dark:hover:text-gold-400 font-semibold transition-colors mb-2">
           <ArrowLeft size={16} /> Back to Index
         </Link>
-        <div className="glass-panel p-6 rounded-3xl text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-amber-500/10 to-transparent"></div>
+        <div className="p-6 md:p-8 rounded-[2rem] text-center relative overflow-hidden bg-gradient-to-br from-palm-800 via-palm-600 to-teal-600 border border-gold-400/40 shadow-lift">
+          <div className="absolute inset-0 pattern-islamic-gold pointer-events-none"></div>
+          <div className="absolute -top-16 -right-16 w-56 h-56 bg-gold-400/20 rounded-full blur-3xl pointer-events-none"></div>
+          <span className="relative z-10 inline-block text-[10px] font-black uppercase tracking-[0.25em] text-gold-300 bg-white/10 border border-gold-400/30 px-3 py-1 rounded-full mb-3">
+            Surah {surah.number}
+          </span>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-2 relative z-10">{surah.englishName}</h1>
-          <p className="text-amber-400 mb-4 relative z-10">{surah.englishNameTranslation} • {surah.revelationType}</p>
-          <h2 className="text-4xl md:text-5xl font-nastaliq text-white opacity-90 relative z-10">{surah.name}</h2>
-          
+          <p className="text-gold-300 font-semibold mb-4 relative z-10">{surah.englishNameTranslation} • {surah.revelationType}</p>
+          <h2 className="text-4xl md:text-5xl font-nastaliq text-white opacity-95 relative z-10 leading-relaxed">{surah.name}</h2>
+
           <div className="flex items-center justify-center gap-4 mt-6 relative z-10 flex-wrap">
             <button
               onClick={handleDownload}
               disabled={isDownloaded || isDownloading}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                isDownloaded ? 'bg-emerald-500/20 text-emerald-400 cursor-default' : 
-                isDownloading ? 'bg-amber-500/20 text-amber-400 cursor-wait' : 
-                'bg-[#141824] text-slate-300 hover:bg-[#1a2035] hover:text-white border border-white/10'
+              className={`flex items-center gap-2 min-h-[44px] px-5 py-2 rounded-full text-sm font-bold transition-all ${
+                isDownloaded ? 'bg-white/20 text-emerald-200 cursor-default border border-white/25' :
+                isDownloading ? 'bg-white/15 text-gold-300 cursor-wait border border-white/25' :
+                'bg-white/15 text-white hover:bg-white/25 border border-white/25 active:scale-95'
               }`}
             >
               {isDownloaded ? (
@@ -355,30 +359,30 @@ export default function SurahDetails() {
       </div>
 
       {/* Recitation Mastery Banner */}
-      <div className="glass-panel p-5 rounded-3xl mb-8 flex flex-col md:flex-row items-center justify-between gap-4 border border-amber-400/20">
+      <div className="card-surface p-5 rounded-[2rem] mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 font-bold shadow-md">
-            <Star className="fill-amber-400" size={24} />
+          <div className="w-12 h-12 rounded-2xl bg-gold-400/15 border border-gold-400/40 flex items-center justify-center text-gold-500 font-bold shadow-soft">
+            <Star className="fill-gold-400 text-gold-500" size={24} />
           </div>
           <div>
-            <h3 className="text-white font-bold text-base flex items-center gap-2">
+            <h3 className="text-palm-950 dark:text-white font-bold text-base flex items-center gap-2">
               Surah Recitation Mastery
-              {masteryPercent === 100 && <span className="text-xs bg-emerald-500/20 text-emerald-400 px-2.5 py-0.5 rounded-full border border-emerald-500/30 font-bold">Complete! 🌟</span>}
+              {masteryPercent === 100 && <span className="text-xs bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-full border border-emerald-500/30 font-bold">Complete! 🌟</span>}
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
               {surahMasteredCount} of {totalAyahsCount} Ayahs Mastered with 100% Recitation Accuracy
             </p>
           </div>
         </div>
 
         <div className="w-full md:w-48">
-          <div className="flex justify-between text-xs font-bold text-amber-400 mb-1">
+          <div className="flex justify-between text-xs font-bold text-gold-600 dark:text-gold-400 mb-1">
             <span>Mastery Progress</span>
             <span>{masteryPercent}%</span>
           </div>
-          <div className="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-white/10">
-            <div 
-              className="bg-gradient-to-r from-amber-400 to-amber-500 h-full rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]" 
+          <div className="w-full bg-palm-900/10 dark:bg-slate-900 h-3 rounded-full overflow-hidden p-0.5 border border-palm-900/10 dark:border-white/10">
+            <div
+              className="bg-gradient-to-r from-gold-400 to-gold-500 h-full rounded-full transition-all duration-500 shadow-gold-glow"
               style={{ width: `${masteryPercent}%` }}
             />
           </div>
@@ -387,24 +391,24 @@ export default function SurahDetails() {
 
       {/* Rules Legend */}
       <div className="mb-8">
-        <button 
+        <button
           onClick={() => setShowLegend(!showLegend)}
-          className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors mx-auto"
+          className="flex items-center gap-2 min-h-[44px] text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-palm-600 dark:hover:text-white transition-colors mx-auto"
         >
           <Info size={16} /> {showLegend ? 'Hide' : 'Show'} Quran Rules Legend
         </button>
         {showLegend && (
-          <div className="glass-panel p-5 rounded-2xl mt-4 animate-fade-in-up">
-            <div className="flex border-b border-white/5 pb-2 mb-4 justify-center gap-6">
-              <button 
-                onClick={() => setLegendTab('tajweed')} 
-                className={`pb-2 text-xs font-semibold uppercase tracking-wider transition-all border-b-2 cursor-pointer ${legendTab === 'tajweed' ? 'text-amber-400 border-amber-400' : 'text-slate-400 border-transparent hover:text-white'}`}
+          <div className="card-surface p-5 rounded-[2rem] mt-4 animate-fade-in-up">
+            <div className="flex border-b border-palm-900/10 dark:border-white/5 pb-2 mb-4 justify-center gap-6">
+              <button
+                onClick={() => setLegendTab('tajweed')}
+                className={`pb-2 text-xs font-semibold uppercase tracking-wider transition-all border-b-2 cursor-pointer ${legendTab === 'tajweed' ? 'text-gold-600 dark:text-gold-400 border-gold-500' : 'text-slate-500 dark:text-slate-400 border-transparent hover:text-palm-700 dark:hover:text-white'}`}
               >
                 Tajweed Rules
               </button>
-              <button 
-                onClick={() => setLegendTab('stopping')} 
-                className={`pb-2 text-xs font-semibold uppercase tracking-wider transition-all border-b-2 cursor-pointer ${legendTab === 'stopping' ? 'text-amber-400 border-amber-400' : 'text-slate-400 border-transparent hover:text-white'}`}
+              <button
+                onClick={() => setLegendTab('stopping')}
+                className={`pb-2 text-xs font-semibold uppercase tracking-wider transition-all border-b-2 cursor-pointer ${legendTab === 'stopping' ? 'text-gold-600 dark:text-gold-400 border-gold-500' : 'text-slate-500 dark:text-slate-400 border-transparent hover:text-palm-700 dark:hover:text-white'}`}
               >
                 Quran Stopping Rules (Waqf)
               </button>
@@ -412,112 +416,112 @@ export default function SurahDetails() {
             
             {legendTab === 'tajweed' ? (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
-                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#22c55e]"></span><span className="text-slate-300">Ghunnah (Nasalization)</span></div>
-                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#3b82f6]"></span><span className="text-slate-300">Ikhfa (Hidden)</span></div>
-                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#94a3b8]"></span><span className="text-slate-300">Idgham (Merge)</span></div>
-                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#06b6d4]"></span><span className="text-slate-300">Iqlab (Conversion)</span></div>
-                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#f59e0b]"></span><span className="text-slate-300">Qalqalah (Echoing)</span></div>
-                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#ef4444]"></span><span className="text-slate-300">Madd (Prolongation)</span></div>
+                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#22c55e]"></span><span className="text-slate-600 dark:text-slate-300">Ghunnah (Nasalization)</span></div>
+                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#3b82f6]"></span><span className="text-slate-600 dark:text-slate-300">Ikhfa (Hidden)</span></div>
+                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#94a3b8]"></span><span className="text-slate-600 dark:text-slate-300">Idgham (Merge)</span></div>
+                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#06b6d4]"></span><span className="text-slate-600 dark:text-slate-300">Iqlab (Conversion)</span></div>
+                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#f59e0b]"></span><span className="text-slate-600 dark:text-slate-300">Qalqalah (Echoing)</span></div>
+                <div className="flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-[#ef4444]"></span><span className="text-slate-600 dark:text-slate-300">Madd (Prolongation)</span></div>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-cream-100 dark:bg-white/[0.03] border border-palm-900/10 dark:border-white/5">
                   <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 text-[#f43f5e] font-bold text-lg flex items-center justify-center shrink-0 font-urdu">
                     مـ
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-white font-semibold text-sm block mb-0.5">مـ (Waqf e Lazim)</span>
-                    <span className="text-slate-400 text-xs leading-relaxed block">Compulsory Stop: You must stop to avoid changing the meaning.</span>
+                    <span className="text-palm-950 dark:text-white font-semibold text-sm block mb-0.5">مـ (Waqf e Lazim)</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed block">Compulsory Stop: You must stop to avoid changing the meaning.</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-cream-100 dark:bg-white/[0.03] border border-palm-900/10 dark:border-white/5">
                   <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 text-[#3b82f6] font-bold text-lg flex items-center justify-center shrink-0 font-urdu">
                     ج
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-white font-semibold text-sm block mb-0.5">ج (Waqf e Jaaiz)</span>
-                    <span className="text-slate-400 text-xs leading-relaxed block">Permissible Stop: You can pause or continue. Stopping is preferred.</span>
+                    <span className="text-palm-950 dark:text-white font-semibold text-sm block mb-0.5">ج (Waqf e Jaaiz)</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed block">Permissible Stop: You can pause or continue. Stopping is preferred.</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-cream-100 dark:bg-white/[0.03] border border-palm-900/10 dark:border-white/5">
                   <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 text-[#dc2626] font-bold text-lg flex items-center justify-center shrink-0 font-urdu">
                     لا
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-white font-semibold text-sm block mb-0.5">لا (Laa)</span>
-                    <span className="text-slate-400 text-xs leading-relaxed block">No Stopping: Do not stop at this mark to preserve flow/meaning.</span>
+                    <span className="text-palm-950 dark:text-white font-semibold text-sm block mb-0.5">لا (Laa)</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed block">No Stopping: Do not stop at this mark to preserve flow/meaning.</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-cream-100 dark:bg-white/[0.03] border border-palm-900/10 dark:border-white/5">
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[#10b981] font-bold text-sm flex items-center justify-center shrink-0 font-urdu">
                     صلی
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-white font-semibold text-sm block mb-0.5">صلی (Al-Wasl Awlaa)</span>
-                    <span className="text-slate-400 text-xs leading-relaxed block">Preference for Continuation: Better to continue without pausing.</span>
+                    <span className="text-palm-950 dark:text-white font-semibold text-sm block mb-0.5">صلی (Al-Wasl Awlaa)</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed block">Preference for Continuation: Better to continue without pausing.</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-cream-100 dark:bg-white/[0.03] border border-palm-900/10 dark:border-white/5">
                   <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[#f59e0b] font-bold text-sm flex items-center justify-center shrink-0 font-urdu">
                     قلی
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-white font-semibold text-sm block mb-0.5">قلی (Al-Waqf Awlaa)</span>
-                    <span className="text-slate-400 text-xs leading-relaxed block">Preference for Stopping: Stopping here is better.</span>
+                    <span className="text-palm-950 dark:text-white font-semibold text-sm block mb-0.5">قلی (Al-Waqf Awlaa)</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed block">Preference for Stopping: Stopping here is better.</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-cream-100 dark:bg-white/[0.03] border border-palm-900/10 dark:border-white/5">
                   <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 text-[#a855f7] font-bold text-base flex items-center justify-center shrink-0">
                     ∴
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-white font-semibold text-sm block mb-0.5">∴ (Mu'anaqah)</span>
-                    <span className="text-slate-400 text-xs leading-relaxed block">Embracing Stop: You must pause at one of the two symbols, but not both.</span>
+                    <span className="text-palm-950 dark:text-white font-semibold text-sm block mb-0.5">∴ (Mu'anaqah)</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed block">Embracing Stop: You must pause at one of the two symbols, but not both.</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-cream-100 dark:bg-white/[0.03] border border-palm-900/10 dark:border-white/5">
                   <div className="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/20 text-[#eab308] font-bold text-base flex items-center justify-center shrink-0 font-urdu">
                     س
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-white font-semibold text-sm block mb-0.5">س / ؀ (Saktah)</span>
-                    <span className="text-slate-400 text-xs leading-relaxed block">Silence Symbol: Pause briefly without breaking/taking breath.</span>
+                    <span className="text-palm-950 dark:text-white font-semibold text-sm block mb-0.5">س / ؀ (Saktah)</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed block">Silence Symbol: Pause briefly without breaking/taking breath.</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-cream-100 dark:bg-white/[0.03] border border-palm-900/10 dark:border-white/5">
                   <div className="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/20 text-[#eab308] font-bold text-xs flex items-center justify-center shrink-0 font-urdu">
                     وقفہ
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-white font-semibold text-sm block mb-0.5">وقفہ (Waqfah)</span>
-                    <span className="text-slate-400 text-xs leading-relaxed block">Longer Pause: Pause for longer without breaking/taking breath.</span>
+                    <span className="text-palm-950 dark:text-white font-semibold text-sm block mb-0.5">وقفہ (Waqfah)</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed block">Longer Pause: Pause for longer without breaking/taking breath.</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-cream-100 dark:bg-white/[0.03] border border-palm-900/10 dark:border-white/5">
                   <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-500 font-bold text-lg flex items-center justify-center shrink-0 font-urdu">
                     ط
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-white font-semibold text-sm block mb-0.5">ط (Waqf e Mutlaq)</span>
-                    <span className="text-slate-400 text-xs leading-relaxed block">Absolute Pause: Pause, take a breath, and then continue.</span>
+                    <span className="text-palm-950 dark:text-white font-semibold text-sm block mb-0.5">ط (Waqf e Mutlaq)</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed block">Absolute Pause: Pause, take a breath, and then continue.</span>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-cream-100 dark:bg-white/[0.03] border border-palm-900/10 dark:border-white/5">
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold text-lg flex items-center justify-center shrink-0 font-urdu">
                     ۝
                   </div>
                   <div className="flex-1 min-w-0">
-                    <span className="text-white font-semibold text-sm block mb-0.5">۝ (Waqf e Taam)</span>
-                    <span className="text-slate-400 text-xs leading-relaxed block">Conclusion of Verse: Standard recommendation to pause at the end of an Ayah.</span>
+                    <span className="text-palm-950 dark:text-white font-semibold text-sm block mb-0.5">۝ (Waqf e Taam)</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed block">Conclusion of Verse: Standard recommendation to pause at the end of an Ayah.</span>
                   </div>
                 </div>
               </div>
@@ -526,47 +530,42 @@ export default function SurahDetails() {
         )}
       </div>
 
-      {/* Phase 4: Learning Tools (Furqan-inspired) */}
+      {/* Phase 4: Learning Tools (Furqan-inspired) — Phase 5 segmented pill control.
+          (Hide & Recite lives in each ayah's PracticeRecitation card, same pill language.) */}
       <div className="mb-8">
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <button
-            onClick={() => setTajweedOn(v => !v)}
-            aria-pressed={tajweedOn}
-            className={`min-h-[48px] px-5 py-2.5 rounded-full text-sm font-bold border transition-all cursor-pointer ${
-              tajweedOn
-                ? 'bg-amber-500 text-slate-900 border-amber-400 shadow-[0_0_18px_rgba(245,158,11,0.35)]'
-                : 'bg-[#141824] text-slate-300 border-white/10 hover:text-white hover:border-amber-400/40'
-            }`}
-          >
-            🎨 Tajweed Colours {tajweedOn ? '• ON' : '• OFF'}
-          </button>
-          <button
-            onClick={() => setWordMode(v => !v)}
-            aria-pressed={wordMode}
-            className={`min-h-[48px] px-5 py-2.5 rounded-full text-sm font-bold border transition-all cursor-pointer ${
-              wordMode
-                ? 'bg-amber-500 text-slate-900 border-amber-400 shadow-[0_0_18px_rgba(245,158,11,0.35)]'
-                : 'bg-[#141824] text-slate-300 border-white/10 hover:text-white hover:border-amber-400/40'
-            }`}
-          >
-            🔤 Tap-a-Word Meanings {wordMode ? '• ON' : '• OFF'}
-          </button>
+        <div className="flex items-center justify-center">
+          <div className="segmented" role="group" aria-label="Surah learning tools">
+            <button
+              onClick={() => setTajweedOn(v => !v)}
+              aria-pressed={tajweedOn}
+              className={`segmented-btn ${tajweedOn ? 'segmented-btn-active' : ''}`}
+            >
+              🎨 Tajweed Colours {tajweedOn && <span className="text-[10px] font-black bg-white/25 px-2 py-0.5 rounded-full">ON</span>}
+            </button>
+            <button
+              onClick={() => setWordMode(v => !v)}
+              aria-pressed={wordMode}
+              className={`segmented-btn ${wordMode ? 'segmented-btn-active-gold' : ''}`}
+            >
+              🔤 Tap-a-Word {wordMode && <span className="text-[10px] font-black bg-black/15 px-2 py-0.5 rounded-full">ON</span>}
+            </button>
+          </div>
         </div>
 
         {tajweedOn && (
-          <div className="glass-panel p-5 rounded-2xl mt-4 animate-fade-in-up">
-            <p className="text-center text-amber-300 font-bold text-sm mb-1">
+          <div className="card-surface p-5 rounded-[2rem] mt-4 animate-fade-in-up">
+            <p className="text-center text-gold-600 dark:text-gold-300 font-bold text-sm mb-1">
               🎨 Tajweed Colours — har rang ek awaaz sikhata hai!
             </p>
-            <p className="text-center text-slate-400 text-xs mb-4">
+            <p className="text-center text-slate-500 dark:text-slate-400 text-xs mb-4">
               Every colour teaches a sound. This is a learning aid to help you read beautifully.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {TAJWEED_KID_LEGEND.map(item => (
                 <div key={item.className} className="flex items-center gap-2.5 text-sm">
-                  <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: item.color }}></span>
-                  <span className="text-white font-semibold">{item.name}:</span>
-                  <span className="text-slate-400">{item.kidText}</span>
+                  <span className="w-3.5 h-3.5 rounded-full shrink-0 ring-2 ring-black/5 dark:ring-white/10" style={{ backgroundColor: item.color }}></span>
+                  <span className="text-palm-950 dark:text-white font-semibold">{item.name}:</span>
+                  <span className="text-slate-500 dark:text-slate-400">{item.kidText}</span>
                 </div>
               ))}
             </div>
@@ -574,7 +573,7 @@ export default function SurahDetails() {
         )}
 
         {wordMode && (
-          <p className="text-center text-slate-300 text-sm mt-4 animate-fade-in-up">
+          <p className="text-center text-slate-600 dark:text-slate-300 font-medium text-sm mt-4 animate-fade-in-up">
             👆 Kisi bhi Arabic lafz ko tap karo — us ka matlab neeche khul jayega!
           </p>
         )}
@@ -586,16 +585,19 @@ export default function SurahDetails() {
           <div
             key={ayah.numberInSurah}
             id={`ayah-${ayah.numberInSurah}`}
-            className={`glass-panel p-6 rounded-3xl group relative transition-shadow duration-500 ${
+            className={`card-surface p-6 rounded-[2rem] group relative transition-shadow duration-500 ${
               highlightAyah === ayah.numberInSurah
-                ? 'ring-2 ring-amber-400 shadow-[0_0_35px_rgba(245,158,11,0.35)]'
+                ? 'ring-2 ring-gold-400 shadow-gold-glow'
                 : ''
             }`}
           >
             <div className="flex justify-between items-start mb-6 gap-6">
               <div className="flex items-center gap-2">
-                <div className="w-10 h-10 shrink-0 rounded-full bg-[#141824] flex items-center justify-center text-amber-500 font-bold border border-white/5">
-                  {ayah.numberInSurah}
+                <div className="relative w-11 h-11 shrink-0">
+                  <div className="absolute inset-0 rotate-45 rounded-[12px] bg-gradient-to-br from-palm-500 to-palm-700 border-2 border-gold-400/70" />
+                  <div className="absolute inset-0 flex items-center justify-center text-white font-black text-sm">
+                    {ayah.numberInSurah}
+                  </div>
                 </div>
                 <button
                   type="button"
@@ -603,15 +605,15 @@ export default function SurahDetails() {
                   aria-pressed={ayahBookmarkKeys.includes(`${surah.number}:${ayah.numberInSurah}`)}
                   aria-label={ayahBookmarkKeys.includes(`${surah.number}:${ayah.numberInSurah}`) ? 'Remove ayah bookmark' : 'Bookmark this ayah'}
                   title={ayahBookmarkKeys.includes(`${surah.number}:${ayah.numberInSurah}`) ? 'Bookmarked! Tap to remove' : 'Bookmark this ayah'}
-                  className="w-10 h-10 shrink-0 rounded-full bg-[#141824] flex items-center justify-center border border-white/5 hover:border-amber-400/50 transition-colors cursor-pointer"
+                  className="w-11 h-11 shrink-0 rounded-full bg-cream-100 dark:bg-night-800 flex items-center justify-center border border-palm-900/10 dark:border-white/10 hover:border-gold-400/60 active:scale-90 transition-all cursor-pointer"
                 >
                   <Bookmark
                     size={17}
-                    className={ayahBookmarkKeys.includes(`${surah.number}:${ayah.numberInSurah}`) ? 'fill-amber-400 text-amber-400' : 'text-slate-400'}
+                    className={ayahBookmarkKeys.includes(`${surah.number}:${ayah.numberInSurah}`) ? 'fill-gold-400 text-gold-500' : 'text-slate-400'}
                   />
                 </button>
                 {masteredAyahs.includes(`${surah.number}:${ayah.numberInSurah}`) && (
-                  <span className="inline-flex items-center gap-1 text-xs font-black text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.2)]">
+                  <span className="inline-flex items-center gap-1 text-xs font-black text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
                     <CheckCircle2 size={14} /> Mastered (100%)
                   </span>
                 )}
@@ -620,7 +622,7 @@ export default function SurahDetails() {
               {/* The Uthmani Text (blurred in Hide & Recite mode). Phase 4 modes:
                   Tap-a-Word buttons, Tajweed Colours, or the classic rendering. */}
               <div
-                className={`text-right text-3xl md:text-4xl font-quran leading-[2.5] md:leading-[3] text-white flex-1 transition-all duration-300 ${
+                className={`text-right text-3xl md:text-4xl font-quran leading-[2.5] md:leading-[3] text-palm-950 dark:text-white flex-1 transition-all duration-300 ${
                   hideState[ayah.numberInSurah]?.hidden && !hideState[ayah.numberInSurah]?.peeking
                     ? 'blur-lg select-none pointer-events-none'
                     : ''
@@ -635,18 +637,18 @@ export default function SurahDetails() {
             {/* Translations */}
             <div className="space-y-4">
               {/* Urdu Translation */}
-              <p className="text-slate-300 text-lg font-nastaliq text-right leading-loose text-xl" dir="rtl">
+              <p className="text-slate-600 dark:text-slate-300 text-lg font-nastaliq text-right leading-loose text-xl" dir="rtl">
                 {ayah.translation?.ur}
               </p>
-              
+
               {/* English Translation */}
-              <p className="text-slate-400 text-lg leading-relaxed text-left" dir="ltr">
+              <p className="text-slate-500 dark:text-slate-400 text-lg leading-relaxed text-left" dir="ltr">
                 {ayah.translation?.en}
               </p>
             </div>
 
             {/* Listen and Practice */}
-            <div className="mt-6 pt-6 border-t border-white/5">
+            <div className="mt-6 pt-6 border-t border-palm-900/10 dark:border-white/5">
               <AudioPlayer audioUrl={`${API_BASE}/api/quran/audio?url=${encodeURIComponent(ayah.audio)}`} storyId={null} />
               <PracticeRecitation
                 surahNumber={surah.number}

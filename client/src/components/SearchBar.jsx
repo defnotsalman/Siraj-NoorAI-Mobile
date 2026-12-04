@@ -11,7 +11,7 @@ function SearchBar({ search, setSearch }) {
         placeholder="Search for a story..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="w-full bg-black/20 border border-white/10 rounded-full py-4 pl-12 pr-6 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400/50 transition-all duration-300"
+        className="w-full bg-white dark:bg-black/20 border border-palm-900/15 dark:border-white/10 rounded-full py-4 pl-12 pr-6 text-palm-950 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-palm-500/40 focus:border-palm-500/60 transition-all duration-300 shadow-soft dark:shadow-none"
       />
     </div>
   );

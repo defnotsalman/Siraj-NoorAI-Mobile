@@ -35,8 +35,8 @@ function MilestoneCard({ milestone }) {
     <div
       className={`relative rounded-3xl p-5 text-center border flex flex-col items-center transition-all duration-300 ${
         milestone.unlocked
-          ? 'bg-gradient-to-b from-white/[0.08] to-white/[0.02] border-amber-400/40 text-white'
-          : 'bg-[#131722]/60 border-white/5 text-slate-500'
+          ? 'bg-white dark:bg-white/[0.06] border-gold-400/50 shadow-soft text-palm-950 dark:text-white'
+          : 'card-surface text-slate-500'
       }`}
     >
       <div className="absolute top-3 right-3">
@@ -45,7 +45,7 @@ function MilestoneCard({ milestone }) {
             <CheckCircle2 size={14} className="stroke-[2.5]" />
           </span>
         ) : (
-          <span className="w-7 h-7 rounded-full bg-slate-900/90 border border-white/10 text-slate-500 flex items-center justify-center">
+          <span className="w-7 h-7 rounded-full bg-cream-200 dark:bg-slate-900/90 border border-palm-900/10 dark:border-white/10 text-slate-500 flex items-center justify-center">
             <Lock size={12} className="stroke-[2.5]" />
           </span>
         )}
@@ -57,24 +57,24 @@ function MilestoneCard({ milestone }) {
       >
         <Icon size={28} className="text-white drop-shadow-md" strokeWidth={2.5} />
       </div>
-      <h3 className={`font-black text-sm ${milestone.unlocked ? 'text-white' : 'text-slate-400'}`}>
+      <h3 className={`font-black text-sm ${milestone.unlocked ? 'text-palm-950 dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}>
         {milestone.text}
       </h3>
-      <span className="text-[11px] font-bold text-amber-300/80 block font-urdu">{milestone.urduText}</span>
-      <p className="text-[11px] text-slate-400 mt-1 font-medium leading-tight">{milestone.description}</p>
-      <div className="w-full pt-3 mt-3 border-t border-white/5">
+      <span className="text-[11px] font-bold text-gold-600/90 dark:text-amber-300/80 block font-urdu">{milestone.urduText}</span>
+      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-medium leading-tight">{milestone.description}</p>
+      <div className="w-full pt-3 mt-3 border-t border-palm-900/10 dark:border-white/5">
         {milestone.unlocked ? (
-          <span className="inline-block text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20">
+          <span className="inline-block text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20">
             Unlocked! 🎉
           </span>
         ) : (
           <div className="w-full">
-            <div className="flex justify-between text-[10px] text-slate-400 font-bold mb-1">
+            <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-1">
               <span>Progress</span>
               <span>{milestone.current} / {milestone.target}</span>
             </div>
-            <div className="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-              <div className="bg-amber-400 h-full rounded-full transition-all duration-300" style={{ width: `${percent}%` }} />
+            <div className="w-full bg-palm-900/10 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
+              <div className="bg-gold-400 h-full rounded-full transition-all duration-300" style={{ width: `${percent}%` }} />
             </div>
           </div>
         )}
@@ -172,49 +172,49 @@ export default function Leaderboard() {
     .pop();
 
   const statCards = [
-    { label: 'Total XP', value: totalXp, icon: Star, color: 'text-amber-400', bg: 'bg-amber-400/10 border-amber-400/30' },
-    { label: 'Level', value: currentLevel, icon: Trophy, color: 'text-yellow-300', bg: 'bg-yellow-400/10 border-yellow-400/30' },
-    { label: 'Day Streak', value: `${streakCount}d`, icon: Flame, color: 'text-orange-400', bg: 'bg-orange-500/10 border-orange-500/30' },
-    { label: 'Stories Read', value: storiesCount, icon: BookOpen, color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/30' },
-    { label: 'Recitations', value: attemptCount, icon: Mic, color: 'text-teal-400', bg: 'bg-teal-500/10 border-teal-500/30' },
-    { label: 'Best Recitation', value: attemptCount > 0 ? `${bestScore}%` : '—', icon: Target, color: 'text-rose-400', bg: 'bg-rose-500/10 border-rose-500/30' },
+    { label: 'Total XP', value: totalXp, icon: Star, color: 'text-gold-500', bg: 'bg-gold-400/10 border-gold-400/40' },
+    { label: 'Level', value: currentLevel, icon: Trophy, color: 'text-gold-600 dark:text-yellow-300', bg: 'bg-yellow-400/10 border-yellow-400/40' },
+    { label: 'Day Streak', value: `${streakCount}d`, icon: Flame, color: 'text-orange-500 dark:text-orange-400', bg: 'bg-orange-500/10 border-orange-500/40' },
+    { label: 'Stories Read', value: storiesCount, icon: BookOpen, color: 'text-palm-600 dark:text-emerald-400', bg: 'bg-palm-500/10 border-palm-500/40' },
+    { label: 'Recitations', value: attemptCount, icon: Mic, color: 'text-teal-600 dark:text-teal-400', bg: 'bg-teal-500/10 border-teal-500/40' },
+    { label: 'Best Recitation', value: attemptCount > 0 ? `${bestScore}%` : '—', icon: Target, color: 'text-rose-500 dark:text-rose-400', bg: 'bg-rose-500/10 border-rose-500/40' },
   ];
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
-          <Trophy className="text-amber-500" /> Your Journey
+        <h1 className="text-3xl font-bold text-palm-950 dark:text-white mb-2 flex items-center gap-3">
+          <Trophy className="text-gold-500" /> Your Journey
         </h1>
-        <p className="text-slate-400">
+        <p className="text-slate-500 dark:text-slate-400 font-medium">
           Your own milestones, {profile?.displayName || 'friend'} — no comparing with other kids, because every
           child learns at their own pace. 🌙
         </p>
       </div>
 
       {/* Level banner */}
-      <div className="bg-slate-900/90 backdrop-blur-xl border border-white/10 rounded-[2rem] p-6 md:p-8 text-white shadow-2xl mb-6">
+      <div className="bg-gradient-to-br from-palm-800 via-palm-700 to-teal-700 border border-gold-400/30 rounded-[2rem] p-6 md:p-8 text-white shadow-lift mb-6 relative overflow-hidden">
         <div className="flex flex-col sm:flex-row items-center gap-5">
-          <div className="w-20 h-20 rounded-full bg-slate-950/80 border-4 border-amber-400/40 flex items-center justify-center text-4xl shrink-0">
+          <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border-4 border-gold-400/50 flex items-center justify-center text-4xl shrink-0 relative">
             <span>{profile?.avatar || '⭐'}</span>
           </div>
           <div className="flex-1 text-center sm:text-left w-full">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
               <h2 className="text-2xl font-black">{profile?.displayName}</h2>
-              <span className="text-xs font-black text-amber-300 bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">
+              <span className="text-xs font-black text-gold-300 bg-gold-400/15 border border-gold-400/40 px-3 py-1 rounded-full">
                 Level {currentLevel} Scholar
               </span>
             </div>
-            <p className="text-slate-400 text-sm mb-3">
+            <p className="text-palm-100/85 text-sm mb-3">
               {unlockedCount} of {milestones.length} milestones unlocked
               {nextMilestone ? ` · Next up: ${nextMilestone.text} (${nextMilestone.current}/${nextMilestone.target})` : ' · All milestones unlocked! 🎉'}
             </p>
             <div className="flex justify-between items-center text-xs font-bold mb-2">
-              <span className="text-slate-300">Level {currentLevel} Progress</span>
-              <span className="text-amber-400">{xpInCurrentLevel} / 100 XP to Level {currentLevel + 1}</span>
+              <span className="text-palm-50">Level {currentLevel} Progress</span>
+              <span className="text-gold-300">{xpInCurrentLevel} / 100 XP to Level {currentLevel + 1}</span>
             </div>
-            <div className="w-full bg-slate-950 h-3 rounded-full overflow-hidden border border-white/10">
+            <div className="w-full bg-palm-950/60 h-3 rounded-full overflow-hidden border border-white/15">
               <div
                 className="bg-gradient-to-r from-amber-400 to-amber-500 h-full rounded-full transition-all duration-500"
                 style={{ width: `${xpInCurrentLevel}%` }}
@@ -229,21 +229,21 @@ export default function Leaderboard() {
         {statCards.map((s) => {
           const Icon = s.icon;
           return (
-            <div key={s.label} className={`rounded-2xl border p-4 text-center bg-white/[0.03] ${s.bg.split(' ')[1]}`}>
+            <div key={s.label} className={`rounded-3xl border p-4 text-center bg-white dark:bg-white/[0.03] shadow-soft dark:shadow-none card-pop ${s.bg.split(' ')[1]}`}>
               <Icon className={`w-6 h-6 mx-auto mb-2 ${s.color}`} />
-              <div className="text-2xl font-black text-white">{s.value}</div>
-              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{s.label}</div>
+              <div className="text-2xl font-black text-palm-950 dark:text-white">{s.value}</div>
+              <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{s.label}</div>
             </div>
           );
         })}
       </div>
 
       {/* Recitation journey */}
-      <div className="bg-[#141824] rounded-2xl p-6 border border-white/5 mb-6">
-        <h2 className="text-white font-semibold flex items-center gap-2 mb-1">
-          <Mic className="text-teal-400" size={18} /> My Recitation Journey
+      <div className="card-surface rounded-[2rem] p-6 mb-6">
+        <h2 className="text-palm-950 dark:text-white font-semibold flex items-center gap-2 mb-1">
+          <Mic className="text-palm-500" size={18} /> My Recitation Journey
         </h2>
-        <p className="text-xs text-slate-500 mb-5">
+        <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
           {attemptCount === 0
             ? 'No recitations practised yet — open a Surah and press the microphone to start your journey.'
             : `${attemptCount} practice attempt${attemptCount === 1 ? '' : 's'} · average score ${avgScore}% · ${totalWordsCorrect} words recited correctly.`}
@@ -253,7 +253,7 @@ export default function Leaderboard() {
             <div className="flex items-end gap-1.5 h-20 mb-2" aria-label="Recent recitation scores">
               {last10.map((a, i) => (
                 <div key={a.id || i} className="flex-1 flex flex-col items-center gap-1 min-w-0" title={`Surah ${a.surah_number} Ayah ${a.ayah_number}: ${a.score}%`}>
-                  <span className="text-[10px] font-bold text-slate-400">{a.score}%</span>
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">{a.score}%</span>
                   <div
                     className={`w-full rounded-t-md ${a.score >= 70 ? 'bg-emerald-500/80' : a.score >= 40 ? 'bg-amber-500/80' : 'bg-rose-500/80'}`}
                     style={{ height: `${Math.max(8, a.score)}%` }}
@@ -261,10 +261,10 @@ export default function Leaderboard() {
                 </div>
               ))}
             </div>
-            <p className="text-[11px] text-slate-500 mb-5">Last {last10.length} attempts, oldest → newest</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mb-5">Last {last10.length} attempts, oldest → newest</p>
             {mistakeStats.byIssue.length > 0 && (
-              <div className="pt-4 border-t border-white/5">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Keep practising these</h3>
+              <div className="pt-4 border-t border-palm-900/10 dark:border-white/5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Keep practising these</h3>
                 <div className="flex flex-wrap gap-2">
                   {mistakeStats.byIssue.slice(0, 3).map((item) => (
                     <span key={item.issue} className="text-xs font-bold text-rose-300 bg-rose-500/10 border border-rose-500/30 px-3 py-1.5 rounded-full" dir="auto">
@@ -284,44 +284,44 @@ export default function Leaderboard() {
         <div className="flex flex-wrap gap-3 mt-5">
           <Link
             to="/quran"
-            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-black text-sm hover:scale-105 transition-transform"
+            className="inline-flex items-center gap-2 min-h-[48px] px-5 py-3 rounded-full bg-gradient-to-r from-palm-600 to-palm-500 text-white font-black text-sm shadow-palm-glow btn-press"
           >
             <Mic size={16} /> Practise Recitation
           </Link>
           <Link
             to="/recitation-history"
-            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-white/5 border border-white/10 text-slate-200 font-bold text-sm hover:bg-white/10 transition-colors"
+            className="inline-flex items-center gap-2 min-h-[48px] px-5 py-3 rounded-full card-surface text-slate-700 dark:text-slate-200 font-bold text-sm btn-press"
           >
-            <History size={16} className="text-amber-400" /> Full History
+            <History size={16} className="text-gold-500" /> Full History
           </Link>
         </div>
       </div>
 
       {/* Quiz & reading snapshot */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-        <div className="bg-[#141824] rounded-2xl p-5 border border-white/5">
+        <div className="card-surface rounded-3xl p-5">
           <Brain className="text-purple-400 mb-2" size={22} />
-          <div className="text-xl font-black text-white">{quizzesCount} quizzes</div>
-          <p className="text-xs text-slate-400">
+          <div className="text-xl font-black text-palm-950 dark:text-white">{quizzesCount} quizzes</div>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             {quizAvg !== null ? `Average quiz score ${quizAvg}%` : 'Complete a story quiz to see your average score here.'}
           </p>
         </div>
-        <div className="bg-[#141824] rounded-2xl p-5 border border-white/5">
+        <div className="card-surface rounded-3xl p-5">
           <Sparkles className="text-amber-400 mb-2" size={22} />
-          <div className="text-xl font-black text-white">{puzzlesCount} Word Magic {puzzlesCount === 1 ? 'win' : 'wins'}</div>
-          <p className="text-xs text-slate-400">Vocabulary games won — keep playing to grow your word power.</p>
+          <div className="text-xl font-black text-palm-950 dark:text-white">{puzzlesCount} Word Magic {puzzlesCount === 1 ? 'win' : 'wins'}</div>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Vocabulary games won — keep playing to grow your word power.</p>
         </div>
-        <div className="bg-[#141824] rounded-2xl p-5 border border-white/5">
+        <div className="card-surface rounded-3xl p-5">
           <Flame className="text-orange-400 mb-2" size={22} />
-          <div className="text-xl font-black text-white">{streakCount}-day streak 🔥</div>
-          <p className="text-xs text-slate-400">Come back tomorrow to keep your flame burning.</p>
+          <div className="text-xl font-black text-palm-950 dark:text-white">{streakCount}-day streak 🔥</div>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Come back tomorrow to keep your flame burning.</p>
         </div>
       </div>
 
       {/* Milestones */}
       <div className="mb-6">
-        <h2 className="text-white font-semibold flex items-center gap-2 mb-4">
-          <Trophy className="text-amber-400" size={18} /> Milestones
+        <h2 className="text-palm-950 dark:text-white font-semibold flex items-center gap-2 mb-4">
+          <Trophy className="text-gold-500" size={18} /> Milestones
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {milestones.map((m) => (
@@ -334,29 +334,29 @@ export default function Leaderboard() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Link
           to="/stories"
-          className="flex items-center justify-between gap-3 bg-[#141824] border border-white/10 rounded-2xl px-5 py-4 min-h-[56px] hover:border-amber-400/40 transition-colors"
+          className="flex items-center justify-between gap-3 card-surface rounded-3xl px-5 py-4 min-h-[56px] hover:border-gold-400/60 transition-colors card-pop"
         >
           <span className="flex items-center gap-3">
-            <BookOpen className="text-emerald-400 shrink-0" size={22} />
+            <BookOpen className="text-palm-500 shrink-0" size={22} />
             <span className="text-left">
-              <span className="block text-white font-bold text-sm">Keep Reading</span>
-              <span className="block text-slate-400 text-xs">Open the story library</span>
+              <span className="block text-palm-950 dark:text-white font-bold text-sm">Keep Reading</span>
+              <span className="block text-slate-500 dark:text-slate-400 text-xs">Open the story library</span>
             </span>
           </span>
-          <ArrowRight className="text-slate-500 shrink-0" size={18} />
+          <ArrowRight className="text-slate-400 shrink-0" size={18} />
         </Link>
         <Link
           to="/parent"
-          className="flex items-center justify-between gap-3 bg-[#141824] border border-white/10 rounded-2xl px-5 py-4 min-h-[56px] hover:border-emerald-400/40 transition-colors"
+          className="flex items-center justify-between gap-3 card-surface rounded-3xl px-5 py-4 min-h-[56px] hover:border-palm-500/50 transition-colors card-pop"
         >
           <span className="flex items-center gap-3">
-            <ShieldCheck className="text-emerald-400 shrink-0" size={22} />
+            <ShieldCheck className="text-palm-500 shrink-0" size={22} />
             <span className="text-left">
-              <span className="block text-white font-bold text-sm">Parent Dashboard</span>
-              <span className="block text-slate-400 text-xs">Progress overview for parents</span>
+              <span className="block text-palm-950 dark:text-white font-bold text-sm">Parent Dashboard</span>
+              <span className="block text-slate-500 dark:text-slate-400 text-xs">Progress overview for parents</span>
             </span>
           </span>
-          <ArrowRight className="text-slate-500 shrink-0" size={18} />
+          <ArrowRight className="text-slate-400 shrink-0" size={18} />
         </Link>
       </div>
     </div>

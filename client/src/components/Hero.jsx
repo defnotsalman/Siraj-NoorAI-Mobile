@@ -213,13 +213,13 @@ function Hero() {
           />
 
           <h1 className="
-            text-6xl sm:text-7xl md:text-8xl lg:text-9xl 
-            font-black 
-            text-transparent bg-clip-text 
-            bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 
-            drop-shadow-[0_0_25px_rgba(251,191,36,0.6)] 
-            hover:drop-shadow-[0_0_45px_rgba(245,158,11,0.85)]
-            tracking-tight 
+            text-6xl sm:text-7xl md:text-8xl lg:text-9xl
+            font-black
+            text-transparent bg-clip-text
+            bg-gradient-to-b from-palm-800 via-palm-600 to-gold-500 dark:from-amber-100 dark:via-amber-300 dark:to-amber-500
+            drop-shadow-[0_0_25px_rgba(251,191,36,0.35)]
+            hover:drop-shadow-[0_0_45px_rgba(245,158,11,0.6)]
+            tracking-tight
             mb-6
             transition-all duration-300
           ">
@@ -250,10 +250,10 @@ function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-6 text-xl md:text-2xl lg:text-3xl max-w-4xl mx-auto text-slate-300 font-medium leading-relaxed drop-shadow-md"
+          className="mt-6 text-xl md:text-2xl lg:text-3xl max-w-4xl mx-auto text-slate-600 dark:text-slate-300 font-medium leading-relaxed drop-shadow-md"
         >
           Embark on a beautiful journey of Islamic storytelling. <br className="hidden md:block" />
-          <span className="text-amber-200/90 font-semibold drop-shadow-[0_0_12px_rgba(251,191,36,0.4)]">
+          <span className="text-palm-700 dark:text-amber-200/90 font-semibold drop-shadow-[0_0_12px_rgba(251,191,36,0.4)]">
             Listen, read, and chat with AI.
           </span>
         </motion.p>

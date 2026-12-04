@@ -335,11 +335,11 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
   };
 
   return (
-    <div className="bg-[#141824] rounded-2xl p-4 mt-4 border border-white/5">
+    <div className="card-surface rounded-3xl p-4 mt-4">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h4 className="font-semibold text-white">Practice Recitation</h4>
-          <p className="text-xs text-slate-400">Read the Ayah out loud to check your accuracy.</p>
+          <h4 className="font-semibold text-palm-950 dark:text-white">Practice Recitation</h4>
+          <p className="text-xs text-slate-500 dark:text-slate-400">Read the Ayah out loud to check your accuracy.</p>
         </div>
         <button 
           onClick={toggleRecording}
@@ -360,8 +360,8 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
           onClick={() => { peekedRef.current = false; onToggleHideMode?.(!hideMode); }}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
             hideMode
-              ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40'
-              : 'bg-white/5 text-slate-400 border-white/10 hover:bg-white/10'
+              ? 'bg-palm-600 text-white border-palm-600 shadow-palm-glow'
+              : 'bg-cream-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 border-palm-900/10 dark:border-white/10 hover:bg-cream-200 dark:hover:bg-white/10'
           }`}
         >
           {hideMode ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -371,19 +371,19 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
           <>
             <button
               onClick={() => { peekedRef.current = true; onPeek?.(); }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border bg-amber-500/15 text-amber-300 border-amber-500/30 hover:bg-amber-500/25 transition-all"
+              className="flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border bg-gold-400/15 text-gold-700 dark:text-gold-300 border-gold-500/40 hover:bg-gold-400/25 transition-all"
             >
               <Eye size={14} />
               <span>Peek</span>
             </button>
-            <span className="text-[11px] text-slate-500">Ayah hidden — recite from memory!</span>
+            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Ayah hidden — recite from memory!</span>
           </>
         )}
       </div>
 
       {/* Real-time Visualizer */}
       {isRecording && (
-        <div className="bg-[#0A0D14] rounded-xl p-3 mb-4 border border-white/5 flex flex-col items-center justify-center gap-2">
+        <div className="bg-cream-100 dark:bg-[#0A0D14] rounded-2xl p-3 mb-4 border border-palm-900/10 dark:border-white/5 flex flex-col items-center justify-center gap-2">
           <canvas 
             ref={canvasRef} 
             width={300} 
@@ -399,22 +399,22 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
       {error && (
         <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl p-4 mt-4 flex items-center gap-3">
           <AlertCircle className="text-rose-400" />
-          <p className="text-sm text-rose-300">{error}</p>
+          <p className="text-sm text-rose-600 dark:text-rose-300 font-medium">{error}</p>
         </div>
       )}
 
       {result && (
-        <div className="bg-[#0A0D14] rounded-xl p-5 mt-4 border border-white/5 space-y-6 animate-in fade-in slide-in-from-top-2 duration-300">
+        <div className="bg-cream-50 dark:bg-[#0A0D14] rounded-2xl p-5 mt-4 border border-palm-900/10 dark:border-white/5 space-y-6 animate-in fade-in slide-in-from-top-2 duration-300">
           
           {/* Header & Score */}
-          <div className="flex items-start justify-between border-b border-white/5 pb-4">
+          <div className="flex items-start justify-between border-b border-palm-900/10 dark:border-white/5 pb-4">
             <div className="space-y-3">
               <div>
-                <h5 className="text-white font-medium flex items-center gap-2 mb-1">
+                <h5 className="text-palm-950 dark:text-white font-medium flex items-center gap-2 mb-1">
                   {(result.overall_pass || result.score === 100) ? '✨ Perfect Recitation!' : '⚠️ Try Again!'} 
                   <span className="text-xs text-slate-500 font-normal">(Attempt #{attemptCount})</span>
                 </h5>
-                <p className="text-sm text-slate-400">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   {(result.overall_pass || result.score === 100)
                     ? "SubhanAllah! Your pronunciation is 100% accurate!" 
                     : "Some words were pronounced incorrectly. Focus on the highlighted words and try again for 100% accuracy to earn +10 XP!"}
@@ -428,7 +428,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
                   <span>⭐ +10 XP Earned!</span>
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-semibold">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-white/5 border border-palm-900/10 dark:border-white/10 text-slate-500 dark:text-slate-400 text-xs font-semibold">
                   <Sparkles size={12} className="text-amber-400" />
                   <span>⭐ Achieve 100% accuracy to earn +10 XP</span>
                 </div>
@@ -441,7 +441,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
                     isPlayingAttempt 
                       ? 'bg-rose-500/20 text-rose-300 border-rose-500/30 hover:bg-rose-500/30' 
-                      : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30 hover:bg-indigo-500/30'
+                      : 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30 hover:bg-indigo-500/25'
                   }`}
                 >
                   {isPlayingAttempt ? <Pause size={12} fill="currentColor" /> : <Volume2 size={12} />}
@@ -459,7 +459,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
 
           {/* Word Matching Visualization */}
           {result.words && result.words.length > 0 && (
-            <div className="bg-white/[0.02] p-4 rounded-lg">
+            <div className="bg-white dark:bg-white/[0.02] border border-palm-900/5 dark:border-transparent p-4 rounded-2xl">
               <div className="flex flex-wrap gap-2 text-2xl font-nastaliq justify-end leading-loose" dir="rtl">
                 {result.words.map((w, i) => {
                   const isCorrect = w.matched !== undefined ? w.matched : w.correct;
@@ -476,13 +476,13 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
           {/* Pronunciation error details */}
           {result.words && result.words.length > 0 && result.words.some(w => w.correct === false) && (
             <div className="bg-rose-500/10 border border-rose-500/20 rounded-lg p-4 space-y-2 text-left" dir="ltr">
-              <h6 className="text-rose-300 font-semibold text-xs uppercase tracking-wider">Pronunciation feedback:</h6>
+              <h6 className="text-rose-600 dark:text-rose-300 font-semibold text-xs uppercase tracking-wider">Pronunciation feedback:</h6>
               {result.words.filter(w => w.correct === false).map((w, idx) => (
-                <div key={idx} className="text-xs text-slate-300 flex items-start gap-2">
+                <div key={idx} className="text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2">
                   <span className="text-rose-400">⚠️</span>
                   <div>
-                    <span className="font-bold text-white font-nastaliq text-sm ml-1" dir="rtl">"{w.word}"</span>: 
-                    <span className="text-slate-400"> {w.note || 'Incorrect pronunciation'}</span>
+                    <span className="font-bold text-palm-950 dark:text-white font-nastaliq text-sm ml-1" dir="rtl">"{w.word}"</span>: 
+                    <span className="text-slate-500 dark:text-slate-400"> {w.note || 'Incorrect pronunciation'}</span>
                     {w.letter && <span className="text-amber-400 ml-1">({w.issue} on letter "{w.letter}")</span>}
                   </div>
                 </div>
@@ -492,10 +492,10 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
 
           {/* Tips Section */}
           <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-lg p-4 text-left">
-            <h6 className="text-indigo-300 font-medium text-sm flex items-center gap-2 mb-3">
+            <h6 className="text-indigo-600 dark:text-indigo-300 font-medium text-sm flex items-center gap-2 mb-3">
               💡 Tips:
             </h6>
-            <ul className="text-sm text-slate-300 space-y-2 list-disc pl-5">
+            <ul className="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-5">
               <li>Listen to the reference pronunciation</li>
               <li>Speak clearly into the microphone</li>
               <li>Match the rhythm and tone</li>
@@ -504,8 +504,8 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
           </div>
 
           {/* Demo Footnote */}
-          <div className="pt-2 border-t border-white/5 flex justify-center">
-            <span className="text-[10px] text-slate-600 font-mono tracking-wider">
+          <div className="pt-2 border-t border-palm-900/10 dark:border-white/5 flex justify-center">
+            <span className="text-[10px] text-slate-400 dark:text-slate-600 font-mono tracking-wider">
               Analyzed using obadx/quran-muaalem (CTC Phoneme Alignment)
             </span>
           </div>

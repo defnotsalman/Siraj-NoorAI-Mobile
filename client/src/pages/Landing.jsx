@@ -181,7 +181,7 @@ export default function Landing() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#050508] text-slate-200 overflow-hidden font-sans selection:bg-amber-500/30 selection:text-amber-200">
+    <div className="min-h-screen bg-cream-100 dark:bg-night-950 text-slate-700 dark:text-slate-200 overflow-hidden font-sans selection:bg-gold-500/30 selection:text-gold-700 dark:selection:text-gold-200 transition-colors duration-300">
       
       {/* Global Click Effects */}
       <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
@@ -205,14 +205,14 @@ export default function Landing() {
         <motion.div 
           animate={{ scale: [1, 1.05, 1], opacity: [0.4, 0.6, 0.4] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-indigo-600/10 rounded-full blur-[120px]"
+          className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-palm-500/15 rounded-full blur-[120px]"
         />
         <motion.div 
           animate={{ scale: [1, 1.05, 1], opacity: [0.4, 0.6, 0.4] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-amber-500/10 rounded-full blur-[150px]"
+          className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-gold-500/15 rounded-full blur-[150px]"
         />
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-[0.03]"></div>
+        <div className="absolute inset-0 pattern-islamic opacity-60 dark:opacity-25"></div>
       </div>
 
       {/* Full-width Sticky Navigation Bar */}
@@ -220,26 +220,26 @@ export default function Landing() {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="fixed top-0 left-0 right-0 z-50 bg-[#050508]/80 backdrop-blur-xl border-b border-white/5 shadow-2xl"
+        className="fixed top-0 left-0 right-0 z-50 bg-cream-100/85 dark:bg-night-950/85 backdrop-blur-xl border-b border-palm-900/10 dark:border-white/5 shadow-soft dark:shadow-2xl"
       >
         <nav className="flex items-center justify-between w-full px-6 md:px-10 lg:px-16 py-3 sm:py-4">
           <div className="flex items-center gap-2 sm:gap-3">
             <img src="/logo.jpg" alt="NoorKids Logo" className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl shadow-[0_0_15px_rgba(245,158,11,0.3)] border border-white/20 hover:scale-105 transition-transform" />
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-white drop-shadow-md hidden sm:block">NoorKids</span>
+            <span className="text-xl sm:text-2xl font-black tracking-tight text-gradient-brand drop-shadow-md hidden sm:block">NoorKids</span>
           </div>
-          <div className="hidden md:flex items-center gap-8 text-sm sm:text-base font-medium text-slate-300">
-            <a href="#features" onClick={(e) => handleScrollTo(e, 'features')} className="hover:text-amber-400 transition-colors">Features</a>
-            <a href="#how-it-works" onClick={(e) => handleScrollTo(e, 'how-it-works')} className="hover:text-amber-400 transition-colors">How it Works</a>
-            <a href="#mission" onClick={(e) => handleScrollTo(e, 'mission')} className="hover:text-amber-400 transition-colors">Our Mission</a>
-            <a href="#contact" onClick={(e) => handleScrollTo(e, 'contact')} className="hover:text-amber-400 transition-colors">Contact Us</a>
+          <div className="hidden md:flex items-center gap-8 text-sm sm:text-base font-semibold text-slate-600 dark:text-slate-300">
+            <a href="#features" onClick={(e) => handleScrollTo(e, 'features')} className="hover:text-palm-600 dark:hover:text-gold-400 transition-colors">Features</a>
+            <a href="#how-it-works" onClick={(e) => handleScrollTo(e, 'how-it-works')} className="hover:text-palm-600 dark:hover:text-gold-400 transition-colors">How it Works</a>
+            <a href="#mission" onClick={(e) => handleScrollTo(e, 'mission')} className="hover:text-palm-600 dark:hover:text-gold-400 transition-colors">Our Mission</a>
+            <a href="#contact" onClick={(e) => handleScrollTo(e, 'contact')} className="hover:text-palm-600 dark:hover:text-gold-400 transition-colors">Contact Us</a>
           </div>
           <div className="flex items-center gap-3 sm:gap-4">
-            <Link to="/login" className="text-slate-300 hover:text-white font-medium transition-colors text-sm sm:text-base px-2">Log In</Link>
+            <Link to="/login" className="text-slate-600 dark:text-slate-300 hover:text-palm-700 dark:hover:text-white font-semibold transition-colors text-sm sm:text-base px-2">Log In</Link>
             <Link to="/register">
               <motion.button 
                 whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(99,102,241,0.5)" }}
                 whileTap={{ scale: 0.95 }}
-                className="bg-gradient-to-r from-indigo-500 to-violet-600 text-white px-5 py-2 sm:px-6 sm:py-2.5 rounded-full font-bold shadow-[0_0_20px_rgba(99,102,241,0.3)] text-sm sm:text-base whitespace-nowrap"
+                className="bg-gradient-to-r from-palm-600 to-palm-500 text-white px-5 py-2 sm:px-6 sm:py-2.5 rounded-full font-bold shadow-palm-glow text-sm sm:text-base whitespace-nowrap"
               >
                 Sign Up
               </motion.button>
@@ -255,7 +255,7 @@ export default function Landing() {
           <motion.div 
             animate={{ y: [-4, 4, -4] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 font-bold text-xs sm:text-sm mb-6 sm:mb-8 shadow-[0_0_20px_rgba(99,102,241,0.15)]"
+            className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-palm-600/10 border border-palm-600/25 text-palm-700 dark:text-palm-300 font-bold text-xs sm:text-sm mb-6 sm:mb-8 shadow-soft"
           >
             <Sparkles size={14} className="sm:w-4 sm:h-4" /> A New Way to Learn
           </motion.div>
@@ -264,7 +264,7 @@ export default function Landing() {
             initial="hidden"
             animate="visible"
             variants={staggerContainer}
-            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white via-amber-100 to-amber-500 tracking-tight leading-[1.15] md:leading-[1.1] mb-6 sm:mb-8 drop-shadow-2xl max-w-5xl"
+            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-br from-palm-800 via-palm-600 to-gold-500 dark:from-white dark:via-amber-100 dark:to-amber-500 tracking-tight leading-[1.15] md:leading-[1.1] mb-6 sm:mb-8 drop-shadow-2xl max-w-5xl"
           >
             <motion.span className="block" variants={fadeUpVariant}>A Magical Journey</motion.span>
             <motion.span className="block" variants={fadeUpVariant}>Through Islamic Stories.</motion.span>
@@ -274,7 +274,7 @@ export default function Landing() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="text-base sm:text-lg md:text-2xl text-slate-400 max-w-2xl mb-8 sm:mb-12 leading-relaxed font-medium px-2"
+            className="text-base sm:text-lg md:text-2xl text-slate-600 dark:text-slate-400 max-w-2xl mb-8 sm:mb-12 leading-relaxed font-medium px-2"
           >
             Immerse your children in beautifully written tales, interactive quizzes, and a safe AI companion that makes learning about Islam an unforgettable adventure.
           </motion.p>
@@ -289,7 +289,7 @@ export default function Landing() {
               <motion.button 
                 whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(245,158,11,0.6)" }}
                 whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-auto flex items-center justify-center gap-2 sm:gap-3 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 px-6 py-3.5 sm:px-8 sm:py-4 md:px-10 md:py-5 rounded-full font-black text-base sm:text-lg md:text-xl shadow-[0_0_30px_rgba(245,158,11,0.4)]"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 sm:gap-3 bg-gradient-to-r from-gold-400 to-gold-500 text-palm-950 px-6 py-3.5 sm:px-8 sm:py-4 md:px-10 md:py-5 rounded-full font-black text-base sm:text-lg md:text-xl shadow-gold-glow"
               >
                 Start Reading for Free 
                 <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -304,9 +304,9 @@ export default function Landing() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={staggerContainer}
-          className="mb-20 sm:mb-32 w-full bg-[#050810] border-y border-white/5 shadow-2xl"
+          className="mb-20 sm:mb-32 w-full bg-white/80 dark:bg-night-900 border-y border-palm-900/10 dark:border-white/5 shadow-soft dark:shadow-2xl rounded-[2rem]"
         >
-          <div className="max-w-7xl mx-auto py-8 px-4 flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-white/10">
+          <div className="max-w-7xl mx-auto py-8 px-4 flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-palm-900/10 dark:divide-white/10">
             {[
               { label: "Happy Kids", num: 10000, suffix: "+" },
               { label: "Stories & Quizzes", num: 500, suffix: "+" },
@@ -314,7 +314,7 @@ export default function Landing() {
               { label: "Parent Rating", num: 4.9, suffix: "/5" }
             ].map((stat, idx) => (
               <motion.div key={idx} variants={fadeUpVariant} className="flex-1 flex flex-col items-center justify-center text-center py-6 md:py-2 px-4">
-                <div className="text-4xl md:text-5xl font-black text-white mb-3 tracking-tight">
+                <div className="text-4xl md:text-5xl font-black text-palm-800 dark:text-white mb-3 tracking-tight">
                   <AnimatedCounter from={0} to={stat.num} suffix={stat.suffix} />
                 </div>
                 <div className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-[0.2em]">{stat.label}</div>
@@ -340,12 +340,12 @@ export default function Landing() {
           >
             <motion.div 
               whileHover={{ rotate: 8, scale: 1.1 }}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-6 sm:mb-8 shadow-[0_0_20px_rgba(99,102,241,0.2)]"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-3xl bg-palm-500/15 border border-palm-500/30 flex items-center justify-center text-palm-600 dark:text-palm-300 mb-6 sm:mb-8 shadow-soft"
             >
               <BookOpen size={28} className="sm:w-8 sm:h-8" />
             </motion.div>
-            <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">Captivating Stories</h3>
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-medium">
+            <h3 className="text-xl sm:text-2xl font-bold text-palm-950 dark:text-white mb-3 sm:mb-4">Captivating Stories</h3>
+            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
               A growing library of beautifully written, age-appropriate stories covering Prophets, Sahaba, and core Islamic morals.
             </p>
           </motion.div>
@@ -358,12 +358,12 @@ export default function Landing() {
           >
             <motion.div 
               whileHover={{ rotate: -8, scale: 1.1 }}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-6 sm:mb-8 shadow-[0_0_20px_rgba(245,158,11,0.2)]"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-3xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-600 dark:text-gold-400 mb-6 sm:mb-8 shadow-soft"
             >
               <Trophy size={28} className="sm:w-8 sm:h-8" />
             </motion.div>
-            <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">Earn XP & Badges</h3>
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-medium">
+            <h3 className="text-xl sm:text-2xl font-bold text-palm-950 dark:text-white mb-3 sm:mb-4">Earn XP & Badges</h3>
+            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
               Gamified learning keeps kids motivated! Take quizzes after every story to earn XP, maintain daily streaks, and unlock achievements.
             </p>
           </motion.div>
@@ -376,12 +376,12 @@ export default function Landing() {
           >
             <motion.div 
               whileHover={{ rotate: 8, scale: 1.1 }}
-              className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-fuchsia-500/20 border border-fuchsia-500/30 flex items-center justify-center text-fuchsia-400 mb-6 sm:mb-8 shadow-[0_0_20px_rgba(217,70,239,0.2)]"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-3xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-600 dark:text-teal-300 mb-6 sm:mb-8 shadow-soft"
             >
               <Bot size={28} className="sm:w-8 sm:h-8" />
             </motion.div>
-            <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 sm:mb-4">Interactive AI Guide</h3>
-            <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-medium">
+            <h3 className="text-xl sm:text-2xl font-bold text-palm-950 dark:text-white mb-3 sm:mb-4">Interactive AI Guide</h3>
+            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
               Have a question about a story? Our safe, custom-tuned AI companion is always ready to explain Islamic concepts in a kid-friendly way.
             </p>
           </motion.div>
@@ -404,30 +404,30 @@ export default function Landing() {
                 <motion.div 
                   animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }}
                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute inset-0 bg-fuchsia-500/30 rounded-full blur-2xl"
+                  className="absolute inset-0 bg-palm-500/30 rounded-full blur-2xl"
                 />
                 <motion.div 
                   animate={{ y: [-10, 10, -10] }}
                   transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute inset-0 bg-gradient-to-br from-[#1e1b4b] to-[#4c1d95] rounded-full border-4 border-fuchsia-500/30 shadow-[0_0_40px_rgba(217,70,239,0.3)] flex items-center justify-center overflow-hidden"
+                  className="absolute inset-0 bg-gradient-to-br from-palm-800 to-teal-700 rounded-full border-4 border-gold-400/40 shadow-lift flex items-center justify-center overflow-hidden"
                 >
-                  <Bot size={80} className="text-fuchsia-300 drop-shadow-[0_0_15px_rgba(217,70,239,0.5)]" />
+                  <Bot size={80} className="text-gold-300 drop-shadow-[0_0_15px_rgba(245,158,11,0.5)]" />
                 </motion.div>
               </div>
             </motion.div>
             
             {/* Content Column */}
             <div className="flex-1 relative z-10 text-center md:text-left">
-              <motion.div variants={fadeUpVariant} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/30 text-fuchsia-400 font-bold text-xs mb-4">
+              <motion.div variants={fadeUpVariant} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-palm-600/10 border border-palm-600/25 text-palm-700 dark:text-palm-300 font-bold text-xs mb-4">
                 <Bot size={14} /> Powered by Safe AI
               </motion.div>
-              <motion.h2 variants={fadeUpVariant} className="text-3xl sm:text-4xl font-black text-white mb-4 leading-tight">
+              <motion.h2 variants={fadeUpVariant} className="text-3xl sm:text-4xl font-black text-palm-950 dark:text-white mb-4 leading-tight">
                 Meet Noor, Your Child's Learning Companion
               </motion.h2>
-              <motion.p variants={fadeUpVariant} className="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
+              <motion.p variants={fadeUpVariant} className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 Noor is a specially trained AI designed exclusively for NoorKids. It answers questions directly related to the stories your child is reading, gently explaining Islamic concepts in a way young minds can grasp.
               </motion.p>
-              <motion.p variants={fadeUpVariant} className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+              <motion.p variants={fadeUpVariant} className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
                 Strict guardrails ensure Noor never leaves the safe topic boundary, providing a secure, uplifting, and highly educational conversational experience.
               </motion.p>
               
@@ -439,7 +439,7 @@ export default function Landing() {
                 ].map((chip, idx) => (
                   <motion.div key={idx} variants={fadeUpVariant} className={`flex items-center gap-2 px-4 py-2 rounded-xl border ${chip.bg} ${chip.border}`}>
                     <chip.icon size={16} className={chip.color} />
-                    <span className="text-sm font-bold text-slate-200">{chip.text}</span>
+                    <span className="text-sm font-bold text-slate-700 dark:text-slate-200">{chip.text}</span>
                   </motion.div>
                 ))}
               </motion.div>
@@ -459,7 +459,7 @@ export default function Landing() {
           <motion.div variants={fadeUpVariant} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold text-xs sm:text-sm mb-4 sm:mb-6">
             Simple & Effective
           </motion.div>
-          <motion.h2 variants={fadeUpVariant} className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-10 sm:mb-16">
+          <motion.h2 variants={fadeUpVariant} className="text-3xl sm:text-4xl md:text-5xl font-black text-palm-950 dark:text-white mb-10 sm:mb-16">
             How NoorKids Works
           </motion.h2>
           
@@ -469,20 +469,20 @@ export default function Landing() {
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, amount: 0.8 }}
               transition={{ duration: 1, ease: "easeInOut", delay: 0.3 }}
-              className="hidden md:block absolute top-12 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-indigo-500 via-amber-500 to-emerald-500 z-0 origin-left"
+              className="hidden md:block absolute top-12 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-palm-500 via-gold-500 to-teal-500 z-0 origin-left"
             ></motion.div>
             
             {[
-              { num: 1, title: "Read a Story", desc: "Immerse in beautifully written, values-based Islamic tales tailored for children.", color: "text-indigo-400" },
-              { num: 2, title: "Take the Quiz", desc: "Test comprehension and reinforce learning with engaging interactive quizzes.", color: "text-amber-400" },
-              { num: 3, title: "Earn Rewards", desc: "Gain XP, build reading streaks, and unlock amazing achievement badges!", color: "text-emerald-400" },
+              { num: 1, title: "Read a Story", desc: "Immerse in beautifully written, values-based Islamic tales tailored for children.", color: "text-palm-600 dark:text-palm-300" },
+              { num: 2, title: "Take the Quiz", desc: "Test comprehension and reinforce learning with engaging interactive quizzes.", color: "text-gold-600 dark:text-gold-400" },
+              { num: 3, title: "Earn Rewards", desc: "Gain XP, build reading streaks, and unlock amazing achievement badges!", color: "text-teal-600 dark:text-teal-300" },
             ].map((step) => (
               <motion.div key={step.num} variants={fadeUpVariant} className="relative z-10 flex flex-col items-center">
-                <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0a1128] border-4 border-[#1e293b] flex items-center justify-center text-xl sm:text-2xl font-black ${step.color} mb-4 sm:mb-6 shadow-xl`}>
+                <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white dark:bg-night-900 border-4 border-gold-400/60 dark:border-white/10 flex items-center justify-center text-xl sm:text-2xl font-black ${step.color} mb-4 sm:mb-6 shadow-lift`}>
                   {step.num}
                 </div>
-                <h4 className="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">{step.title}</h4>
-                <p className="text-slate-400 text-sm max-w-[250px] sm:max-w-xs">{step.desc}</p>
+                <h4 className="text-lg sm:text-xl font-bold text-palm-950 dark:text-white mb-2 sm:mb-3">{step.title}</h4>
+                <p className="text-slate-500 dark:text-slate-400 text-sm max-w-[250px] sm:max-w-xs font-medium">{step.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -917,9 +917,9 @@ export default function Landing() {
               <div>
                 <h4 className="text-white font-bold mb-4">Quick Links</h4>
                 <ul className="space-y-3 text-sm text-slate-400">
-                  <li><a href="#features" onClick={(e) => handleScrollTo(e, 'features')} className="hover:text-amber-400 transition-colors">Features</a></li>
-                  <li><a href="#how-it-works" onClick={(e) => handleScrollTo(e, 'how-it-works')} className="hover:text-amber-400 transition-colors">How it Works</a></li>
-                  <li><a href="#mission" onClick={(e) => handleScrollTo(e, 'mission')} className="hover:text-amber-400 transition-colors">Our Mission</a></li>
+                  <li><a href="#features" onClick={(e) => handleScrollTo(e, 'features')} className="hover:text-palm-600 dark:hover:text-gold-400 transition-colors">Features</a></li>
+                  <li><a href="#how-it-works" onClick={(e) => handleScrollTo(e, 'how-it-works')} className="hover:text-palm-600 dark:hover:text-gold-400 transition-colors">How it Works</a></li>
+                  <li><a href="#mission" onClick={(e) => handleScrollTo(e, 'mission')} className="hover:text-palm-600 dark:hover:text-gold-400 transition-colors">Our Mission</a></li>
                   <li><a href="#faq" onClick={(e) => handleScrollTo(e, 'faq')} className="hover:text-amber-400 transition-colors">FAQs</a></li>
                 </ul>
               </div>

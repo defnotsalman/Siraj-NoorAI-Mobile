@@ -32,51 +32,56 @@ function Dashboard() {
   
   return (
     <div className="max-w-7xl mx-auto px-4 pt-8 md:pt-12">
-      <div className="relative overflow-hidden rounded-[2.5rem] p-8 md:p-12 shadow-[0_20px_50px_rgba(245,158,11,0.15)] bg-gradient-to-br from-amber-400 to-orange-500 border border-amber-300/50">
-        
-        {/* Decorative inner glow */}
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-white/20 rounded-full blur-3xl pointer-events-none" />
-        
+      <div className="relative overflow-hidden rounded-[2.5rem] p-8 md:p-12 shadow-lift bg-gradient-to-br from-palm-800 via-palm-600 to-teal-600 border border-gold-400/40">
+
+        {/* Islamic geometric pattern + decorative glow */}
+        <div className="absolute inset-0 pattern-islamic-gold pointer-events-none" />
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-gold-400/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-72 h-72 bg-white/10 rounded-full blur-3xl pointer-events-none" />
+
         <div className="relative z-10 flex flex-col xl:flex-row gap-6 md:gap-8 justify-between items-center">
-          
-          <div className="text-center xl:text-left text-slate-900 flex-1">
+
+          <div className="text-center xl:text-left text-white flex-1">
+            <span className="inline-block text-[11px] font-black uppercase tracking-[0.2em] text-gold-300 bg-white/10 border border-gold-400/30 px-3 py-1 rounded-full mb-3">
+              🌙 Siraj NoorAI
+            </span>
             <h2 className="text-4xl md:text-5xl font-black mb-2 tracking-tight drop-shadow-sm">
-              Assalamu Alaikum, <span className="whitespace-nowrap">{profile?.displayName || 'Friend'} 👋</span>
+              Assalamu Alaikum, <span className="whitespace-nowrap text-gold-300">{profile?.displayName || 'Friend'} 👋</span>
             </h2>
-            <p className="text-xl md:text-2xl font-medium text-amber-900/80 mb-4">
+            <p className="text-xl md:text-2xl font-medium text-palm-50/85 mb-5">
               Welcome back to your reading journey!
             </p>
             <Link
               to="/leaderboard"
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-slate-900/90 text-amber-300 font-bold text-sm shadow-lg hover:scale-105 transition-transform"
+              className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-palm-950 font-black text-sm shadow-gold-glow btn-press"
             >
               <Trophy size={16} /> See My Journey
             </Link>
           </div>
 
           <div className="flex gap-3 md:gap-4 flex-wrap justify-center shrink-0 pb-2 xl:pb-0 w-full xl:w-auto">
-            
-            <div className="bg-white/90 backdrop-blur-md rounded-2xl px-4 md:px-6 py-4 shadow-xl border border-white/50 flex flex-col items-center min-w-[100px] md:min-w-[120px] transition-transform hover:scale-105">
+
+            <div className="bg-white rounded-3xl px-4 md:px-6 py-4 shadow-lift flex flex-col items-center min-w-[100px] md:min-w-[120px] card-pop">
               <div className="text-orange-500 mb-2 bg-orange-100 p-2 md:p-3 rounded-full">
                 <Flame size={24} strokeWidth={2.5} className="md:w-7 md:h-7" />
               </div>
-              <div className="text-2xl md:text-3xl font-black text-slate-800">{displayStreak}</div>
+              <div className="text-2xl md:text-3xl font-black text-palm-950">{displayStreak}</div>
               <div className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Day Streak</div>
             </div>
 
-            <div className="bg-white/90 backdrop-blur-md rounded-2xl px-4 md:px-6 py-4 shadow-xl border border-white/50 flex flex-col items-center min-w-[100px] md:min-w-[120px] transition-transform hover:scale-105">
-              <div className="text-amber-500 mb-2 bg-amber-100 p-2 md:p-3 rounded-full">
+            <div className="bg-white rounded-3xl px-4 md:px-6 py-4 shadow-lift flex flex-col items-center min-w-[100px] md:min-w-[120px] card-pop">
+              <div className="text-gold-500 mb-2 bg-gold-100 p-2 md:p-3 rounded-full">
                 <Star size={24} strokeWidth={2.5} className="md:w-7 md:h-7" />
               </div>
-              <div className="text-2xl md:text-3xl font-black text-slate-800">{displayXp}</div>
+              <div className="text-2xl md:text-3xl font-black text-palm-950">{displayXp}</div>
               <div className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Total XP</div>
             </div>
 
-            <div className="bg-white/90 backdrop-blur-md rounded-2xl px-4 md:px-6 py-4 shadow-xl border border-white/50 flex flex-col items-center min-w-[100px] md:min-w-[120px] transition-transform hover:scale-105">
-              <div className="text-blue-500 mb-2 bg-blue-100 p-2 md:p-3 rounded-full">
+            <div className="bg-white rounded-3xl px-4 md:px-6 py-4 shadow-lift flex flex-col items-center min-w-[100px] md:min-w-[120px] card-pop">
+              <div className="text-palm-600 mb-2 bg-palm-100 p-2 md:p-3 rounded-full">
                 <BookOpen size={24} strokeWidth={2.5} className="md:w-7 md:h-7" />
               </div>
-              <div className="text-2xl md:text-3xl font-black text-slate-800">{displayStoriesRead}</div>
+              <div className="text-2xl md:text-3xl font-black text-palm-950">{displayStoriesRead}</div>
               <div className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Story Reads</div>
             </div>
 

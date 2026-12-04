@@ -118,29 +118,29 @@ function Achievements() {
     <div className="max-w-7xl mx-auto px-4 py-12">
       
       {/* Header & Progress Summary */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 bg-[#131722]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 shadow-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 card-surface rounded-[2rem] p-6">
         <div className="flex items-center gap-3">
-          <div className="bg-amber-400/20 p-3 rounded-2xl text-amber-400 border border-amber-400/30">
+          <div className="bg-gold-400/20 p-3 rounded-2xl text-gold-600 dark:text-gold-400 border border-gold-400/30">
             <Trophy size={28} />
           </div>
           <div>
-            <h2 className="text-2xl text-white font-black tracking-tight">
+            <h2 className="text-2xl text-palm-950 dark:text-white font-black tracking-tight">
               Achievements & Badges 🏆
             </h2>
-            <p className="text-xs text-slate-400 font-medium">
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
               Complete stories, quizzes, and games to unlock all badges!
             </p>
           </div>
         </div>
 
-        <div className="w-full md:w-64 bg-white/5 rounded-2xl p-3 border border-white/10">
+        <div className="w-full md:w-64 bg-cream-100 dark:bg-white/5 rounded-2xl p-3 border border-palm-900/10 dark:border-white/10">
           <div className="flex items-center justify-between text-xs font-bold mb-1.5">
-            <span className="text-slate-300">{unlockedCount} of {badges.length} Badges</span>
-            <span className="text-amber-400">{progressPercent}%</span>
+            <span className="text-slate-600 dark:text-slate-300">{unlockedCount} of {badges.length} Badges</span>
+            <span className="text-gold-600 dark:text-gold-400">{progressPercent}%</span>
           </div>
-          <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden p-0.5 border border-white/5">
-            <div 
-              className="bg-gradient-to-r from-amber-400 to-amber-500 h-full rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]" 
+          <div className="w-full bg-palm-900/10 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden p-0.5 border border-palm-900/5 dark:border-white/5">
+            <div
+              className="bg-gradient-to-r from-gold-400 to-gold-500 h-full rounded-full transition-all duration-500 shadow-gold-glow"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -157,19 +157,19 @@ function Achievements() {
             <div
               key={badge.id}
               className={`relative rounded-[2rem] p-6 text-center transition-all duration-300 group flex flex-col items-center justify-between overflow-hidden border ${
-                badge.unlocked 
-                  ? "bg-gradient-to-b from-white/[0.08] to-white/[0.02] border-amber-400/40 text-white hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(245,158,11,0.2)] cursor-pointer" 
-                  : "bg-[#131722]/60 border-white/5 text-slate-500 opacity-75"
+                badge.unlocked
+                  ? "bg-white dark:bg-white/[0.06] border-gold-400/50 shadow-soft text-palm-950 dark:text-white hover:-translate-y-2 hover:shadow-lift cursor-pointer"
+                  : "card-surface text-slate-500 opacity-80"
               }`}
             >
               {/* Lock / Unlocked Status Badge */}
               <div className="absolute top-3.5 right-3.5 z-10">
                 {badge.unlocked ? (
-                  <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)] group-hover:scale-110 transition-transform duration-300" title="Unlocked!">
+                  <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-500 dark:text-emerald-400 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)] group-hover:scale-110 transition-transform duration-300" title="Unlocked!">
                     <CheckCircle2 size={16} className="stroke-[2.5]" />
                   </div>
                 ) : (
-                  <div className="w-8 h-8 rounded-full bg-slate-900/90 border border-white/10 text-slate-500 flex items-center justify-center shadow-md" title="Locked">
+                  <div className="w-8 h-8 rounded-full bg-cream-200 dark:bg-slate-900/90 border border-palm-900/10 dark:border-white/10 text-slate-500 flex items-center justify-center shadow-md" title="Locked">
                     <Lock size={14} className="stroke-[2.5]" />
                   </div>
                 )}
@@ -184,32 +184,32 @@ function Achievements() {
               
               {/* Badge Titles */}
               <div className="mb-3">
-                <h3 className={`font-black text-sm md:text-base ${badge.unlocked ? "text-white" : "text-slate-400"}`}>
+                <h3 className={`font-black text-sm md:text-base ${badge.unlocked ? "text-palm-950 dark:text-white" : "text-slate-500 dark:text-slate-400"}`}>
                   {badge.text}
                 </h3>
-                <span className="text-[11px] font-urdu font-bold text-amber-300/80 block">
+                <span className="text-[11px] font-urdu font-bold text-gold-600/90 dark:text-amber-300/80 block">
                   {badge.urduText}
                 </span>
-                <p className="text-[11px] text-slate-400 mt-1 font-medium leading-tight">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-medium leading-tight">
                   {badge.description}
                 </p>
               </div>
 
               {/* Progress Footer */}
-              <div className="w-full pt-2 border-t border-white/5">
+              <div className="w-full pt-2 border-t border-palm-900/10 dark:border-white/5">
                 {badge.unlocked ? (
-                  <span className="inline-block text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                  <span className="inline-block text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
                     Unlocked! 🎉
                   </span>
                 ) : (
                   <div className="w-full">
-                    <div className="flex justify-between text-[10px] text-slate-400 font-bold mb-1">
+                    <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400 font-bold mb-1">
                       <span>Progress</span>
                       <span>{badge.current} / {badge.target}</span>
                     </div>
-                    <div className="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-                      <div 
-                        className="bg-amber-400 h-full rounded-full transition-all duration-300"
+                    <div className="w-full bg-palm-900/10 dark:bg-slate-900 h-1.5 rounded-full overflow-hidden">
+                      <div
+                        className="bg-gold-400 h-full rounded-full transition-all duration-300"
                         style={{ width: `${percent}%` }}
                       />
                     </div>

@@ -51,24 +51,24 @@ function StoryLibrary() {
 
       <div className="flex flex-col md:flex-row items-center justify-between mb-12 gap-6">
         <div>
-          <h2 className="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500 mb-4 tracking-tight flex items-center gap-3">
-            <Sparkles className="text-amber-400" /> Featured Stories
+          <h2 className="text-3xl md:text-5xl font-black text-gradient-brand mb-4 tracking-tight flex items-center gap-3">
+            <Sparkles className="text-gold-500" /> Featured Stories
           </h2>
-          <p className="text-lg text-slate-400 font-medium">
+          <p className="text-lg text-slate-500 dark:text-slate-400 font-medium">
             Begin your beautiful Islamic adventure today.
           </p>
         </div>
-        
-        <Link 
+
+        <Link
           to="/stories"
-          className="hidden md:flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-6 py-3 rounded-full font-bold transition-all border border-white/5"
+          className="hidden md:flex items-center gap-2 card-surface text-palm-800 dark:text-white px-6 py-3 rounded-full font-bold btn-press"
         >
           View All Stories <ArrowRight size={18} />
         </Link>
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-20 text-amber-400">
+        <div className="flex justify-center py-20 text-gold-500">
           <Loader2 size={48} className="animate-spin" />
         </div>
       ) : (
@@ -80,9 +80,9 @@ function StoryLibrary() {
       )}
 
       <div className="mt-10 flex justify-center md:hidden">
-        <Link 
+        <Link
           to="/stories"
-          className="flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 px-8 py-4 rounded-full font-bold transition-all shadow-[0_0_15px_rgba(245,158,11,0.3)]"
+          className="flex items-center gap-2 bg-gradient-to-r from-gold-400 to-gold-500 text-palm-950 px-8 py-4 rounded-full font-black shadow-gold-glow btn-press"
         >
           View All Stories <ArrowRight size={18} />
         </Link>

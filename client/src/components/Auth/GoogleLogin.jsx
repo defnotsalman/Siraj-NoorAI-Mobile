@@ -30,7 +30,7 @@ function GoogleLogin() {
       <button
         onClick={handleGoogleLogin}
         disabled={loading}
-        className="w-full flex items-center justify-center gap-3 bg-[#141824] border border-[#2A2F3E] text-slate-300 py-3.5 rounded-xl hover:bg-[#1C2132] hover:text-white hover:border-white/20 transition-all font-semibold disabled:opacity-50 group"
+        className="w-full flex items-center justify-center gap-3 bg-white dark:bg-[#101a15] border border-palm-900/15 dark:border-white/10 text-slate-600 dark:text-slate-300 py-3.5 rounded-full hover:bg-cream-100 dark:hover:bg-white/10 hover:text-palm-800 dark:hover:text-white hover:border-palm-500/40 transition-all font-semibold disabled:opacity-50 group btn-press"
       >
         {loading ? (
           <Loader2 className="w-5 h-5 animate-spin text-slate-400" />
