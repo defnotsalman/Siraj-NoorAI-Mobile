@@ -86,6 +86,26 @@ export default function SurahDetails() {
   const [hideState, setHideState] = useState({});
   const peekTimersRef = useRef({});
 
+  // Phase 6 — Recite & Reveal state, per ayah number:
+  // { [ayahNumber]: { active, revealed } } — PracticeRecitation advances
+  // `revealed` live while the child recites; words before it render clear.
+  const [revealState, setRevealState] = useState({});
+
+  const handleToggleReveal = (ayahNumber, enabled) => {
+    setRevealState(prev => ({
+      ...prev,
+      [ayahNumber]: { active: enabled, revealed: 0 }
+    }));
+  };
+
+  const handleRevealProgress = (ayahNumber, revealed) => {
+    setRevealState(prev => {
+      const cur = prev[ayahNumber];
+      if (!cur?.active || (cur.revealed || 0) === revealed) return prev;
+      return { ...prev, [ayahNumber]: { ...cur, revealed } };
+    });
+  };
+
   // ── Phase 4 (Furqan-inspired): Tajweed Colours, Tap-a-Word, Ayah Bookmarks ──
   const [searchParams] = useSearchParams();
   const [tajweedOn, setTajweedOn] = useState(false);
@@ -257,6 +277,24 @@ export default function SurahDetails() {
       setIsDownloading(false);
       setTimeout(() => setDownloadProgress(0), 2000);
     }
+  };
+
+  // Phase 6 — Recite & Reveal rendering: words before the reveal pointer are
+  // clear with a soft green highlight; the rest stay blurred until recited.
+  const renderRevealText = (ayah, revealed) => {
+    const words = ayah.text.split(/\s+/).filter(Boolean);
+    return words.map((word, i) => (
+      <span
+        key={i}
+        className={
+          i < revealed
+            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 rounded-lg px-1 transition-all duration-500'
+            : 'blur-md select-none transition-all duration-500'
+        }
+      >
+        {word}{' '}
+      </span>
+    ));
   };
 
   // Renders the inside of the ayah text area for the active Phase 4 modes.
@@ -630,7 +668,9 @@ export default function SurahDetails() {
                 dir="rtl"
                 aria-hidden={!!(hideState[ayah.numberInSurah]?.hidden && !hideState[ayah.numberInSurah]?.peeking)}
               >
-                {renderAyahText(ayah)}
+                {revealState[ayah.numberInSurah]?.active
+                  ? renderRevealText(ayah, revealState[ayah.numberInSurah]?.revealed || 0)
+                  : renderAyahText(ayah)}
               </div>
             </div>
 
@@ -657,6 +697,9 @@ export default function SurahDetails() {
                 hideMode={!!hideState[ayah.numberInSurah]?.hidden}
                 onToggleHideMode={(enabled) => handleToggleHide(ayah.numberInSurah, enabled)}
                 onPeek={() => handlePeek(ayah.numberInSurah)}
+                revealMode={!!revealState[ayah.numberInSurah]?.active}
+                onToggleRevealMode={(enabled) => handleToggleReveal(ayah.numberInSurah, enabled)}
+                onRevealProgress={(count) => handleRevealProgress(ayah.numberInSurah, count)}
               />
             </div>
           </div>

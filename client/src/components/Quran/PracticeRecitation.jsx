@@ -4,8 +4,9 @@ import { Mic, Square, Loader2, AlertCircle, Volume2, Play, Pause, Star, Sparkles
 import useAuth from '../../hooks/useAuth';
 import { updateUserProfile } from '../../services/profile';
 import { saveRecitationAttempt } from '../../services/recitationHistory';
+import { advanceReveal, splitWords } from '../../utils/revealMatch';
 
-export default function PracticeRecitation({ surahNumber, ayahNumber, targetText, hideMode = false, onToggleHideMode, onPeek }) {
+export default function PracticeRecitation({ surahNumber, ayahNumber, targetText, hideMode = false, onToggleHideMode, onPeek, revealMode = false, onToggleRevealMode, onRevealProgress }) {
   const { user, profile, refreshProfile } = useAuth();
   const [xpAwarded, setXpAwarded] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
@@ -19,6 +20,114 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
   // Hide & Recite: true once the child peeks at the hidden ayah during the
   // current attempt cycle; reset after the graded attempt is saved.
   const peekedRef = useRef(false);
+
+  // ── Phase 6: Recite & Reveal ──────────────────────────────────────────────
+  // While recording in reveal mode, every ~4s the audio captured SO FAR is
+  // sent to the same grading endpoint; the returned transcript advances a
+  // reveal pointer (utils/revealMatch) and the parent un-blurs those words.
+  // Reveal is best-effort only: it never blocks or loses the recording.
+  const [revealedCount, setRevealedCount] = useState(0);
+  const [revealFailed, setRevealFailed] = useState(false);
+  const modeRef = useRef('normal'); // 'normal' | 'hide' | 'reveal'
+  const revealTimerRef = useRef(null);
+  const revealInFlightRef = useRef(false);
+  const revealStateRef = useRef({ pointer: 0, transcriptCursor: 0 });
+  const revealChecksRef = useRef(0);   // chunk checks attempted this recording
+  const revealWorkedRef = useRef(false); // at least one chunk check succeeded
+  const totalWords = splitWords(targetText).length;
+  const mode = revealMode ? 'reveal' : hideMode ? 'hide' : 'normal';
+
+  const resetReveal = () => {
+    revealStateRef.current = { pointer: 0, transcriptCursor: 0 };
+    setRevealedCount(0);
+    onRevealProgress?.(0);
+  };
+
+  const switchMode = (next) => {
+    if (isRecording || isGrading) return;
+    modeRef.current = next;
+    if (next === 'hide') {
+      onToggleRevealMode?.(false);
+      peekedRef.current = false;
+      onToggleHideMode?.(true);
+    } else if (next === 'reveal') {
+      onToggleHideMode?.(false);
+      setRevealFailed(false);
+      resetReveal();
+      onToggleRevealMode?.(true);
+    } else {
+      onToggleHideMode?.(false);
+      onToggleRevealMode?.(false);
+    }
+  };
+
+  const stopRevealTimer = () => {
+    if (revealTimerRef.current) {
+      clearInterval(revealTimerRef.current);
+      revealTimerRef.current = null;
+    }
+  };
+
+  // One live-reveal check: POST the prefix audio to the normal practice
+  // endpoint and advance the pointer from the returned transcript.
+  // Any failure is silent — the tick is simply skipped.
+  const runRevealCheck = async () => {
+    if (revealInFlightRef.current) return; // never stack requests
+    if (!audioChunksRef.current.length) return;
+    const mimeTypeUsed = mediaRecorderRef.current?.mimeType || 'audio/webm';
+    const prefixBlob = new Blob(audioChunksRef.current, { type: mimeTypeUsed });
+    if (prefixBlob.size === 0) return;
+
+    revealInFlightRef.current = true;
+    revealChecksRef.current += 1;
+    try {
+      let extension = 'webm';
+      if (mimeTypeUsed.includes('mp4')) extension = 'mp4';
+      else if (mimeTypeUsed.includes('ogg')) extension = 'ogg';
+      else if (mimeTypeUsed.includes('wav')) extension = 'wav';
+      else if (mimeTypeUsed.includes('aac')) extension = 'aac';
+
+      const formData = new FormData();
+      formData.append('targetText', targetText);
+      if (surahNumber) formData.append('surahNumber', surahNumber);
+      if (ayahNumber) formData.append('ayahNumber', ayahNumber);
+      formData.append('audio', prefixBlob, `recitation.${extension}`);
+
+      const response = await fetch(`${API_BASE}/api/quran/practice`, {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await response.json();
+      if (!response.ok || data.aiEngineDown) return; // engine busy/offline — skip tick
+
+      revealWorkedRef.current = true;
+      let heardWords = null;
+      if (data.transcript) {
+        heardWords = splitWords(data.transcript);
+      } else if (Array.isArray(data.words)) {
+        heardWords = data.words
+          .filter(w => (w.matched !== undefined ? w.matched : w.correct))
+          .map(w => w.word);
+      }
+      if (!heardWords) return;
+
+      const prevPointer = revealStateRef.current.pointer;
+      const next = advanceReveal(splitWords(targetText), heardWords, revealStateRef.current);
+      revealStateRef.current = next;
+      if (next.pointer !== prevPointer) {
+        setRevealedCount(next.pointer);
+        onRevealProgress?.(next.pointer);
+      }
+    } catch {
+      // Silent by design — reveal must never break the recording.
+    } finally {
+      revealInFlightRef.current = false;
+    }
+  };
+
+  useEffect(() => {
+    return () => stopRevealTimer();
+  }, []);
 
   const mediaRecorderRef = useRef(null);
   const audioChunksRef = useRef([]);
@@ -86,7 +195,9 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
 
   const toggleRecording = async () => {
     if (isRecording) {
-      // Stop recording
+      // Stop recording — the reveal timer always stops first; the existing
+      // onstop handler then runs the normal final scoring on the full audio.
+      stopRevealTimer();
       if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
         mediaRecorderRef.current.stop();
       }
@@ -95,6 +206,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
       // Start recording
       setError(null);
       setResult(null);
+      setRevealFailed(false);
       
       // Stop user attempt audio playback if active
       if (isPlayingAttempt && attemptAudioRef.current) {
@@ -217,6 +329,12 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
             
             setResult(data);
 
+            // Recite & Reveal honesty: if every live chunk check failed,
+            // say so gently — the final score above is still the real one.
+            if (modeRef.current === 'reveal' && revealChecksRef.current > 0 && !revealWorkedRef.current) {
+              setRevealFailed(true);
+            }
+
             // Persist attempt + per-word mistakes to Supabase history
             // (fire-and-forget: never blocks or breaks the result screen)
             if (user?.id) {
@@ -263,6 +381,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
             setError(err.message);
           } finally {
             setIsGrading(false);
+            stopRevealTimer();
             cleanupAudio();
           }
         };
@@ -323,9 +442,24 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
           }, 50);
         }
 
-        mediaRecorder.start();
+        // Recite & Reveal: fresh pointer + counters for this recording.
+        if (modeRef.current === 'reveal') {
+          resetReveal();
+          revealChecksRef.current = 0;
+          revealWorkedRef.current = false;
+        }
+
+        // Timeslice (1s) so audio chunks accumulate during recording —
+        // the reveal checks build their prefix audio from these chunks.
+        // The final graded blob is the same chunks joined, unchanged.
+        mediaRecorder.start(1000);
         setIsRecording(true);
         setAttemptCount(prev => prev + 1);
+
+        if (modeRef.current === 'reveal') {
+          stopRevealTimer();
+          revealTimerRef.current = setInterval(runRevealCheck, 4000);
+        }
       } catch (err) {
         console.error("Mic access denied or error:", err);
         setError("Could not access microphone. Please check system permissions and connections.");
@@ -354,32 +488,70 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
         </button>
       </div>
 
-      {/* Hide & Recite controls */}
-      <div className="flex items-center gap-2 mb-4 flex-wrap">
+      {/* Practice mode — segmented control: Normal / Hide & Recite / Recite & Reveal */}
+      <div className="segmented mb-4" role="group" aria-label="Practice mode">
         <button
-          onClick={() => { peekedRef.current = false; onToggleHideMode?.(!hideMode); }}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
-            hideMode
-              ? 'bg-palm-600 text-white border-palm-600 shadow-palm-glow'
-              : 'bg-cream-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 border-palm-900/10 dark:border-white/10 hover:bg-cream-200 dark:hover:bg-white/10'
-          }`}
+          onClick={() => switchMode('normal')}
+          disabled={isRecording || isGrading}
+          aria-pressed={mode === 'normal'}
+          className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-full text-xs font-bold transition-all disabled:opacity-50 ${mode === 'normal' ? 'segmented-btn-active' : 'text-slate-500 dark:text-slate-400'}`}
         >
-          {hideMode ? <EyeOff size={14} /> : <Eye size={14} />}
-          <span>{hideMode ? 'Hide & Recite: ON' : 'Hide & Recite'}</span>
+          <Eye size={14} />
+          <span>Normal</span>
         </button>
-        {hideMode && (
-          <>
-            <button
-              onClick={() => { peekedRef.current = true; onPeek?.(); }}
-              className="flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border bg-gold-400/15 text-gold-700 dark:text-gold-300 border-gold-500/40 hover:bg-gold-400/25 transition-all"
-            >
-              <Eye size={14} />
-              <span>Peek</span>
-            </button>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Ayah hidden — recite from memory!</span>
-          </>
-        )}
+        <button
+          onClick={() => switchMode('hide')}
+          disabled={isRecording || isGrading}
+          aria-pressed={mode === 'hide'}
+          className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-full text-xs font-bold transition-all disabled:opacity-50 ${mode === 'hide' ? 'segmented-btn-active' : 'text-slate-500 dark:text-slate-400'}`}
+        >
+          <EyeOff size={14} />
+          <span>Hide &amp; Recite</span>
+        </button>
+        <button
+          onClick={() => switchMode('reveal')}
+          disabled={isRecording || isGrading}
+          aria-pressed={mode === 'reveal'}
+          className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-full text-xs font-bold transition-all disabled:opacity-50 ${mode === 'reveal' ? 'segmented-btn-active-gold' : 'text-slate-500 dark:text-slate-400'}`}
+        >
+          <Sparkles size={14} />
+          <span>Recite &amp; Reveal</span>
+        </button>
       </div>
+
+      {/* Hide & Recite: peek at the hidden ayah (flags the saved attempt) */}
+      {mode === 'hide' && (
+        <div className="flex items-center gap-2 mb-4 flex-wrap">
+          <button
+            onClick={() => { peekedRef.current = true; onPeek?.(); }}
+            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border bg-gold-400/15 text-gold-700 dark:text-gold-300 border-gold-500/40 hover:bg-gold-400/25 transition-all"
+          >
+            <Eye size={14} />
+            <span>Peek</span>
+          </button>
+          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Ayah hidden — recite from memory!</span>
+        </div>
+      )}
+
+      {/* Recite & Reveal: live progress while the words unlock */}
+      {mode === 'reveal' && (
+        <div className="mb-4">
+          <div className="flex items-center justify-between gap-2 mb-1.5">
+            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+              {isRecording ? '🎙️ Bolte jao — lafz khud khul rahe hain…' : 'Ayah chhupi hai — parhna shuru karo, sahi lafz khud khulte jayenge ✨'}
+            </span>
+            <span className="text-[11px] font-bold text-palm-700 dark:text-palm-300 whitespace-nowrap">
+              {revealedCount} of {totalWords} words revealed
+            </span>
+          </div>
+          <div className="h-2.5 rounded-full bg-palm-900/10 dark:bg-white/10 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-palm-500 to-teal-500 transition-all duration-500"
+              style={{ width: `${totalWords ? Math.round((revealedCount / totalWords) * 100) : 0}%` }}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Real-time Visualizer */}
       {isRecording && (
@@ -502,6 +674,15 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
               <li>Practice makes perfect!</li>
             </ul>
           </div>
+
+          {/* Recite & Reveal: honest note when the live reveal never got through */}
+          {revealFailed && (
+            <div className="bg-gold-400/10 border border-gold-500/30 rounded-lg p-3 text-center">
+              <p className="text-xs font-semibold text-gold-700 dark:text-gold-300">
+                🌙 Live reveal is dafa kaam nahi kar saka, lekin score tayyar hai
+              </p>
+            </div>
+          )}
 
           {/* Demo Footnote */}
           <div className="pt-2 border-t border-palm-900/10 dark:border-white/5 flex justify-center">
