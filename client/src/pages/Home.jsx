@@ -1,4 +1,5 @@
 import Dashboard from "../components/Dashboard";
+import DailyAyah from "../components/DailyAyah";
 import ContinueReading from "../components/ContinueReading";
 import Achievements from "../components/Achievements";
 import Hero from "../components/Hero";
@@ -9,6 +10,7 @@ function Home() {
   return (
     <>
       <Dashboard />
+      <DailyAyah />
       <ContinueReading />
       <Achievements />
       <Hero />

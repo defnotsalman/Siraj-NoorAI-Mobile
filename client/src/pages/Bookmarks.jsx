@@ -3,13 +3,27 @@ import API_BASE from '../services/api';
 import StoryCard from "../components/StoryCard";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
-import { Bookmark, Loader2, AlertCircle } from "lucide-react";
+import { Bookmark, Loader2, AlertCircle, Trash2, ArrowRight, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
+import { getAyahBookmarks, removeAyahBookmark, AYAH_BOOKMARKS_EVENT } from "../services/ayahBookmarks";
 
 function Bookmarks() {
   const [stories, setStories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [ayahBookmarks, setAyahBookmarks] = useState([]);
+
+  // Ayah bookmarks are local (Phase 4) — load instantly, keep in sync.
+  useEffect(() => {
+    const load = () => setAyahBookmarks(getAyahBookmarks());
+    load();
+    window.addEventListener(AYAH_BOOKMARKS_EVENT, load);
+    window.addEventListener('storage', load);
+    return () => {
+      window.removeEventListener(AYAH_BOOKMARKS_EVENT, load);
+      window.removeEventListener('storage', load);
+    };
+  }, []);
   
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState("All");
@@ -76,6 +90,55 @@ function Bookmarks() {
           {filteredStories.length} Stories Available
         </p>
       </div>
+
+      {/* ── Phase 4: Ayah Bookmarks ─────────────────────────────────── */}
+      {ayahBookmarks.length > 0 && (
+        <div className="mb-14">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="bg-amber-400/20 p-2.5 rounded-full text-amber-400 border border-amber-400/20">
+              <BookOpen size={22} />
+            </div>
+            <h2 className="text-2xl md:text-3xl font-black text-white">
+              My Ayah Bookmarks
+              <span className="ml-3 text-sm align-middle bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full border border-amber-400/30 font-bold">
+                {ayahBookmarks.length} saved
+              </span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {ayahBookmarks.map((b) => (
+              <div
+                key={`${b.surahNumber}:${b.ayahNumber}`}
+                className="glass-panel p-5 rounded-3xl border border-white/5 hover:border-amber-400/30 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <span className="text-xs font-black uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/25 px-3 py-1 rounded-full">
+                    Surah {b.englishName} • Ayah {b.ayahNumber}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => removeAyahBookmark(b.surahNumber, b.ayahNumber)}
+                    aria-label={`Remove bookmark for Surah ${b.englishName} ayah ${b.ayahNumber}`}
+                    title="Remove bookmark"
+                    className="w-9 h-9 shrink-0 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-rose-400 hover:border-rose-400/40 transition-colors cursor-pointer"
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </div>
+                <p className="text-right font-quran text-2xl leading-[2] text-white line-clamp-3 mb-4" dir="rtl">
+                  {b.text}
+                </p>
+                <Link
+                  to={`/quran/${b.surahNumber}?ayah=${b.ayahNumber}`}
+                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-amber-500 text-slate-900 font-bold text-sm hover:bg-amber-400 transition-colors"
+                >
+                  Go to this Ayah <ArrowRight size={15} />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="glass-panel p-6 rounded-3xl mb-12 flex flex-col md:flex-row gap-6 items-center">
         <div className="w-full md:w-1/2">

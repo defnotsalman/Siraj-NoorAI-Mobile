@@ -166,6 +166,7 @@ h1, h2, h3, h4, h5, h6 {
 .tajweed.qalaqah { color: #f59e0b; } /* Orange */
 .tajweed.madd_2, .tajweed.madd_246, .tajweed.madd_4, .tajweed.madd_45, .tajweed.madd_6, .tajweed.madd { color: #ef4444; } /* Red */
 .tajweed.lam_shamsiyyah, .tajweed.hamzat_wasl { color: #64748b; } /* Slate for silent letters */
+.tajweed.izhar { color: #a78bfa; } /* Violet — Phase 4 client-side colouriser (utils/tajweedColors.js) */
 
 /* Quran Stopping Rules (Waqf) Symbols */
 .waqf-symbol {

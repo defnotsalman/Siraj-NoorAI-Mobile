@@ -1,10 +1,14 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Fragment } from 'react';
 import API_BASE from '../services/api';
-import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Loader2, Info, DownloadCloud, CheckCircle2, Star } from 'lucide-react';
+import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { ArrowLeft, Loader2, Info, DownloadCloud, CheckCircle2, Star, Bookmark } from 'lucide-react';
 import useAuth from '../hooks/useAuth';
 import AudioPlayer from '../components/AudioPlayer';
 import PracticeRecitation from '../components/Quran/PracticeRecitation';
+import WordMeaningSheet from '../components/Quran/WordMeaningSheet';
+import { colorizeTajweed, splitAyahWords, firstArabicLetter, TAJWEED_KID_LEGEND } from '../utils/tajweedColors';
+import { fetchSurahWords, getWordInfo } from '../services/wordByWord';
+import { getAyahBookmarks, toggleAyahBookmark, AYAH_BOOKMARKS_EVENT } from '../services/ayahBookmarks';
 
 // Helper to convert Al Quran Cloud's custom bracket syntax to HTML spans
 const parseTajweed = (text) => {
@@ -82,6 +86,16 @@ export default function SurahDetails() {
   const [hideState, setHideState] = useState({});
   const peekTimersRef = useRef({});
 
+  // ── Phase 4 (Furqan-inspired): Tajweed Colours, Tap-a-Word, Ayah Bookmarks ──
+  const [searchParams] = useSearchParams();
+  const [tajweedOn, setTajweedOn] = useState(false);
+  const [wordMode, setWordMode] = useState(false);
+  const [surahWords, setSurahWords] = useState(null); // { [ayahNumber]: [{text, transliteration, meaning}] }
+  const wordsRequestedRef = useRef(false);
+  const [selectedWord, setSelectedWord] = useState(null); // { word, info }
+  const [ayahBookmarkKeys, setAyahBookmarkKeys] = useState([]); // ["surah:ayah", …]
+  const [highlightAyah, setHighlightAyah] = useState(null);
+
   const handleToggleHide = (ayahNumber, enabled) => {
     setHideState(prev => ({
       ...prev,
@@ -121,6 +135,65 @@ export default function SurahDetails() {
       window.removeEventListener('storage', loadMastered);
     };
   }, [user]);
+
+  // Load ayah bookmarks (localStorage, same pattern as story bookmarks)
+  useEffect(() => {
+    const loadBookmarks = () => {
+      setAyahBookmarkKeys(getAyahBookmarks().map(b => `${b.surahNumber}:${b.ayahNumber}`));
+    };
+    loadBookmarks();
+    window.addEventListener(AYAH_BOOKMARKS_EVENT, loadBookmarks);
+    window.addEventListener('storage', loadBookmarks);
+    return () => {
+      window.removeEventListener(AYAH_BOOKMARKS_EVENT, loadBookmarks);
+      window.removeEventListener('storage', loadBookmarks);
+    };
+  }, []);
+
+  // Lazily fetch Quran.com word-by-word data the first time Tap-a-Word opens.
+  useEffect(() => {
+    if (wordMode && !wordsRequestedRef.current) {
+      wordsRequestedRef.current = true;
+      fetchSurahWords(id).then(data => setSurahWords(data || {}));
+    }
+  }, [wordMode, id]);
+
+  // Deep-link support: /quran/:id?ayah=N scrolls to and highlights that ayah
+  // (used by Ayah Bookmarks and the Daily Ayah card).
+  useEffect(() => {
+    const target = parseInt(searchParams.get('ayah') || '', 10);
+    if (!surah || !target) return;
+    const scrollTimer = setTimeout(() => {
+      document.getElementById(`ayah-${target}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setHighlightAyah(target);
+      setTimeout(() => setHighlightAyah(null), 3000);
+    }, 350);
+    return () => clearTimeout(scrollTimer);
+  }, [surah, searchParams]);
+
+  const handleToggleAyahBookmark = (ayah) => {
+    toggleAyahBookmark({
+      surahNumber: surah.number,
+      surahName: surah.name,
+      englishName: surah.englishName,
+      ayahNumber: ayah.numberInSurah,
+      text: ayah.text,
+    });
+  };
+
+  // Words of an ayah aligned with the displayed text, or null when the
+  // Quran.com word list doesn't line up with the ayah's tokens (then tapping
+  // falls back to the local Word Bank / "coming soon" message).
+  const alignedWordsFor = (ayah) => {
+    const words = surahWords?.[ayah.numberInSurah];
+    if (!words || words.length === 0) return null;
+    const wordTokens = splitAyahWords(ayah.text).filter(t => !t.isMarker);
+    return wordTokens.length === words.length ? words : null;
+  };
+
+  const handleWordTap = (displayWord, quranWord) => {
+    setSelectedWord({ word: displayWord, info: getWordInfo(displayWord, quranWord) });
+  };
 
   useEffect(() => {
     fetch(`${API_BASE}/api/quran/surah/${id}`)
@@ -184,6 +257,54 @@ export default function SurahDetails() {
       setIsDownloading(false);
       setTimeout(() => setDownloadProgress(0), 2000);
     }
+  };
+
+  // Renders the inside of the ayah text area for the active Phase 4 modes.
+  const renderAyahText = (ayah) => {
+    if (wordMode) {
+      const tokens = splitAyahWords(ayah.text);
+      const aligned = alignedWordsFor(ayah);
+      let wordIndex = 0;
+      return tokens.map((tok, i) => {
+        if (tok.isMarker) {
+          return (
+            <Fragment key={i}>
+              <span>{tok.text}</span>{' '}
+            </Fragment>
+          );
+        }
+        const quranWord = aligned ? aligned[wordIndex] : null;
+        wordIndex++;
+        const nextToken = tokens.slice(i + 1).find(t => !t.isMarker);
+        const followingLetter = nextToken ? firstArabicLetter(nextToken.text) : null;
+        return (
+          <Fragment key={i}>
+            <button
+              type="button"
+              onClick={() => handleWordTap(tok.text, quranWord)}
+              className="inline cursor-pointer rounded-lg px-1 -mx-0.5 hover:bg-amber-400/25 active:bg-amber-400/40 transition-colors"
+              aria-label={`Word meaning: ${tok.text}`}
+            >
+              {tajweedOn
+                ? colorizeTajweed(tok.text, { followingLetter }).map((seg, j) => (
+                    <span key={j} className={seg.className ? `tajweed ${seg.className}` : undefined}>
+                      {seg.text}
+                    </span>
+                  ))
+                : tok.text}
+            </button>{' '}
+          </Fragment>
+        );
+      });
+    }
+    if (tajweedOn) {
+      return colorizeTajweed(ayah.text).map((seg, i) => (
+        <span key={i} className={seg.className ? `tajweed ${seg.className}` : undefined}>
+          {seg.text}
+        </span>
+      ));
+    }
+    return <span dangerouslySetInnerHTML={{ __html: parseTajweed(ayah.text) }} />;
   };
 
   if (loading) {
@@ -405,23 +526,99 @@ export default function SurahDetails() {
         )}
       </div>
 
+      {/* Phase 4: Learning Tools (Furqan-inspired) */}
+      <div className="mb-8">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <button
+            onClick={() => setTajweedOn(v => !v)}
+            aria-pressed={tajweedOn}
+            className={`min-h-[48px] px-5 py-2.5 rounded-full text-sm font-bold border transition-all cursor-pointer ${
+              tajweedOn
+                ? 'bg-amber-500 text-slate-900 border-amber-400 shadow-[0_0_18px_rgba(245,158,11,0.35)]'
+                : 'bg-[#141824] text-slate-300 border-white/10 hover:text-white hover:border-amber-400/40'
+            }`}
+          >
+            🎨 Tajweed Colours {tajweedOn ? '• ON' : '• OFF'}
+          </button>
+          <button
+            onClick={() => setWordMode(v => !v)}
+            aria-pressed={wordMode}
+            className={`min-h-[48px] px-5 py-2.5 rounded-full text-sm font-bold border transition-all cursor-pointer ${
+              wordMode
+                ? 'bg-amber-500 text-slate-900 border-amber-400 shadow-[0_0_18px_rgba(245,158,11,0.35)]'
+                : 'bg-[#141824] text-slate-300 border-white/10 hover:text-white hover:border-amber-400/40'
+            }`}
+          >
+            🔤 Tap-a-Word Meanings {wordMode ? '• ON' : '• OFF'}
+          </button>
+        </div>
+
+        {tajweedOn && (
+          <div className="glass-panel p-5 rounded-2xl mt-4 animate-fade-in-up">
+            <p className="text-center text-amber-300 font-bold text-sm mb-1">
+              🎨 Tajweed Colours — har rang ek awaaz sikhata hai!
+            </p>
+            <p className="text-center text-slate-400 text-xs mb-4">
+              Every colour teaches a sound. This is a learning aid to help you read beautifully.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {TAJWEED_KID_LEGEND.map(item => (
+                <div key={item.className} className="flex items-center gap-2.5 text-sm">
+                  <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ backgroundColor: item.color }}></span>
+                  <span className="text-white font-semibold">{item.name}:</span>
+                  <span className="text-slate-400">{item.kidText}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {wordMode && (
+          <p className="text-center text-slate-300 text-sm mt-4 animate-fade-in-up">
+            👆 Kisi bhi Arabic lafz ko tap karo — us ka matlab neeche khul jayega!
+          </p>
+        )}
+      </div>
+
       {/* Ayahs */}
       <div className="space-y-8">
         {surah.ayahs.map(ayah => (
-          <div key={ayah.numberInSurah} className="glass-panel p-6 rounded-3xl group relative">
+          <div
+            key={ayah.numberInSurah}
+            id={`ayah-${ayah.numberInSurah}`}
+            className={`glass-panel p-6 rounded-3xl group relative transition-shadow duration-500 ${
+              highlightAyah === ayah.numberInSurah
+                ? 'ring-2 ring-amber-400 shadow-[0_0_35px_rgba(245,158,11,0.35)]'
+                : ''
+            }`}
+          >
             <div className="flex justify-between items-start mb-6 gap-6">
               <div className="flex items-center gap-2">
                 <div className="w-10 h-10 shrink-0 rounded-full bg-[#141824] flex items-center justify-center text-amber-500 font-bold border border-white/5">
                   {ayah.numberInSurah}
                 </div>
+                <button
+                  type="button"
+                  onClick={() => handleToggleAyahBookmark(ayah)}
+                  aria-pressed={ayahBookmarkKeys.includes(`${surah.number}:${ayah.numberInSurah}`)}
+                  aria-label={ayahBookmarkKeys.includes(`${surah.number}:${ayah.numberInSurah}`) ? 'Remove ayah bookmark' : 'Bookmark this ayah'}
+                  title={ayahBookmarkKeys.includes(`${surah.number}:${ayah.numberInSurah}`) ? 'Bookmarked! Tap to remove' : 'Bookmark this ayah'}
+                  className="w-10 h-10 shrink-0 rounded-full bg-[#141824] flex items-center justify-center border border-white/5 hover:border-amber-400/50 transition-colors cursor-pointer"
+                >
+                  <Bookmark
+                    size={17}
+                    className={ayahBookmarkKeys.includes(`${surah.number}:${ayah.numberInSurah}`) ? 'fill-amber-400 text-amber-400' : 'text-slate-400'}
+                  />
+                </button>
                 {masteredAyahs.includes(`${surah.number}:${ayah.numberInSurah}`) && (
                   <span className="inline-flex items-center gap-1 text-xs font-black text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.2)]">
                     <CheckCircle2 size={14} /> Mastered (100%)
                   </span>
                 )}
               </div>
-              
-              {/* The Uthmani Text with Tajweed Tags (blurred in Hide & Recite mode) */}
+
+              {/* The Uthmani Text (blurred in Hide & Recite mode). Phase 4 modes:
+                  Tap-a-Word buttons, Tajweed Colours, or the classic rendering. */}
               <div
                 className={`text-right text-3xl md:text-4xl font-quran leading-[2.5] md:leading-[3] text-white flex-1 transition-all duration-300 ${
                   hideState[ayah.numberInSurah]?.hidden && !hideState[ayah.numberInSurah]?.peeking
@@ -430,8 +627,9 @@ export default function SurahDetails() {
                 }`}
                 dir="rtl"
                 aria-hidden={!!(hideState[ayah.numberInSurah]?.hidden && !hideState[ayah.numberInSurah]?.peeking)}
-                dangerouslySetInnerHTML={{ __html: parseTajweed(ayah.text) }}
-              />
+              >
+                {renderAyahText(ayah)}
+              </div>
             </div>
 
             {/* Translations */}
@@ -462,6 +660,9 @@ export default function SurahDetails() {
           </div>
         ))}
       </div>
+
+      {/* Tap-a-Word bottom sheet */}
+      <WordMeaningSheet selection={selectedWord} onClose={() => setSelectedWord(null)} />
     </div>
   );
 }
