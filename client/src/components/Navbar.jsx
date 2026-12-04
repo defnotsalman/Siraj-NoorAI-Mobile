@@ -48,7 +48,7 @@ function Navbar() {
 
   const navLinkClass = (path) => {
     const isActive = location.pathname === path;
-    return `flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 font-medium ${
+    return `flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full transition-all duration-300 font-medium ${
       isActive ? 'bg-white/10 text-white shadow-inner' : 'text-slate-300 hover:text-white hover:bg-white/5'
     }`;
   };

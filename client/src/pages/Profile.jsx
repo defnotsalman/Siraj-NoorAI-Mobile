@@ -151,11 +151,21 @@ export default function Profile() {
         </div>
       </div>
 
-      {/* ── QUICK LINKS: RECITATION HISTORY + PARENT DASHBOARD ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 max-w-2xl mx-auto w-full">
+      {/* ── QUICK LINKS: JOURNEY + RECITATION HISTORY + PARENT DASHBOARD ── */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 max-w-3xl mx-auto w-full">
+        <Link
+          to="/leaderboard"
+          className="flex items-center gap-3 bg-[#141824] border border-white/10 rounded-2xl px-5 py-4 min-h-[56px] hover:border-amber-400/40 transition-colors"
+        >
+          <Trophy className="text-amber-400 shrink-0" size={22} />
+          <span className="text-left">
+            <span className="block text-white font-bold text-sm">Your Journey</span>
+            <span className="block text-slate-400 text-xs">Milestones &amp; progress</span>
+          </span>
+        </Link>
         <Link
           to="/recitation-history"
-          className="flex items-center gap-3 bg-[#141824] border border-white/10 rounded-2xl px-5 py-4 hover:border-amber-400/40 transition-colors"
+          className="flex items-center gap-3 bg-[#141824] border border-white/10 rounded-2xl px-5 py-4 min-h-[56px] hover:border-amber-400/40 transition-colors"
         >
           <History className="text-amber-400 shrink-0" size={22} />
           <span className="text-left">
@@ -165,7 +175,7 @@ export default function Profile() {
         </Link>
         <Link
           to="/parent"
-          className="flex items-center gap-3 bg-[#141824] border border-white/10 rounded-2xl px-5 py-4 hover:border-amber-400/40 transition-colors"
+          className="flex items-center gap-3 bg-[#141824] border border-white/10 rounded-2xl px-5 py-4 min-h-[56px] hover:border-amber-400/40 transition-colors"
         >
           <ShieldCheck className="text-emerald-400 shrink-0" size={22} />
           <span className="text-left">

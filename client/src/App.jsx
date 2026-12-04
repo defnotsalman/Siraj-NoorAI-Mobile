@@ -27,6 +27,7 @@ const Quran = lazy(() => import("./pages/Quran"));
 const SurahDetails = lazy(() => import("./pages/SurahDetails"));
 const Vocab = lazy(() => import("./pages/Vocab"));
 const RecitationHistory = lazy(() => import("./pages/RecitationHistory"));
+const Leaderboard = lazy(() => import("./pages/Leaderboard"));
 const Parent = lazy(() => import("./pages/Parent"));
 const CompleteProfileForm = lazy(() => import("./components/Auth/CompleteProfileForm"));
 
@@ -105,6 +106,7 @@ function AppContent() {
             <Route path="/quran/:id" element={<ProtectedRoute><SurahDetails /></ProtectedRoute>} />
             <Route path="/vocab" element={<ProtectedRoute><Vocab /></ProtectedRoute>} />
             <Route path="/recitation-history" element={<ProtectedRoute><RecitationHistory /></ProtectedRoute>} />
+            <Route path="/leaderboard" element={<ProtectedRoute><Leaderboard /></ProtectedRoute>} />
 
             {/* Parent Dashboard */}
             <Route path="/parent" element={<ProtectedRoute><Parent /></ProtectedRoute>} />

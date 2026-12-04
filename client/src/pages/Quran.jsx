@@ -60,13 +60,13 @@ export default function Quran() {
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <Link
             to="/recitation-history"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-slate-200 font-bold text-xs hover:bg-white/10 transition-colors"
+            className="flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-white/5 border border-white/10 text-slate-200 font-bold text-sm hover:bg-white/10 transition-colors"
           >
             <History size={16} className="text-amber-400" /> My Recitation History
           </Link>
           <Link
             to="/vocab"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-black text-xs hover:scale-105 transition-transform shadow-[0_0_20px_rgba(245,158,11,0.3)]"
+            className="flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-black text-sm hover:scale-105 transition-transform shadow-[0_0_20px_rgba(245,158,11,0.3)]"
           >
             <Sparkles size={16} /> Explore Word Magic 🔮
           </Link>

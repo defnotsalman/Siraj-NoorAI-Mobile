@@ -1,6 +1,7 @@
 import { useContext, useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import { Flame, Star, BookOpen } from 'lucide-react';
+import { Flame, Star, BookOpen, Trophy } from 'lucide-react';
 import { syncLocalProgress } from '../services/progress';
 import { updateUserProfile } from '../services/profile';
 import { checkAndUpdateStreak } from '../utils/streak';
@@ -42,9 +43,15 @@ function Dashboard() {
             <h2 className="text-4xl md:text-5xl font-black mb-2 tracking-tight drop-shadow-sm">
               Assalamu Alaikum, <span className="whitespace-nowrap">{profile?.displayName || 'Friend'} 👋</span>
             </h2>
-            <p className="text-xl md:text-2xl font-medium text-amber-900/80">
+            <p className="text-xl md:text-2xl font-medium text-amber-900/80 mb-4">
               Welcome back to your reading journey!
             </p>
+            <Link
+              to="/leaderboard"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-3 rounded-full bg-slate-900/90 text-amber-300 font-bold text-sm shadow-lg hover:scale-105 transition-transform"
+            >
+              <Trophy size={16} /> See My Journey
+            </Link>
           </div>
 
           <div className="flex gap-3 md:gap-4 flex-wrap justify-center shrink-0 pb-2 xl:pb-0 w-full xl:w-auto">
