@@ -4,7 +4,7 @@ import { logoutUser } from '../services/auth';
 import { updateUserProfile } from '../services/profile';
 import RewardShop, { SHOP_ITEMS } from '../components/Profile/RewardShop';
 import Achievements from '../components/Achievements';
-import { User, LogOut, Edit3, Loader2, AlertCircle, Calendar, Globe, Save, X, Trophy, ShoppingBag, Flame, Star, Sparkles, ShieldCheck, History } from 'lucide-react';
+import { User, LogOut, Edit3, Loader2, AlertCircle, Calendar, Globe, Save, X, Trophy, ShoppingBag, Flame, Star, Sparkles, ShieldCheck, History, MoonStar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const AVATARS = ["👦", "👧", "🦁", "🐢", "🐦", "🌙", "⭐", "🚀", "👑", "🦸", "🥷", "🐉", "🧙"];
@@ -151,8 +151,8 @@ export default function Profile() {
         </div>
       </div>
 
-      {/* ── QUICK LINKS: JOURNEY + RECITATION HISTORY + PARENT DASHBOARD ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 max-w-3xl mx-auto w-full">
+      {/* ── QUICK LINKS: JOURNEY + RECITATION HISTORY + PARENT DASHBOARD + NAMAZ TRACKER ── */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 max-w-5xl mx-auto w-full">
         <Link
           to="/leaderboard"
           className="flex items-center gap-3 card-surface rounded-3xl px-5 py-4 min-h-[56px] hover:border-gold-400/60 transition-colors card-pop"
@@ -181,6 +181,16 @@ export default function Profile() {
           <span className="text-left">
             <span className="block text-palm-950 dark:text-white font-bold text-sm">Parent Dashboard</span>
             <span className="block text-slate-500 dark:text-slate-400 text-xs">Progress overview for parents</span>
+          </span>
+        </Link>
+        <Link
+          to="/prayers"
+          className="flex items-center gap-3 card-surface rounded-3xl px-5 py-4 min-h-[56px] hover:border-gold-400/60 transition-colors card-pop"
+        >
+          <MoonStar className="text-palm-500 shrink-0" size={22} />
+          <span className="text-left">
+            <span className="block text-palm-950 dark:text-white font-bold text-sm">Namaz Tracker</span>
+            <span className="block text-slate-500 dark:text-slate-400 text-xs">Daily prayers &amp; weekly view</span>
           </span>
         </Link>
       </div>

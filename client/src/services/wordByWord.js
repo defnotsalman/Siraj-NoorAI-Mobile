@@ -15,6 +15,12 @@ import { QURAN_VOCAB } from '../data/quranVocab';
 
 const memoryCache = new Map();
 
+// Word audio (Phase 8): the API returns a relative `audio_url` per word
+// (e.g. "wbw/001_001_001.mp3"). Verified 2026-12-07 with curl: prepending
+// this CDN base returns HTTP 200 audio/mpeg and a valid MP3 body for
+// multiple surahs (1 and 112 spot-checked).
+const WORD_AUDIO_BASE = 'https://audio.qurancdn.com/';
+
 /** Strip Arabic diacritics for loose matching. */
 export function normalizeArabic(str) {
   if (!str) return '';
@@ -54,7 +60,9 @@ export function findVocabMeaning(word) {
 export async function fetchSurahWords(surahNumber) {
   if (memoryCache.has(surahNumber)) return memoryCache.get(surahNumber);
 
-  const cacheKey = `wbw_surah_${surahNumber}`;
+  // v2 key: Phase 8 added per-word audio URLs, so Phase 4's cached entries
+  // (which have no audioUrl) must not be reused.
+  const cacheKey = `wbw2_surah_${surahNumber}`;
   try {
     const cached = localStorage.getItem(cacheKey);
     if (cached) {
@@ -69,7 +77,7 @@ export async function fetchSurahWords(surahNumber) {
   try {
     const url =
       `https://api.quran.com/api/v4/verses/by_chapter/${surahNumber}` +
-      `?words=true&word_fields=text_uthmani,transliteration&word_translation_language=en&per_page=150`;
+      `?words=true&word_fields=text_uthmani,transliteration,audio_url&word_translation_language=en&per_page=150`;
     const res = await fetch(url);
     if (!res.ok) return null;
     const data = await res.json();
@@ -81,6 +89,7 @@ export async function fetchSurahWords(surahNumber) {
           text: w.text_uthmani || '',
           transliteration: w.transliteration?.text || null,
           meaning: w.translation?.text || null,
+          audioUrl: w.audio_url ? WORD_AUDIO_BASE + w.audio_url : null,
         }));
     }
     memoryCache.set(surahNumber, byAyah);
@@ -107,6 +116,7 @@ export function getWordInfo(displayWord, quranWord) {
       transliteration: quranWord.transliteration || null,
       meaning: quranWord.meaning || null,
       urduMeaning: null,
+      audioUrl: quranWord.audioUrl || null,
       source: 'Quran.com word-by-word',
     };
   }
@@ -117,6 +127,7 @@ export function getWordInfo(displayWord, quranWord) {
       transliteration: vocab.transliteration || null,
       meaning: vocab.englishMeaning || null,
       urduMeaning: vocab.urduMeaning || null,
+      audioUrl: null, // the local Word Bank has no verified word audio
       source: 'NoorKids Word Bank',
     };
   }

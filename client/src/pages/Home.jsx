@@ -1,5 +1,7 @@
 import Dashboard from "../components/Dashboard";
 import DailyAyah from "../components/DailyAyah";
+import DailyDua from "../components/DailyDua";
+import PrayerCard from "../components/PrayerCard";
 import ContinueReading from "../components/ContinueReading";
 import Achievements from "../components/Achievements";
 import Hero from "../components/Hero";
@@ -11,6 +13,8 @@ function Home() {
     <>
       <Dashboard />
       <DailyAyah />
+      <DailyDua />
+      <PrayerCard />
       <ContinueReading />
       <Achievements />
       <Hero />
