@@ -3,6 +3,7 @@ import DailyAyah from "../components/DailyAyah";
 import DailyDua from "../components/DailyDua";
 import PrayerCard from "../components/PrayerCard";
 import TajweedPracticeCard from "../components/TajweedPracticeCard";
+import HifzCard from "../components/HifzCard";
 import ContinueReading from "../components/ContinueReading";
 import Achievements from "../components/Achievements";
 import Hero from "../components/Hero";
@@ -17,6 +18,7 @@ function Home() {
       <DailyDua />
       <PrayerCard />
       <TajweedPracticeCard />
+      <HifzCard />
       <ContinueReading />
       <Achievements />
       <Hero />
