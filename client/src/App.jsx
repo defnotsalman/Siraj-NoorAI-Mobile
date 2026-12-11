@@ -29,6 +29,7 @@ const Vocab = lazy(() => import("./pages/Vocab"));
 const RecitationHistory = lazy(() => import("./pages/RecitationHistory"));
 const Leaderboard = lazy(() => import("./pages/Leaderboard"));
 const Prayers = lazy(() => import("./pages/Prayers"));
+const TajweedPractice = lazy(() => import("./pages/TajweedPractice"));
 const Parent = lazy(() => import("./pages/Parent"));
 const CompleteProfileForm = lazy(() => import("./components/Auth/CompleteProfileForm"));
 
@@ -109,6 +110,7 @@ function AppContent() {
             <Route path="/recitation-history" element={<ProtectedRoute><RecitationHistory /></ProtectedRoute>} />
             <Route path="/leaderboard" element={<ProtectedRoute><Leaderboard /></ProtectedRoute>} />
             <Route path="/prayers" element={<ProtectedRoute><Prayers /></ProtectedRoute>} />
+            <Route path="/tajweed-practice" element={<ProtectedRoute><TajweedPractice /></ProtectedRoute>} />
 
             {/* Parent Dashboard */}
             <Route path="/parent" element={<ProtectedRoute><Parent /></ProtectedRoute>} />
