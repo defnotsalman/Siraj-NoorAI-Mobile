@@ -20,6 +20,7 @@ import {
   ruleById,
   tapWord,
 } from '../src/utils/tajweedDrill.js';
+import { DRILL_AYAHS, DRILL_POOL_SIZE } from '../src/data/drillAyahs.js';
 
 let failures = 0;
 function check(name, actual, expected) {
@@ -142,6 +143,39 @@ let st2 = createRoundState(sampleRound);
 res = tapWord(st2, correctIdx);
 check('correct first tap awards +2 XP', res.xpAwarded, 2);
 check('correct first tap answers the round', res.state.answered, true);
+
+// ── 6. Phase 10 drill pool: 72 ayahs, unique, in scope, all fixtures ruleful
+check('drill pool has 72 ayahs', DRILL_POOL_SIZE, 72);
+check('drill pool length matches DRILL_AYAHS', DRILL_AYAHS.length, 72);
+checkTrue(
+  'every drill-pool entry is unique (surah:ayah)',
+  new Set(DRILL_AYAHS.map((a) => `${a.surah}:${a.ayah}`)).size === DRILL_AYAHS.length,
+);
+checkTrue(
+  'every drill-pool surah is Al-Fatiha (1) or Juz Amma (78–114)',
+  DRILL_AYAHS.every((a) => a.surah === 1 || (a.surah >= 78 && a.surah <= 114)),
+);
+checkTrue(
+  'every drill-pool ayah number is positive with a surah name',
+  DRILL_AYAHS.every((a) => Number.isInteger(a.ayah) && a.ayah >= 1 && typeof a.surahName === 'string' && a.surahName.length > 0),
+);
+checkTrue(
+  'drill pool covers at least 25 surahs',
+  new Set(DRILL_AYAHS.map((a) => a.surah)).size >= 25,
+  `covers ${new Set(DRILL_AYAHS.map((a) => a.surah)).size}`,
+);
+// Every pool entry that also appears in the verbatim fixtures must carry a
+// detectable rule (the full 72 were detector-verified offline at pool build
+// time against the app's own Quran data — see data/drillAyahs.js header).
+for (const entry of DRILL_AYAHS) {
+  const fixture = AYAHS.find((a) => a.surah === entry.surah && a.ayah === entry.ayah);
+  if (fixture) {
+    checkTrue(
+      `pool ayah ${entry.surah}:${entry.ayah} carries a detectable rule`,
+      ayahRules(fixture.text).size > 0,
+    );
+  }
+}
 
 console.log(failures === 0 ? '\nALL PASS' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

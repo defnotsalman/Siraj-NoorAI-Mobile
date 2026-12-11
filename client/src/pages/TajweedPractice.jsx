@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Gamepad2, Loader2, Palette, RotateCcw,
 import API_BASE from '../services/api';
 import { AuthContext } from '../context/AuthContext';
 import { updateUserProfile } from '../services/profile';
-import { DAILY_AYAHS } from '../data/dailyAyahs';
+import { DRILL_AYAHS, DRILL_POOL_SIZE } from '../data/drillAyahs';
 import { colorizeTajweed } from '../utils/tajweedColors';
 import {
   DRILL_RULES,
@@ -24,11 +24,14 @@ import {
 //     the Phase 4 colouriser (same colours as the Tajweed Colours legend).
 //   Khelo — a 5-round drill: a short real ayah is shown (text fetched from
 //     the app's own Quran API, like DailyAyah — never hand-written) and the
-//     child taps the word carrying the asked rule. Correct first tap = +2 XP,
-//     wrong tap = a gentle "dobara koshish karo", never a punishment.
-//     Rounds only ever ask about rules the detector actually found in that
-//     ayah (see utils/tajweedDrill.js); drill progress lives in memory only
-//     for the session — no new Supabase table, no persistence.
+//     child taps the word carrying the asked rule. Phase 10 pool: 72 short
+//     ayahs (3–7 words) from Surah 1 + Juz' Amma, balanced 18 per rule, so
+//     repeat sessions reshuffle instead of repeating the same 12 ayahs.
+//     Correct first tap = +2 XP, wrong tap = a gentle "dobara koshish karo",
+//     never a punishment. Rounds only ever ask about rules the detector
+//     actually found in that ayah (see utils/tajweedDrill.js); drill progress
+//     lives in memory only for the session — no new Supabase table, no
+//     persistence.
 // ─────────────────────────────────────────────────────────────────────────────
 
 function ColouredWord({ word }) {
@@ -70,13 +73,13 @@ export default function TajweedPractice() {
   const [finished, setFinished] = useState(false);
   const [feedback, setFeedback] = useState(null);
 
-  // Fetch the 14 curated ayahs' texts from the app's own Quran API
+  // Fetch the 72 drill-pool ayahs' texts from the app's own Quran API
   // (same endpoint DailyAyah uses) — one fetch per surah, in parallel.
   const loadAyahs = async () => {
     setLoadingAyahs(true);
     setLoadError(null);
     try {
-      const surahNumbers = [...new Set(DAILY_AYAHS.map((a) => a.surah))];
+      const surahNumbers = [...new Set(DRILL_AYAHS.map((a) => a.surah))];
       const bySurah = {};
       await Promise.all(
         surahNumbers.map(async (n) => {
@@ -86,7 +89,7 @@ export default function TajweedPractice() {
           bySurah[n] = data?.ayahs || [];
         }),
       );
-      const loaded = DAILY_AYAHS.map((entry) => {
+      const loaded = DRILL_AYAHS.map((entry) => {
         const found = (bySurah[entry.surah] || []).find((a) => a.numberInSurah === entry.ayah);
         return found ? { ...entry, text: found.text } : null;
       }).filter(Boolean);
@@ -264,7 +267,8 @@ export default function TajweedPractice() {
               <Gamepad2 size={20} /> Ab khelo — 5 rounds!
             </button>
             <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mt-3">
-              Har round mein ek chhoti si ayah aayegi — sahi lafz par tap karo!
+              Har round mein ek chhoti si ayah aayegi — sahi lafz par tap karo! {DRILL_POOL_SIZE} ayahs ka pool
+              hai, to har dafa naye rounds milenge.
             </p>
           </div>
         </>

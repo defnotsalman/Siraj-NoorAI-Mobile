@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Palette, ArrowRight } from 'lucide-react';
 import { DRILL_RULES } from '../utils/tajweedDrill';
+import { DRILL_POOL_SIZE } from '../data/drillAyahs';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TajweedPracticeCard — Home entry card for Tajweed Practice (Phase 9).
@@ -28,7 +29,7 @@ export default function TajweedPracticeCard() {
               </span>
             </div>
             <span className="text-sm font-black bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 px-4 py-1.5 rounded-full border border-palm-600/20 dark:border-palm-400/30">
-              4 rules • 5 rounds
+              4 rules • {DRILL_POOL_SIZE} ayahs • 5 rounds
             </span>
           </div>
 
