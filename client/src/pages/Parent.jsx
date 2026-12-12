@@ -1,9 +1,22 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Loader2, BookOpen, Mic, Flame, Star, TrendingUp, Target, History } from 'lucide-react';
+import { ShieldCheck, Loader2, BookOpen, Mic, Flame, Star, TrendingUp, Target, History, MoonStar, BookMarked, Bookmark, RotateCcw, Smartphone } from 'lucide-react';
 import useAuth from '../hooks/useAuth';
 import { supabase } from '../supabase/supabaseClient';
 import { getRecitationAttempts, getMistakeStats } from '../services/recitationHistory';
+import { getPrayerLog, PRAYER_LOG_EVENT } from '../services/prayerLog';
+import { getHifzLog, HIFZ_LOG_EVENT } from '../services/hifzLog';
+import { getAyahBookmarks, AYAH_BOOKMARKS_EVENT } from '../services/ayahBookmarks';
+import { summarizeLocalProgress } from '../utils/parentLocalProgress';
+
+/** Read this device's local logs and summarize them (Phase 12). */
+function readLocalProgress() {
+  return summarizeLocalProgress({
+    prayerLog: getPrayerLog(),
+    hifzLog: getHifzLog(),
+    bookmarks: getAyahBookmarks(),
+  });
+}
 
 /**
  * Parent Dashboard (/parent)
@@ -21,6 +34,17 @@ export default function Parent() {
   const [stats, setStats] = useState({ totalMistakes: 0, byIssue: [], byLetter: [] });
   const [storiesCompleted, setStoriesCompleted] = useState(null);
   const [loading, setLoading] = useState(true);
+  // Same-device progress (Namaz/Hifz/bookmarks live in localStorage only,
+  // Phase 8/11) — read directly, and refresh live if the child ticks a
+  // prayer or surah in another tab/view on this phone.
+  const [local, setLocal] = useState(readLocalProgress);
+
+  useEffect(() => {
+    const refresh = () => setLocal(readLocalProgress());
+    const events = [PRAYER_LOG_EVENT, HIFZ_LOG_EVENT, AYAH_BOOKMARKS_EVENT];
+    events.forEach((e) => window.addEventListener(e, refresh));
+    return () => events.forEach((e) => window.removeEventListener(e, refresh));
+  }, []);
 
   useEffect(() => {
     // Guests never reach this page (ProtectedRoute), and the effect
@@ -96,6 +120,112 @@ export default function Parent() {
           <p className="text-2xl font-black text-palm-950 dark:text-white">{profile?.streak ?? 0} days</p>
           <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Learning streak</p>
         </div>
+      </div>
+
+      {/* Same-device progress: Namaz, Hifz aur bookmarks is phone par save
+          hote hain (localStorage) — Supabase migration ke baghair bhi yahan
+          dikh sakte hain kyun ke Parent Dashboard isi phone par khula hai. */}
+      <div className="card-surface rounded-[2rem] p-6 mb-6 relative overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
+        <div className="flex items-center justify-between gap-3 mb-1">
+          <h2 className="text-palm-950 dark:text-white font-semibold flex items-center gap-2">
+            <Smartphone className="text-palm-600 dark:text-gold-500" size={18} />
+            Is phone par save progress
+          </h2>
+          <span className="text-[10px] bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 px-2.5 py-0.5 rounded-full border border-palm-600/20 dark:border-palm-400/30 font-bold whitespace-nowrap">
+            Sirf is phone par
+          </span>
+        </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
+          Namaz, Hifz aur save ki hui ayatein abhi isi phone par save hoti hain.
+          Doosray phone par ye tab dikhega jab Supabase migration chalegi.
+        </p>
+
+        {!local.hasAnyData ? (
+          <div className="text-center py-4">
+            <p className="text-slate-500 dark:text-slate-400 text-sm mb-4">
+              Abhi is phone par koi progress save nahi hai. {childName} Namaz ya
+              Hifz tracker se shuru kare to yahan nazar aayega 🌱
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link to="/prayers" className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 border border-palm-600/20 dark:border-palm-400/30 text-sm font-bold">
+                <MoonStar size={16} /> Namaz Tracker
+              </Link>
+              <Link to="/hifz" className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 border border-palm-600/20 dark:border-palm-400/30 text-sm font-bold">
+                <BookMarked size={16} /> Hifz Tracker
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="bg-cream-100 dark:bg-white/[0.03] rounded-2xl p-4">
+                <MoonStar className="text-palm-600 dark:text-gold-400 mb-2" size={18} />
+                <p className="text-2xl font-black text-palm-950 dark:text-white">
+                  {local.prayersToday}<span className="text-sm text-slate-500 dark:text-slate-400">/{local.prayersPerDayMax}</span>
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Aaj ki namazein</p>
+              </div>
+              <div className="bg-cream-100 dark:bg-white/[0.03] rounded-2xl p-4">
+                <MoonStar className="text-palm-600 dark:text-emerald-400 mb-2" size={18} />
+                <p className="text-2xl font-black text-palm-950 dark:text-white">
+                  {local.prayersLast7Total}<span className="text-sm text-slate-500 dark:text-slate-400">/{local.prayersLast7Max}</span>
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Pichhle 7 din ki namazein</p>
+              </div>
+              <div className="bg-cream-100 dark:bg-white/[0.03] rounded-2xl p-4">
+                <BookMarked className="text-palm-600 dark:text-gold-400 mb-2" size={18} />
+                <p className="text-2xl font-black text-palm-950 dark:text-white">
+                  {local.hifzMemorized}<span className="text-sm text-slate-500 dark:text-slate-400">/{local.hifzTotal}</span>
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  Suratein yaad{local.hifzLearning > 0 ? ` · ${local.hifzLearning} seekh raha hai` : ''}
+                </p>
+              </div>
+              <div className="bg-cream-100 dark:bg-white/[0.03] rounded-2xl p-4">
+                <Bookmark className="text-gold-500 mb-2" size={18} />
+                <p className="text-2xl font-black text-palm-950 dark:text-white">{local.bookmarksCount}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Save ki hui ayatein</p>
+              </div>
+            </div>
+
+            {/* Pichhle 7 din, har din kitni namazein */}
+            <div className="flex items-end gap-2 mt-5" aria-label="Pichhle 7 din ki namazein">
+              {local.last7Days.map((d) => (
+                <div key={d.key} className="flex-1 flex flex-col items-center gap-1.5 min-w-0">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">{d.count}/5</span>
+                  <div className="w-full bg-palm-900/5 dark:bg-white/5 rounded-t-lg h-14 flex items-end overflow-hidden">
+                    <div
+                      className={`w-full rounded-t-lg ${d.count >= 5 ? 'bg-emerald-500' : d.isToday ? 'bg-gold-400' : 'bg-palm-500'}`}
+                      style={{ height: `${Math.max(6, (d.count / local.prayersPerDayMax) * 100)}%` }}
+                    />
+                  </div>
+                  <span className={`text-[10px] font-bold ${d.isToday ? 'text-gold-600 dark:text-gold-400' : 'text-slate-500 dark:text-slate-400'}`}>
+                    {d.isToday ? 'Aaj' : d.weekday}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {local.revisionDueCount > 0 && (
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-palm-950 dark:text-white">
+                  <RotateCcw className="text-gold-600 dark:text-gold-400" size={16} />
+                  Aaj dohrana hai:
+                </span>
+                {local.revisionDue.map((s) => (
+                  <Link
+                    key={s.number}
+                    to="/hifz"
+                    className="inline-flex items-center min-h-[36px] px-3 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-700 dark:text-gold-300 text-xs font-bold"
+                  >
+                    {s.number}. {s.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </>
+        )}
       </div>
 
       {attempts.length === 0 ? (
