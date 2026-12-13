@@ -1,4 +1,7 @@
-// Mapping of story slugs to video files in public/Quranic Stories/
+import API_BASE from '../services/api';
+
+// Mapping of story slugs to video files served by the backend at /videos/Quranic Stories/
+const withBase = (path) => (path ? API_BASE + '/videos' + encodeURI(path) : null);
 export const STORY_VIDEO_MAP = {
   "hazrat-ayub-as": "/Quranic Stories/Hazrat Ayub As.mp4",
   "hazrat-ibrahim-and-fire": "/Quranic Stories/Hazrat Ibrahim As 01.mp4",
@@ -39,17 +42,17 @@ export function getStoryVideoUrl(story) {
   if (!story) return null;
   
   if (typeof story === 'string') {
-    return STORY_VIDEO_MAP[story] || null;
+    return withBase(STORY_VIDEO_MAP[story]);
   }
   
   // 1. Direct slug lookup
   if (story.slug && STORY_VIDEO_MAP[story.slug]) {
-    return STORY_VIDEO_MAP[story.slug];
+    return withBase(STORY_VIDEO_MAP[story.slug]);
   }
 
   // 2. Direct ID lookup if defined
   if (story.id && STORY_VIDEO_MAP[story.id]) {
-    return STORY_VIDEO_MAP[story.id];
+    return withBase(STORY_VIDEO_MAP[story.id]);
   }
 
   // 3. Fallback fuzzy title matching
@@ -57,7 +60,7 @@ export function getStoryVideoUrl(story) {
   for (const [key, videoPath] of Object.entries(STORY_VIDEO_MAP)) {
     const keyClean = key.replace(/-/g, " ");
     if (title.length > 3 && (title.includes(keyClean) || keyClean.includes(title))) {
-      return videoPath;
+      return withBase(videoPath);
     }
   }
 
