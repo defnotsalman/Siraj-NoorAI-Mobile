@@ -34,6 +34,7 @@ const Leaderboard = lazy(() => import("./pages/Leaderboard"));
 const Prayers = lazy(() => import("./pages/Prayers"));
 const TajweedPractice = lazy(() => import("./pages/TajweedPractice"));
 const HifzTracker = lazy(() => import("./pages/HifzTracker"));
+const NooraniQaida = lazy(() => import("./pages/NooraniQaida"));
 const Parent = lazy(() => import("./pages/Parent"));
 const CompleteProfileForm = lazy(() => import("./components/Auth/CompleteProfileForm"));
 
@@ -116,6 +117,7 @@ function AppContent() {
             <Route path="/prayers" element={<ProtectedRoute><Prayers /></ProtectedRoute>} />
             <Route path="/tajweed-practice" element={<ProtectedRoute><TajweedPractice /></ProtectedRoute>} />
             <Route path="/hifz" element={<ProtectedRoute><HifzTracker /></ProtectedRoute>} />
+            <Route path="/qaida" element={<ProtectedRoute><NooraniQaida /></ProtectedRoute>} />
 
             {/* Parent Dashboard */}
             <Route path="/parent" element={<ProtectedRoute><Parent /></ProtectedRoute>} />

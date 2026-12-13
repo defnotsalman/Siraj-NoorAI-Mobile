@@ -4,6 +4,7 @@ import DailyDua from "../components/DailyDua";
 import PrayerCard from "../components/PrayerCard";
 import TajweedPracticeCard from "../components/TajweedPracticeCard";
 import HifzCard from "../components/HifzCard";
+import QaidaCard from "../components/QaidaCard";
 import ContinueReading from "../components/ContinueReading";
 import Achievements from "../components/Achievements";
 import Hero from "../components/Hero";
@@ -18,6 +19,7 @@ function Home() {
       <DailyDua />
       <PrayerCard />
       <TajweedPracticeCard />
+      <QaidaCard />
       <HifzCard />
       <div className="cv-auto"><ContinueReading /></div>
       <div className="cv-auto"><Achievements /></div>
