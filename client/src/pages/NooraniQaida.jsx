@@ -3,6 +3,7 @@ import { BookOpenCheck, Check, ChevronLeft, ChevronRight, Volume2, X } from 'luc
 import { AuthContext } from '../context/AuthContext';
 import { updateUserProfile } from '../services/profile';
 import MouthDiagram from '../components/qaida/MouthDiagram';
+import { playQaidaAudio } from '../services/qaidaAudio';
 import {
   HARAKAT,
   MAKHRAJ_GROUPS,
@@ -31,27 +32,11 @@ import {
 // showing tongue/lips position for that letter's makhraj, a simple Urdu
 // instruction, sound, and an example word. Progress + XP are localStorage
 // based (services/qaidaLog.js), same pattern as Namaz/Hifz trackers.
-// Audio uses the device Arabic TTS voice (Web Speech API) — the same
-// approach Vocab flashcards use; recorded human letter audio is a future
-// upgrade (see NOORANI_QAIDA_REPORT).
+// Audio: bundled recorded clips (public/qaida-audio) via
+// services/qaidaAudio.js, device TTS only as fallback. TTS-only was silent
+// on Android WebView (no Arabic voice) — never fail silently again.
 // ─────────────────────────────────────────────────────────────────────────────
 
-function speakArabic(text) {
-  try {
-    if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ar-SA';
-    utterance.rate = 0.75;
-    const voice = window.speechSynthesis
-      .getVoices()
-      .find((v) => v.lang && v.lang.toLowerCase().startsWith('ar'));
-    if (voice) utterance.voice = voice;
-    window.speechSynthesis.speak(utterance);
-  } catch {
-    /* TTS unavailable on this device — letter still shows visually */
-  }
-}
 
 export default function NooraniQaida() {
   const { user, profile, refreshProfile } = useContext(AuthContext);
@@ -59,6 +44,11 @@ export default function NooraniQaida() {
   const [selected, setSelected] = useState(null); // letter object for popup
   const [log, setLog] = useState(() => getQaidaLog());
   const [justAwarded, setJustAwarded] = useState(0);
+  const [audioStatus, setAudioStatus] = useState('idle'); // idle|playing|error
+  const speakArabic = useCallback((text) => {
+    setAudioStatus('playing');
+    playQaidaAudio(text, (status) => setAudioStatus(status === 'error' ? 'error' : status === 'ended' ? 'idle' : 'playing'));
+  }, []);
 
   useEffect(() => {
     const refresh = () => setLog(getQaidaLog());
@@ -379,7 +369,7 @@ export default function NooraniQaida() {
                 onClick={() => speakArabic(`${selected.letter} ${selected.example}`)}
                 className="inline-flex items-center justify-center gap-2 min-h-[52px] px-4 rounded-full bg-gold-400 text-emerald-950 font-black btn-press"
               >
-                <Volume2 size={18} /> Awaaz suno
+                <Volume2 size={18} className={audioStatus === 'playing' ? 'animate-pulse' : ''} /> {audioStatus === 'playing' ? 'Sun rahe ho…' : 'Awaaz suno'}
               </button>
               <button
                 onClick={learnSelected}
@@ -394,6 +384,11 @@ export default function NooraniQaida() {
               </button>
             </div>
 
+            {audioStatus === 'error' && (
+              <p role="alert" className="mt-3 text-center text-sm font-bold text-red-600 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-2xl px-4 py-2">
+                Awaaz nahi chal saki — phone ki awaaz (volume) check karo aur dobara tap karo.
+              </p>
+            )}
             <div className="mt-3 flex items-center justify-between">
               <button onClick={() => stepLetter(-1)} className="inline-flex items-center gap-1 min-h-[48px] px-4 rounded-full font-bold text-palm-700 dark:text-palm-200 btn-press" aria-label="Pichla harf">
                 <ChevronLeft size={18} /> Pichla
