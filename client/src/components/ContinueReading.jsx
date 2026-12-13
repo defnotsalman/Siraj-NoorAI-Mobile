@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { BookOpen, ArrowRight } from "lucide-react";
 import { useContext, useState, useEffect } from 'react';
 import { AuthContext } from '../context/AuthContext';
+import { safeParseArray } from '../utils/safeStorage.js';
 
 function ContinueReading() {
   const { user } = useContext(AuthContext);
@@ -16,8 +17,8 @@ function ContinueReading() {
           try {
             const parsed = JSON.parse(saved);
             
-            const completedStories = JSON.parse(localStorage.getItem('completedStories') || '[]');
-            const completedQuizzes = JSON.parse(localStorage.getItem('completedQuizzes') || '[]');
+            const completedStories = safeParseArray('completedStories');
+            const completedQuizzes = safeParseArray('completedQuizzes');
             
             if (completedQuizzes.includes(parsed.id)) {
               setLastOpened(null); // Fully completed

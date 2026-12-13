@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import API_BASE from '../services/api';
 import { Link } from 'react-router-dom';
 import { Brain, Trophy, Calendar, ChevronRight, BookOpen, Clock, Sparkles, Star } from 'lucide-react';
+import { safeParseArray } from '../utils/safeStorage.js';
 
 export default function QuizHistory() {
   const [records, setRecords] = useState([]);
@@ -11,15 +12,15 @@ export default function QuizHistory() {
   const [activeTab, setActiveTab] = useState('quizzes'); // 'quizzes' | 'puzzles'
 
   useEffect(() => {
-    const savedRecords = JSON.parse(localStorage.getItem('quizRecords') || '[]');
+    const savedRecords = safeParseArray('quizRecords');
     setRecords(savedRecords);
 
-    const savedPuzzles = JSON.parse(localStorage.getItem('puzzleRecords') || '[]');
+    const savedPuzzles = safeParseArray('puzzleRecords');
     setPuzzleRecords(savedPuzzles);
 
     async function loadPending() {
-      const completedStories = JSON.parse(localStorage.getItem('completedStories') || '[]');
-      const completedQuizzes = JSON.parse(localStorage.getItem('completedQuizzes') || '[]');
+      const completedStories = safeParseArray('completedStories');
+      const completedQuizzes = safeParseArray('completedQuizzes');
       const pendingIds = completedStories.filter(id => !completedQuizzes.includes(id));
       
       if (pendingIds.length > 0) {
@@ -232,7 +233,7 @@ export default function QuizHistory() {
               return (
                 <div 
                   key={puzzle.id} 
-                  className="glass-panel p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-6 border border-amber-500/20 bg-gradient-to-r from-amber-500/10 to-indigo-500/5 shadow-lg"
+                  className="glass-panel p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-6 border border-amber-500/20 bg-gradient-to-r from-amber-500/10 to-palm-500/5 shadow-lg"
                 >
                   <div className="flex items-center gap-4">
                     <div className="w-14 h-14 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-2xl shrink-0">

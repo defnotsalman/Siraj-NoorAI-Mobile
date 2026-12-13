@@ -1,3 +1,4 @@
+import { safeParseArray } from '../utils/safeStorage.js';
 // ─────────────────────────────────────────────────────────────────────────────
 // ayahBookmarks.js — saved ayahs, following the app's existing story-bookmark
 // pattern (plain localStorage, see StoryCard.jsx / Bookmarks.jsx which use
@@ -12,7 +13,7 @@ export const AYAH_BOOKMARKS_EVENT = 'ayahBookmarksUpdated';
 
 export function getAyahBookmarks() {
   try {
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const data = safeParseArray(STORAGE_KEY);
     return Array.isArray(data) ? data : [];
   } catch {
     return [];

@@ -4,7 +4,7 @@ import { logoutUser } from '../services/auth';
 import { updateUserProfile } from '../services/profile';
 import RewardShop, { SHOP_ITEMS } from '../components/Profile/RewardShop';
 import Achievements from '../components/Achievements';
-import { User, LogOut, Edit3, Loader2, AlertCircle, Calendar, Globe, Save, X, Trophy, ShoppingBag, Flame, Star, Sparkles, ShieldCheck, History, MoonStar, Palette } from 'lucide-react';
+import { User, LogOut, Edit3, Loader2, AlertCircle, Save, Trophy, ShoppingBag, Flame, Star, Sparkles, ShieldCheck, History, MoonStar, Palette } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const AVATARS = ["👦", "👧", "🦁", "🐢", "🐦", "🌙", "⭐", "🚀", "👑", "🦸", "🥷", "🐉", "🧙"];
@@ -215,7 +215,7 @@ export default function Profile() {
               : 'text-slate-500 dark:text-slate-400 hover:text-palm-700 dark:hover:text-white hover:bg-palm-600/10 dark:hover:bg-white/5'
           }`}
         >
-          <ShoppingBag size={18} /> Reward Shop 🛒
+          <ShoppingBag size={18} /> Reward Shop
         </button>
 
         <button
@@ -226,7 +226,7 @@ export default function Profile() {
               : 'text-slate-500 dark:text-slate-400 hover:text-palm-700 dark:hover:text-white hover:bg-palm-600/10 dark:hover:bg-white/5'
           }`}
         >
-          <Trophy size={18} /> Badges 🏆
+          <Trophy size={18} /> Badges
         </button>
 
         <button
@@ -237,7 +237,7 @@ export default function Profile() {
               : 'text-slate-500 dark:text-slate-400 hover:text-palm-700 dark:hover:text-white hover:bg-palm-600/10 dark:hover:bg-white/5'
           }`}
         >
-          <Edit3 size={18} /> Settings ⚙️
+          <Edit3 size={18} /> Settings
         </button>
       </div>
 

@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { QURAN_VOCAB, VOCAB_CATEGORIES } from '../data/quranVocab';
 import Flashcard from '../components/Vocab/Flashcard';
 import MatchingGame from '../components/Vocab/MatchingGame';
-import { Search, Sparkles, Gamepad2, BookOpen, Bookmark, Trophy, RotateCcw } from 'lucide-react';
+import { Search, Sparkles, Gamepad2, BookOpen, Bookmark } from 'lucide-react';
+import { safeParseArray } from '../utils/safeStorage.js';
 
 function Vocab() {
   const [mode, setMode] = useState('explorer'); // 'explorer' | 'game'
@@ -12,7 +13,7 @@ function Vocab() {
   const [showOnlyFavorites, setShowOnlyFavorites] = useState(false);
 
   useEffect(() => {
-    const storedFavs = JSON.parse(localStorage.getItem('vocabFavorites') || '[]');
+    const storedFavs = safeParseArray('vocabFavorites');
     setFavorites(storedFavs);
   }, []);
 
@@ -43,9 +44,9 @@ function Vocab() {
     <div className="max-w-7xl mx-auto px-4 md:px-6 py-8 text-white pb-32">
       
       {/* HERO BANNER */}
-      <div className="relative rounded-[2.5rem] bg-gradient-to-r from-amber-500/10 via-[#191e2e] to-indigo-600/10 border border-white/10 p-8 md:p-12 mb-10 overflow-hidden shadow-2xl">
+      <div className="relative rounded-[2.5rem] bg-gradient-to-r from-amber-500/10 via-[#191e2e] to-palm-600/10 border border-white/10 p-8 md:p-12 mb-10 overflow-hidden shadow-2xl">
         <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-palm-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-center md:text-left max-w-2xl">

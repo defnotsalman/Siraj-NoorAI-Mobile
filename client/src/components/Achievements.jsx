@@ -1,14 +1,15 @@
 import { Trophy, Medal, Flame, BookHeart, MoonStar, Lock, Brain, Sparkles, Star, CheckCircle2 } from "lucide-react";
 import { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
+import { safeParseArray } from '../utils/safeStorage.js';
 
 function Achievements() {
   const { user, profile } = useContext(AuthContext);
   
   // Calculate real activity counts from profile & local storage fallback
-  const completedStories = JSON.parse(localStorage.getItem('completedStories') || '[]');
-  const completedQuizzes = JSON.parse(localStorage.getItem('completedQuizzes') || '[]');
-  const puzzleRecords = JSON.parse(localStorage.getItem('puzzleRecords') || '[]');
+  const completedStories = safeParseArray('completedStories');
+  const completedQuizzes = safeParseArray('completedQuizzes');
+  const puzzleRecords = safeParseArray('puzzleRecords');
   
   const storiesCount = Math.max(profile?.storiesRead || 0, completedStories.length);
   const quizzesCount = completedQuizzes.length;
@@ -26,7 +27,7 @@ function Achievements() {
       text: "First Steps", 
       urduText: "پہلا قدم",
       icon: Medal, 
-      color: "from-blue-500 to-indigo-500",
+      color: "from-blue-500 to-palm-500",
       current: storiesCount,
       target: 1,
       unlocked: storiesCount >= 1,
@@ -48,7 +49,7 @@ function Achievements() {
       text: "Quiz Explorer", 
       urduText: "ذہین بچہ",
       icon: Brain, 
-      color: "from-purple-500 to-indigo-600",
+      color: "from-palm-500 to-palm-600",
       current: quizzesCount,
       target: 1,
       unlocked: quizzesCount >= 1,
@@ -125,7 +126,7 @@ function Achievements() {
           </div>
           <div>
             <h2 className="text-2xl text-palm-950 dark:text-white font-black tracking-tight">
-              Achievements & Badges 🏆
+              Achievements & Badges
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
               Complete stories, quizzes, and games to unlock all badges!
@@ -199,7 +200,7 @@ function Achievements() {
               <div className="w-full pt-2 border-t border-palm-900/10 dark:border-white/5">
                 {badge.unlocked ? (
                   <span className="inline-block text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-                    Unlocked! 🎉
+                    Unlocked!
                   </span>
                 ) : (
                   <div className="w-full">

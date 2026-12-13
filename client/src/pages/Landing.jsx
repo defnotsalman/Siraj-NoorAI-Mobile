@@ -2,11 +2,7 @@ import { Link } from 'react-router-dom';
 import API_BASE from '../services/api';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform, animate, useInView } from 'framer-motion';
-import { 
-  BookOpen, Sparkles, Bot, Trophy, ArrowRight, ShieldCheck, Heart, Star, 
-  MessageSquare, HelpCircle, ChevronDown, X, Users, Shield, PlayCircle, 
-  Compass, BookMarked, Mail, CheckCircle2, Hash, Camera, MessageCircle 
-} from 'lucide-react';
+import { BookOpen, Sparkles, Bot, Trophy, ArrowRight, ShieldCheck, Heart, Star, MessageSquare, HelpCircle, ChevronDown, X, Users, Shield, Compass, BookMarked, Mail, CheckCircle2, Hash, Camera, MessageCircle } from 'lucide-react';
 
 const fadeUpVariant = {
   hidden: { opacity: 0, y: 30 },
@@ -396,7 +392,7 @@ export default function Landing() {
           className="mb-20 sm:mb-32 max-w-5xl mx-auto"
         >
           <div className="glass-panel rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:py-10 md:px-12 border border-white/10 bg-gradient-to-br from-white/[0.02] to-transparent relative overflow-hidden flex flex-col md:flex-row items-center gap-8 md:gap-12">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-fuchsia-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-96 h-96 bg-gold-500/10 rounded-full blur-[100px] pointer-events-none"></div>
             
             {/* AI Avatar Column */}
             <motion.div variants={fadeUpVariant} className="flex-1 relative flex justify-center items-center w-full min-h-[250px]">
@@ -435,7 +431,7 @@ export default function Landing() {
                 {[
                   { icon: ShieldCheck, text: "Kid-Safe Responses", color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" },
                   { icon: Sparkles, text: "Encourages Curiosity", color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20" },
-                  { icon: Bot, text: "Available 24/7", color: "text-indigo-400", bg: "bg-indigo-500/10", border: "border-indigo-500/20" }
+                  { icon: Bot, text: "Available 24/7", color: "text-palm-400", bg: "bg-palm-500/10", border: "border-palm-500/20" }
                 ].map((chip, idx) => (
                   <motion.div key={idx} variants={fadeUpVariant} className={`flex items-center gap-2 px-4 py-2 rounded-xl border ${chip.bg} ${chip.border}`}>
                     <chip.icon size={16} className={chip.color} />
@@ -475,7 +471,7 @@ export default function Landing() {
             {[
               { num: 1, title: "Read a Story", desc: "Immerse in beautifully written, values-based Islamic tales tailored for children.", color: "text-palm-600 dark:text-palm-300" },
               { num: 2, title: "Take the Quiz", desc: "Test comprehension and reinforce learning with engaging interactive quizzes.", color: "text-gold-600 dark:text-gold-400" },
-              { num: 3, title: "Earn Rewards", desc: "Gain XP, build reading streaks, and unlock amazing achievement badges!", color: "text-teal-600 dark:text-teal-300" },
+              { num: 3, title: "Earn Rewards", desc: "Gain XP, build reading streaks, and earn achievement badges.", color: "text-teal-600 dark:text-teal-300" },
             ].map((step) => (
               <motion.div key={step.num} variants={fadeUpVariant} className="relative z-10 flex flex-col items-center">
                 <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white dark:bg-night-900 border-4 border-gold-400/60 dark:border-white/10 flex items-center justify-center text-xl sm:text-2xl font-black ${step.color} mb-4 sm:mb-6 shadow-lift`}>
@@ -591,7 +587,7 @@ export default function Landing() {
           className="scroll-mt-32 mb-20 sm:mb-32"
         >
           <div className="glass-panel rounded-3xl sm:rounded-[3rem] p-6 sm:p-10 md:p-16 relative overflow-hidden flex flex-col-reverse lg:flex-row items-center gap-10 lg:gap-12">
-            <div className="absolute -left-20 -top-20 w-64 h-64 bg-indigo-500/20 rounded-full blur-[80px]"></div>
+            <div className="absolute -left-20 -top-20 w-64 h-64 bg-palm-500/20 rounded-full blur-[80px]"></div>
             
             <motion.div variants={fadeUpVariant} className="flex-1 relative z-10 text-center lg:text-left">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-4 sm:mb-6">
@@ -610,7 +606,7 @@ export default function Landing() {
               className="flex-1 relative z-10 flex justify-center w-full"
             >
               <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 mx-auto">
-                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 to-amber-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-palm-500/20 to-amber-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
                 <img 
                   src="/logo.jpg" 
                   alt="NoorKids About" 
@@ -640,12 +636,12 @@ export default function Landing() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: BookOpen, title: "Stories of the Prophets", desc: "Inspiring tales of resilience and faith.", color: "text-indigo-400", bg: "bg-indigo-500/10", border: "border-indigo-500/20" },
+              { icon: BookOpen, title: "Stories of the Prophets", desc: "Inspiring tales of resilience and faith.", color: "text-palm-400", bg: "bg-palm-500/10", border: "border-palm-500/20" },
               { icon: Users, title: "Sahaba & Companions", desc: "Heroes of Islam who stood by the Prophet (PBUH).", color: "text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20" },
               { icon: Heart, title: "Islamic Morals", desc: "Kindness, honesty, and manners in daily life.", color: "text-rose-400", bg: "bg-rose-500/10", border: "border-rose-500/20" },
               { icon: BookMarked, title: "Quran Stories", desc: "Miracles and lessons from the Holy Book.", color: "text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" },
               { icon: Compass, title: "Duas for Daily Life", desc: "Simple prayers for eating, sleeping, and traveling.", color: "text-sky-400", bg: "bg-sky-500/10", border: "border-sky-500/20" },
-              { icon: Shield, title: "Islamic History", desc: "Key events that shaped the Muslim world.", color: "text-fuchsia-400", bg: "bg-fuchsia-500/10", border: "border-fuchsia-500/20" }
+              { icon: Shield, title: "Islamic History", desc: "Key events that shaped the Muslim world.", color: "text-gold-400", bg: "bg-gold-500/10", border: "border-gold-500/20" }
             ].map((topic, idx) => (
               <motion.div 
                 key={idx}
@@ -781,7 +777,7 @@ export default function Landing() {
                   </motion.div>
                   <p className="text-slate-300 mb-6 italic leading-relaxed flex-grow">"{review.text}"</p>
                   <div className="flex items-center gap-4 mt-auto">
-                    <div className="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-300 font-bold">
+                    <div className="w-10 h-10 rounded-full bg-palm-500/20 border border-palm-500/30 flex items-center justify-center text-palm-300 font-bold">
                       {review.initial}
                     </div>
                     <div>
@@ -859,7 +855,7 @@ export default function Landing() {
           variants={fadeUpVariant}
           className="pt-4 pb-4 sm:pt-8 sm:pb-8 text-center relative w-full"
         >
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[300px] bg-indigo-500/10 rounded-[100%] blur-[120px] pointer-events-none"></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[300px] bg-palm-500/10 rounded-[100%] blur-[120px] pointer-events-none"></div>
           
           <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-400 mb-6 sm:mb-8 relative z-10 tracking-tighter">
             Ready to begin the adventure?
@@ -991,11 +987,11 @@ export default function Landing() {
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-medium text-slate-400 mb-1">Name</label>
-                        <input required type="text" value={reviewForm.name} onChange={e => setReviewForm({...reviewForm, name: e.target.value})} className="w-full bg-[#1e293b] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-indigo-500 transition-colors" placeholder="Your name" />
+                        <input required type="text" value={reviewForm.name} onChange={e => setReviewForm({...reviewForm, name: e.target.value})} className="w-full bg-[#1e293b] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-palm-500 transition-colors" placeholder="Your name" />
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-slate-400 mb-1">Rating</label>
-                        <select value={reviewForm.rating} onChange={e => setReviewForm({...reviewForm, rating: parseInt(e.target.value)})} className="w-full bg-[#1e293b] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-indigo-500 transition-colors">
+                        <select value={reviewForm.rating} onChange={e => setReviewForm({...reviewForm, rating: parseInt(e.target.value)})} className="w-full bg-[#1e293b] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-palm-500 transition-colors">
                           <option value={5}>⭐⭐⭐⭐⭐ (5/5)</option>
                           <option value={4}>⭐⭐⭐⭐ (4/5)</option>
                           <option value={3}>⭐⭐⭐ (3/5)</option>
@@ -1006,11 +1002,11 @@ export default function Landing() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-400 mb-1">Email Address</label>
-                      <input required type="email" value={reviewForm.email} onChange={e => setReviewForm({...reviewForm, email: e.target.value})} className="w-full bg-[#1e293b] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-indigo-500 transition-colors" placeholder="We won't share this publicly" />
+                      <input required type="email" value={reviewForm.email} onChange={e => setReviewForm({...reviewForm, email: e.target.value})} className="w-full bg-[#1e293b] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-palm-500 transition-colors" placeholder="We won't share this publicly" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-400 mb-1">Your Review</label>
-                      <textarea required rows={4} value={reviewForm.text} onChange={e => setReviewForm({...reviewForm, text: e.target.value})} className="w-full bg-[#1e293b] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-indigo-500 transition-colors resize-none" placeholder="Tell us what you love about NoorKids!"></textarea>
+                      <textarea required rows={4} value={reviewForm.text} onChange={e => setReviewForm({...reviewForm, text: e.target.value})} className="w-full bg-[#1e293b] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-palm-500 transition-colors resize-none" placeholder="Tell us what you love about NoorKids!"></textarea>
                     </div>
                     
                     {reviewSubmitStatus === 'error' && (
@@ -1018,7 +1014,7 @@ export default function Landing() {
                     )}
                     
                     <div className="pt-2">
-                      <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} disabled={reviewSubmitStatus === 'submitting'} type="submit" className="w-full bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-400 hover:to-violet-500 text-white font-bold py-3 rounded-xl transition-all shadow-[0_0_15px_rgba(99,102,241,0.3)] disabled:opacity-50">
+                      <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} disabled={reviewSubmitStatus === 'submitting'} type="submit" className="w-full bg-gradient-to-r from-palm-500 to-palm-600 hover:from-palm-400 hover:to-palm-500 text-white font-bold py-3 rounded-xl transition-all shadow-[0_0_15px_rgba(99,102,241,0.3)] disabled:opacity-50">
                         {reviewSubmitStatus === 'submitting' ? 'Submitting...' : 'Submit Review'}
                       </motion.button>
                     </div>
@@ -1064,7 +1060,7 @@ export default function Landing() {
                       </div>
                       <p className="text-slate-300 mb-4 italic text-sm">"{review.text}"</p>
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-300 font-bold text-xs">
+                        <div className="w-8 h-8 rounded-full bg-palm-500/20 border border-palm-500/30 flex items-center justify-center text-palm-300 font-bold text-xs">
                           {review.initial}
                         </div>
                         <div>

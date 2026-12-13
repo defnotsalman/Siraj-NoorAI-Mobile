@@ -19,11 +19,11 @@ function Home() {
       <PrayerCard />
       <TajweedPracticeCard />
       <HifzCard />
-      <ContinueReading />
-      <Achievements />
-      <Hero />
-      <Features />
-      <StoryLibrary />
+      <div className="cv-auto"><ContinueReading /></div>
+      <div className="cv-auto"><Achievements /></div>
+      <div className="cv-auto"><Hero /></div>
+      <div className="cv-auto"><Features /></div>
+      <div className="cv-auto"><StoryLibrary /></div>
     </>
   );
 }

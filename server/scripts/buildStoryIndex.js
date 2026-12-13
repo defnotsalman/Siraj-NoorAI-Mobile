@@ -135,6 +135,7 @@ export async function processStory(fileBuffer, originalFilename) {
   await fs.ensureDir(INDEX_DIR);
   
   const slug = generateSlug(originalFilename);
+  if (!slug) throw new Error(`Cannot generate slug for filename: ${originalFilename} (rename to Latin characters)`);
   const id = crypto.createHash('md5').update(slug).digest('hex').slice(0, 10);
   
   const result = await mammoth.extractRawText({ buffer: fileBuffer });

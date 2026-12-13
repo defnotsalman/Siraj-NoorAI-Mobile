@@ -6,6 +6,7 @@ import CategoryFilter from "../components/CategoryFilter";
 import { Bookmark, Loader2, AlertCircle, Trash2, ArrowRight, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getAyahBookmarks, removeAyahBookmark, AYAH_BOOKMARKS_EVENT } from "../services/ayahBookmarks";
+import { safeParseArray } from '../utils/safeStorage.js';
 
 function Bookmarks() {
   const [stories, setStories] = useState([]);
@@ -35,7 +36,7 @@ function Bookmarks() {
         return res.json();
       })
       .then(data => {
-        const bookmarkedIds = JSON.parse(localStorage.getItem('bookmarks') || '[]');
+        const bookmarkedIds = safeParseArray('bookmarks');
         const bookmarkedStories = data.filter(s => bookmarkedIds.includes(s.id));
         setStories(bookmarkedStories);
         setLoading(false);

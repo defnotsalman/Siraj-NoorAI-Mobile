@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
-import { Trophy, RefreshCw, Star, Sparkles, CheckCircle2, Award, Zap, ArrowLeft } from 'lucide-react';
+import { Trophy, RefreshCw, Star, CheckCircle2, Zap, ArrowLeft } from 'lucide-react';
 import useAuth from '../../hooks/useAuth';
 import { updateUserProfile } from '../../services/profile';
+import { safeParseArray } from '../../utils/safeStorage.js';
 
 function MatchingGame({ vocabList, onBackToExplorer }) {
   const { user, profile, refreshProfile } = useAuth();
@@ -134,7 +135,7 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
           }
 
           // Save Puzzle Log Record
-          const puzzleRecords = JSON.parse(localStorage.getItem('puzzleRecords') || '[]');
+          const puzzleRecords = safeParseArray('puzzleRecords');
           const newPuzzleRecord = {
             id: Date.now().toString(),
             title: 'Word Magic Matching Game',
@@ -168,7 +169,7 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
             particleCount: 120,
             spread: 80,
             origin: { y: 0.6 },
-            colors: ['#f59e0b', '#10b981', '#6366f1', '#ec4899']
+            colors: ['#f59e0b', '#10b981', '#239668', '#ec4899']
           });
         }
 
@@ -345,13 +346,13 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
                 onClick={startNewGame}
                 className="flex-1 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-black text-sm hover:scale-105 transition-transform shadow-lg"
               >
-                Play Again 🔄
+                Dobara Khelo
               </button>
               <button
                 onClick={onBackToExplorer}
                 className="flex-1 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition-colors border border-white/10"
               >
-                Flashcards 🎴
+                Flashcards
               </button>
             </div>
 

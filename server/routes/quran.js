@@ -3,7 +3,7 @@ import multer from 'multer';
 import { getManifest, getSurah, gradeRecitation, proxyAudio } from '../controllers/quranController.js';
 
 // Setup multer for temporary audio file storage
-const upload = multer({ dest: 'temp_audio/' });
+const upload = multer({ dest: 'temp_audio/', limits: { fileSize: 10 * 1024 * 1024, files: 1 } });
 
 const router = express.Router();
 

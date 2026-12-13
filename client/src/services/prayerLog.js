@@ -1,3 +1,4 @@
+import { safeParseObject } from '../utils/safeStorage.js';
 // ─────────────────────────────────────────────────────────────────────────────
 // prayerLog.js — kids' Namaz (prayer) tracker storage (Phase 8).
 //
@@ -36,7 +37,7 @@ export function dateKey(date = new Date()) {
 
 export function getPrayerLog() {
   try {
-    const parsed = JSON.parse(localStorage.getItem(PRAYER_LOG_KEY) || '{}');
+    const parsed = safeParseObject(PRAYER_LOG_KEY);
     return parsed && typeof parsed === 'object' ? parsed : {};
   } catch {
     return {};
@@ -122,7 +123,7 @@ export function getLast7Days() {
 /** Gentle encouragement line for a given number of prayers done today. */
 export function encouragementFor(count) {
   if (count >= 5) return 'SubhanAllah! Aaj ki saari namazain mukammal — tum superstar ho! 🏆';
-  if (count >= 3) return 'MashAllah! Bas thori si aur — tum kar sakte ho! 💪';
+  if (count >= 3) return 'MashAllah! Bas thori si aur — tum kar sakte ho.';
   if (count >= 1) return 'Bohat khoob! Aagay barhte raho, har namaz ek sitara hai ⭐';
   return 'Aik namaz se shuru karo — Allah ko har chhoti koshish bohat pasand hai 🌱';
 }

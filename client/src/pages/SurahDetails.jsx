@@ -9,11 +9,14 @@ import WordMeaningSheet from '../components/Quran/WordMeaningSheet';
 import { colorizeTajweed, splitAyahWords, firstArabicLetter, TAJWEED_KID_LEGEND } from '../utils/tajweedColors';
 import { fetchSurahWords, getWordInfo } from '../services/wordByWord';
 import { getAyahBookmarks, toggleAyahBookmark, AYAH_BOOKMARKS_EVENT } from '../services/ayahBookmarks';
+import { safeParseArray } from '../utils/safeStorage.js';
 
 // Helper to convert Al Quran Cloud's custom bracket syntax to HTML spans
+const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const parseTajweed = (text) => {
   if (!text) return "";
-  let parsedText = text.replace(/\[([^\[\]]+)\[([^\]]+)\]/g, (match, rule, content) => {
+  text = escapeHtml(text);
+  let parsedText = text.replace(/\[([^[\]]+)\[([^\]]+)\]/g, (match, rule, content) => {
     let className = "";
     if (rule.startsWith('n') || rule.startsWith('p') || rule.startsWith('m') || rule.startsWith('o')) {
       className = "madd";
@@ -143,7 +146,7 @@ export default function SurahDetails() {
   useEffect(() => {
     const loadMastered = () => {
       const key = user?.id ? `masteredAyahs_${user.id}` : 'masteredAyahs_guest';
-      const data = JSON.parse(localStorage.getItem(key) || '[]');
+      const data = safeParseArray(key);
       setMasteredAyahs(data);
     };
 
@@ -405,7 +408,7 @@ export default function SurahDetails() {
           <div>
             <h3 className="text-palm-950 dark:text-white font-bold text-base flex items-center gap-2">
               Surah Recitation Mastery
-              {masteryPercent === 100 && <span className="text-xs bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-full border border-emerald-500/30 font-bold">Complete! 🌟</span>}
+              {masteryPercent === 100 && <span className="text-xs bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-full border border-emerald-500/30 font-bold">Complete</span>}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
               {surahMasteredCount} of {totalAyahsCount} Ayahs Mastered with 100% Recitation Accuracy
@@ -514,7 +517,7 @@ export default function SurahDetails() {
                 </div>
 
                 <div className="flex items-start gap-3 p-3 rounded-xl bg-cream-100 dark:bg-white/[0.03] border border-palm-900/10 dark:border-white/5">
-                  <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 text-[#a855f7] font-bold text-base flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-palm-500/10 border border-palm-500/20 text-[#45b483] font-bold text-base flex items-center justify-center shrink-0">
                     ∴
                   </div>
                   <div className="flex-1 min-w-0">

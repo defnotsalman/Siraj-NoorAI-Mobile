@@ -6,7 +6,7 @@ function Settings() {
 
       <h1 className="text-6xl">
 
-        ⚙ Settings
+        Settings
 
       </h1>
 

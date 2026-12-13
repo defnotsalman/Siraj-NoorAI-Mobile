@@ -133,7 +133,7 @@ export default function RecitationHistory() {
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {a.peeked && (
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-indigo-300 bg-indigo-500/10 border border-indigo-500/30 px-2 py-1 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-palm-300 bg-palm-500/10 border border-palm-500/30 px-2 py-1 rounded-full">
                         <EyeOff size={10} /> Peeked
                       </span>
                     )}

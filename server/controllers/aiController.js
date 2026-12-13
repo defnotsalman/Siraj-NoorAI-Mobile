@@ -31,7 +31,12 @@ function cosineSimilarity(vecA, vecB) {
 const askAiSchema = z.object({
   storyId: z.string().max(100),
   question: z.string().max(500),
-  conversationHistory: z.array(z.any()).optional(),
+  conversationHistory: z.array(z.object({
+    sender: z.enum(['user', 'ai']).optional(),
+    role: z.enum(['user', 'assistant']).optional(),
+    text: z.string().max(500).optional(),
+    content: z.string().max(500).optional(),
+  }).passthrough()).max(12).optional(),
   language: z.string().max(50).optional()
 });
 

@@ -1,4 +1,4 @@
-import { useContext, useState, useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import { Flame, Star, BookOpen, Trophy } from 'lucide-react';
@@ -43,10 +43,10 @@ function Dashboard() {
 
           <div className="text-center xl:text-left text-white flex-1">
             <span className="inline-block text-[11px] font-black uppercase tracking-[0.2em] text-gold-300 bg-white/10 border border-gold-400/30 px-3 py-1 rounded-full mb-3">
-              🌙 Siraj NoorAI
+              Siraj NoorAI
             </span>
             <h2 className="text-4xl md:text-5xl font-black mb-2 tracking-tight drop-shadow-sm">
-              Assalamu Alaikum, <span className="whitespace-nowrap text-gold-300">{profile?.displayName || 'Friend'} 👋</span>
+              Assalamu Alaikum, <span className="whitespace-nowrap text-gold-300">{profile?.displayName || 'Friend'} </span>
             </h2>
             <p className="text-xl md:text-2xl font-medium text-palm-50/85 mb-5">
               Welcome back to your reading journey!

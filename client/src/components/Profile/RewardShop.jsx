@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShoppingBag, Sparkles, Check, Lock, Star, Shield, Award, Zap } from 'lucide-react';
+import { ShoppingBag, Sparkles, Check, Lock, Star } from 'lucide-react';
 import useAuth from '../../hooks/useAuth';
 import { updateUserProfile } from '../../services/profile';
 
@@ -18,7 +18,7 @@ export const SHOP_ITEMS = [
   { id: 'frame-gold', category: 'frames', name: 'Golden Aura', icon: '🌟', cost: 150, desc: 'Shining gold profile halo', className: 'border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.6)] animate-pulse' },
   { id: 'frame-neon', category: 'frames', name: 'Cyber Neon', icon: '⚡', cost: 200, desc: 'Electric blue glowing border', className: 'border-cyan-400 shadow-[0_0_25px_rgba(6,182,212,0.7)] animate-pulse' },
   { id: 'frame-emerald', category: 'frames', name: 'Crescent Emerald', icon: '🌙', cost: 250, desc: 'Sacred green radiant glow', className: 'border-emerald-400 shadow-[0_0_25px_rgba(16,185,129,0.7)] animate-pulse' },
-  { id: 'frame-violet', category: 'frames', name: 'Cosmic Violet', icon: '🔮', cost: 300, desc: 'Mystical purple starlight ring', className: 'border-purple-400 shadow-[0_0_25px_rgba(168,85,247,0.7)] animate-pulse' },
+  { id: 'frame-gold', category: 'frames', name: 'Golden Noor', icon: '🔮', cost: 300, desc: 'Warm golden ring of light', className: 'border-gold-400 shadow-[0_0_25px_rgba(245,158,11,0.7)] animate-pulse' },
   { id: 'frame-flame', category: 'frames', name: 'Flame Aura', icon: '🔥', cost: 400, desc: 'Blazing fire champion ring', className: 'border-rose-500 shadow-[0_0_30px_rgba(244,63,94,0.8)] animate-pulse' },
 
   // ── HERO TITLES ──
@@ -68,7 +68,7 @@ export default function RewardShop() {
       }
 
       await refreshProfile();
-      setCelebrationMsg(`🎉 Unlocked ${item.name}!`);
+      setCelebrationMsg(`${item.name} unlock ho gaya!`);
       setTimeout(() => setCelebrationMsg(null), 3000);
     } catch (err) {
       console.error("Failed to purchase item:", err);
@@ -103,14 +103,14 @@ export default function RewardShop() {
       )}
 
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-amber-500/20 via-purple-500/20 to-indigo-500/20 border border-amber-400/30 p-6 md:p-8 rounded-3xl mb-8 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_0_40px_rgba(245,158,11,0.15)]">
+      <div className="bg-gradient-to-r from-amber-500/20 via-palm-500/20 to-palm-500/20 border border-amber-400/30 p-6 md:p-8 rounded-3xl mb-8 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_0_40px_rgba(245,158,11,0.15)]">
         <div className="flex items-center gap-4 relative z-10">
           <div className="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.3)]">
             <ShoppingBag size={32} />
           </div>
           <div>
             <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight flex items-center gap-2">
-              XP Reward Shop 🛒
+              XP Reward Shop
             </h2>
             <p className="text-xs md:text-sm text-slate-300 font-medium mt-1">
               Redeem your hard-earned XP for cool avatars, glowing frames, and hero titles!
@@ -138,7 +138,7 @@ export default function RewardShop() {
               : 'text-slate-400 hover:text-white hover:bg-white/5'
           }`}
         >
-          🎭 Avatars
+          Avatars
         </button>
         <button
           onClick={() => setActiveTab('frames')}
@@ -148,7 +148,7 @@ export default function RewardShop() {
               : 'text-slate-400 hover:text-white hover:bg-white/5'
           }`}
         >
-          🖼️ Frames
+          Frames
         </button>
         <button
           onClick={() => setActiveTab('titles')}
@@ -158,7 +158,7 @@ export default function RewardShop() {
               : 'text-slate-400 hover:text-white hover:bg-white/5'
           }`}
         >
-          🏷️ Titles
+          Titles
         </button>
       </div>
 
@@ -188,7 +188,7 @@ export default function RewardShop() {
               <div className="flex justify-between items-start mb-4">
                 {isEquipped ? (
                   <span className="bg-amber-400 text-slate-950 text-[10px] font-black uppercase px-3 py-1 rounded-full shadow-[0_0_10px_rgba(245,158,11,0.5)]">
-                    Equipped ✨
+                    Equipped
                   </span>
                 ) : isUnlocked ? (
                   <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold uppercase px-3 py-1 rounded-full flex items-center gap-1">

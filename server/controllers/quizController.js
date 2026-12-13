@@ -10,7 +10,9 @@ const QUIZ_DIR = path.join(__dirname, '..', 'output', 'quizzes');
 // Simple in-memory cache for loaded quizzes
 const quizCache = new Map();
 
+const SAFE_ID = /^[A-Za-z0-9_-]+$/;
 async function loadQuiz(storyId, lang = 'ur') {
+  if (!SAFE_ID.test(storyId)) return null;
   const cacheKey = `${storyId}_${lang}`;
   if (quizCache.has(cacheKey)) {
     return quizCache.get(cacheKey);
@@ -29,7 +31,7 @@ async function loadQuiz(storyId, lang = 'ur') {
 
 export const getQuiz = async (req, res) => {
   const { storyId } = req.params;
-  const { lang = 'ur' } = req.query;
+  const lang = req.query.lang === 'en' ? 'en' : 'ur';
 
   try {
     const quizData = await loadQuiz(storyId, lang);
@@ -38,8 +40,19 @@ export const getQuiz = async (req, res) => {
       return res.status(404).json({ error: "Quiz for this story isn't ready yet." });
     }
 
+    if (!Array.isArray(quizData.questions)) {
+      return res.status(404).json({ error: "Quiz for this story isn't ready yet." });
+    }
+    // Dedupe by normalized question text (banks contain generator duplicates)
+    const seen = new Set();
+    const uniqueQuestions = quizData.questions.filter(q => {
+      const key = String(q.question || '').trim().toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
     // Shuffle the questions array using Fisher-Yates
-    const shuffledQuestions = [...quizData.questions];
+    const shuffledQuestions = [...uniqueQuestions];
     for (let i = shuffledQuestions.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffledQuestions[i], shuffledQuestions[j]] = [shuffledQuestions[j], shuffledQuestions[i]];
@@ -67,11 +80,17 @@ export const getQuiz = async (req, res) => {
 
 export const submitQuiz = async (req, res) => {
   const { storyId } = req.params;
-  const { lang = 'ur' } = req.query;
+  const lang = req.query.lang === 'en' ? 'en' : 'ur';
   const { answers } = req.body; // Array of { questionId, selectedIndex }
 
-  if (!Array.isArray(answers)) {
+  if (!Array.isArray(answers) || answers.length === 0 || answers.length > 50) {
     return res.status(400).json({ error: "Invalid submission format." });
+  }
+  for (const a of answers) {
+    if (!a || typeof a !== 'object' || typeof a.questionId !== 'string' ||
+        !Number.isInteger(a.selectedIndex) || a.selectedIndex < 0 || a.selectedIndex > 3) {
+      return res.status(400).json({ error: "Invalid answer entry." });
+    }
   }
 
   try {
@@ -81,8 +100,10 @@ export const submitQuiz = async (req, res) => {
       return res.status(404).json({ error: "Quiz not found." });
     }
 
+    // Dedupe by questionId so repeating one correct answer cannot inflate score
+    const dedupedAnswers = [...new Map(answers.map(a => [a.questionId, a])).values()];
     let correctCount = 0;
-    const results = answers.map(answer => {
+    const results = dedupedAnswers.map(answer => {
       const question = quizData.questions.find(q => q.id === answer.questionId);
       if (!question) {
         return { questionId: answer.questionId, correct: false, error: "Question not found" };
@@ -101,7 +122,7 @@ export const submitQuiz = async (req, res) => {
 
     res.json({
       score: correctCount,
-      total: answers.length,
+      total: dedupedAnswers.length,
       results
     });
 

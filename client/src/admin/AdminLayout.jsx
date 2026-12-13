@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, BookOpen, Users, MessageSquare, Menu, X, LogOut, Moon, Sun, Bell, Search } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Users, MessageSquare, Menu, X, LogOut, Moon, Sun, Bell } from 'lucide-react';
 import { supabase } from '../supabase/supabaseClient';
 import { useAdminTheme } from './context/AdminThemeContext';
 
@@ -28,12 +28,12 @@ const AdminLayout = ({ children }) => {
       {/* Mobile Header */}
       <div className="md:hidden bg-[var(--admin-surface)] text-[var(--admin-text-primary)] p-4 flex justify-between items-center shadow-[0_4px_20px_rgba(0,0,0,0.05)] z-20 relative border-b border-[var(--admin-border)] transition-colors duration-300 flex-shrink-0">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 shadow-md shadow-indigo-500/20 p-[2px]">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-palm-500 to-cyan-400 shadow-md shadow-palm-500/20 p-[2px]">
             <div className="w-full h-full bg-white rounded-md flex items-center justify-center overflow-hidden">
               <img src="/logo.jpg" alt="NoorKids" className="w-full h-full object-contain transform scale-110" />
             </div>
           </div>
-          <span className="text-lg font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-cyan-400 tracking-tight">NoorKids AI</span>
+          <span className="text-lg font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-palm-500 to-cyan-400 tracking-tight">NoorKids AI</span>
         </div>
         <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-[var(--admin-text-primary)]">
           {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
@@ -50,13 +50,13 @@ const AdminLayout = ({ children }) => {
           {/* Logo Container */}
           <div className="w-full flex items-center justify-center py-6 px-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 shadow-lg shadow-indigo-500/20 transform hover:scale-105 transition-transform duration-300 p-[2px]">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-palm-500 to-cyan-400 shadow-lg shadow-palm-500/20 transform hover:scale-105 transition-transform duration-300 p-[2px]">
                 <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center overflow-hidden">
                   <img src="/logo.jpg" alt="NoorKids" className="w-full h-full object-contain transform scale-110" />
                 </div>
               </div>
               <div className="flex flex-col">
-                <span className="text-2xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-cyan-400 tracking-tight leading-none">NoorKids AI</span>
+                <span className="text-2xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-palm-500 to-cyan-400 tracking-tight leading-none">NoorKids AI</span>
                 <span className="text-[10px] font-bold text-[var(--admin-text-secondary)] uppercase tracking-widest mt-1">Admin Portal</span>
               </div>
             </div>

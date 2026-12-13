@@ -102,7 +102,7 @@ export default function HifzTracker() {
           <BookMarked size={14} /> Hifz Tracker
         </span>
         <h1 className="text-4xl md:text-5xl font-black font-display text-palm-950 dark:text-white mb-2">
-          Mera Hifz 📖
+          Mera Hifz
         </h1>
         <p className="text-slate-600 dark:text-slate-300 text-base md:text-lg font-medium">
           Surah yaad ho jaye to &quot;Yaad ho gayi&quot; dabao — har surah par{' '}

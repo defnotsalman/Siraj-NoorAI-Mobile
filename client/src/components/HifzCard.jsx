@@ -62,7 +62,7 @@ export default function HifzCard() {
           {counts.dueToday > 0 ? (
             <p className="flex items-center gap-2 text-gold-700 dark:text-gold-300 font-bold text-base mb-5 bg-gold-100/70 dark:bg-gold-400/10 border border-gold-400/30 rounded-2xl px-4 py-3">
               <RotateCcw size={18} className="shrink-0" />
-              Aaj {counts.dueToday} surah dohrana hai — dohra lo, yaad pakki ho jayegi! 🔁
+              Aaj {counts.dueToday} surah dohrana hai — dohra lo, yaad pakki ho jayegi.
             </p>
           ) : (
             <p className="text-slate-600 dark:text-slate-300 text-base font-medium mb-5">

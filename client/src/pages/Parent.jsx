@@ -106,7 +106,7 @@ export default function Parent() {
           <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Stories completed</p>
         </div>
         <div className="card-surface rounded-3xl p-5 card-pop">
-          <Mic className="text-indigo-500 dark:text-indigo-400 mb-2" size={20} />
+          <Mic className="text-palm-500 dark:text-palm-400 mb-2" size={20} />
           <p className="text-2xl font-black text-palm-950 dark:text-white">{attempts.length}</p>
           <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Recitation attempts</p>
         </div>
@@ -145,7 +145,7 @@ export default function Parent() {
           <div className="text-center py-4">
             <p className="text-slate-500 dark:text-slate-400 text-sm mb-4">
               Abhi is phone par koi progress save nahi hai. {childName} Namaz ya
-              Hifz tracker se shuru kare to yahan nazar aayega 🌱
+              Hifz tracker se shuru karo to yahan nazar aayega.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link to="/prayers" className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 border border-palm-600/20 dark:border-palm-400/30 text-sm font-bold">

@@ -1,3 +1,4 @@
+import { safeParseObject } from '../utils/safeStorage.js';
 // ─────────────────────────────────────────────────────────────────────────────
 // hifzLog.js — kids' Hifz (memorization) tracker storage + revision logic
 // (Phase 11).
@@ -173,7 +174,7 @@ export function hifzEncouragement(memorized, total) {
 
 export function getHifzLog() {
   try {
-    const parsed = JSON.parse(localStorage.getItem(HIFZ_LOG_KEY) || '{}');
+    const parsed = safeParseObject(HIFZ_LOG_KEY);
     return parsed && typeof parsed === 'object' ? parsed : {};
   } catch {
     return {};

@@ -13,7 +13,8 @@ import {
   registerUser,
   getAllReviews,
   approveReview,
-  deleteReview
+  deleteReview,
+  getChatLogs
 } from '../controllers/adminController.js';
 
 const router = express.Router();
@@ -21,7 +22,7 @@ const router = express.Router();
 // Middleware to verify Admin JWT
 const verifyAdmin = async (req, res, next) => {
   const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+  if (!authHeader || !/^Bearer\s+/i.test(authHeader)) {
     return res.status(401).json({ error: "Missing or invalid authorization header" });
   }
 
@@ -71,6 +72,7 @@ router.get('/users/:userId', getUserDetail);
 router.patch('/users/:userId/status', updateUserStatus);
 
 router.get('/reviews', getAllReviews);
+router.get('/chat-logs', getChatLogs);
 router.patch('/reviews/:id/approve', approveReview);
 router.delete('/reviews/:id', deleteReview);
 

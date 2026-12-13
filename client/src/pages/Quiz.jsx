@@ -1,11 +1,12 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useRef } from "react";
 import API_BASE from '../services/api';
 import { useParams, useNavigate } from "react-router-dom";
 import { getQuiz, submitQuiz } from "../services/quiz";
 import { AuthContext } from "../context/AuthContext";
 import { updateUserProfile } from "../services/profile";
 import { checkAndUpdateStreak } from "../utils/streak";
-import { Loader2, AlertCircle, ArrowLeft, Trophy, Star, BookOpen, CheckCircle2, XCircle } from "lucide-react";
+import { Loader2, AlertCircle, ArrowLeft, Trophy, BookOpen, CheckCircle2, XCircle } from "lucide-react";
+import { safeParseArray } from '../utils/safeStorage.js';
 
 function Quiz() {
   const { storyId } = useParams();
@@ -27,7 +28,8 @@ function Quiz() {
   const [allResults, setAllResults] = useState([]);
   const [isFinished, setIsFinished] = useState(false);
   const [hasSavedProgress, setHasSavedProgress] = useState(false);
-  const startTimeRef = useRef(Date.now());
+  const startTimeRef = useRef(0);
+  if (startTimeRef.current === 0) startTimeRef.current = Date.now();
 
   useEffect(() => {
     async function loadData() {
@@ -151,7 +153,7 @@ function Quiz() {
       }
       
       // Mark quiz as completed in localStorage (legacy simple array)
-      const finishedQuizzes = JSON.parse(localStorage.getItem('completedQuizzes') || '[]');
+      const finishedQuizzes = safeParseArray('completedQuizzes');
       if (!finishedQuizzes.includes(storyId)) {
         localStorage.setItem('completedQuizzes', JSON.stringify([...finishedQuizzes, storyId]));
       }
@@ -163,7 +165,7 @@ function Quiz() {
       const formattedTime = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
 
       // Save detailed quiz record for the history page
-      const quizRecords = JSON.parse(localStorage.getItem('quizRecords') || '[]');
+      const quizRecords = safeParseArray('quizRecords');
       const newRecord = {
         id: Date.now().toString(),
         storyId,
@@ -233,7 +235,7 @@ function Quiz() {
     const score = allResults.filter(r => r.correct).length;
     const total = quizData.questions.length;
     
-    let message = "";
+    let message;
     if (score === total) {
       message = "Amazing! You really know this story!";
     } else if (score >= total / 2) {
@@ -324,7 +326,7 @@ function Quiz() {
                   setSelectedOption(null);
                 }
               }}
-              className={`px-3 py-1 rounded-md transition-all text-xs font-bold ${lang === 'en' ? 'bg-indigo-500 text-white shadow-sm' : 'text-slate-400 hover:text-white'}`}
+              className={`px-3 py-1 rounded-md transition-all text-xs font-bold ${lang === 'en' ? 'bg-palm-500 text-white shadow-sm' : 'text-slate-400 hover:text-white'}`}
             >
               EN
             </button>

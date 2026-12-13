@@ -3,6 +3,7 @@ import API_BASE from '../services/api';
 import { Link } from 'react-router-dom';
 import { BookOpen, Search, Loader2, Sparkles, CheckCircle2, Star, History } from 'lucide-react';
 import useAuth from '../hooks/useAuth';
+import { safeParseArray } from '../utils/safeStorage.js';
 
 export default function Quran() {
   const { user } = useAuth();
@@ -14,7 +15,7 @@ export default function Quran() {
   useEffect(() => {
     const loadMastered = () => {
       const key = user?.id ? `masteredAyahs_${user.id}` : 'masteredAyahs_guest';
-      const data = JSON.parse(localStorage.getItem(key) || '[]');
+      const data = safeParseArray(key);
       setMasteredAyahs(data);
     };
 

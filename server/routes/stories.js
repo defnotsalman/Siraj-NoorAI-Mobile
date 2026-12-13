@@ -8,12 +8,27 @@ const __dirname = path.dirname(__filename);
 const MANIFEST_FILE = path.join(__dirname, '..', 'output', 'stories-manifest.json');
 
 const router = express.Router();
+const SAFE_ID = /^[A-Za-z0-9_-]+$/;
+let manifestCache = null;
+async function loadManifest() {
+  if (!manifestCache && await fs.pathExists(MANIFEST_FILE)) {
+    manifestCache = await fs.readJson(MANIFEST_FILE);
+  }
+  return manifestCache;
+}
 
 router.get("/", async (req, res) => {
   try {
-    if (await fs.pathExists(MANIFEST_FILE)) {
-      const manifest = await fs.readJson(MANIFEST_FILE);
-      res.json(manifest);
+    const manifest = await loadManifest();
+    if (manifest) {
+      const audioDir = path.join(__dirname, '..', 'output', 'audio');
+      const enriched = await Promise.all(manifest.map(async (s) => ({
+        ...s,
+        hasAudio: await fs.pathExists(path.join(audioDir, `${s.id}.mp3`)),
+        hasTiming: await fs.pathExists(path.join(audioDir, `${s.id}-timing.json`)),
+      })));
+      res.set('Cache-Control', 'public, max-age=300');
+      res.json(enriched);
     } else {
       res.json([]);
     }
@@ -25,8 +40,8 @@ router.get("/", async (req, res) => {
 
 router.get("/:id", async (req, res) => {
   try {
-    if (await fs.pathExists(MANIFEST_FILE)) {
-      const manifest = await fs.readJson(MANIFEST_FILE);
+    const manifest = await loadManifest();
+    if (manifest) {
       const story = manifest.find(s => s.id === req.params.id);
       if (story) {
         const indexFile = path.join(__dirname, '..', 'output', 'stories-index', `${story.slug}.json`);
@@ -55,6 +70,7 @@ router.get("/:id", async (req, res) => {
 });
 
 router.get("/:id/audio", async (req, res) => {
+  if (!SAFE_ID.test(req.params.id)) return res.status(400).json({ error: "Invalid story id" });
   try {
     const audioPath = path.join(__dirname, '..', 'output', 'audio', `${req.params.id}.mp3`);
     
@@ -67,13 +83,24 @@ router.get("/:id/audio", async (req, res) => {
     const range = req.headers.range;
 
     if (range) {
-      const parts = range.replace(/bytes=/, "").split("-");
-      const start = parseInt(parts[0], 10);
-      const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
-      
-      if (start >= fileSize) {
-        res.status(416).send('Requested range not satisfiable\n'+start+' >= '+fileSize);
-        return;
+      const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+      if (!m || (m[1] === '' && m[2] === '')) {
+        res.set('Content-Range', `bytes */${fileSize}`);
+        return res.status(416).json({ error: "Range not satisfiable" });
+      }
+      let start, end;
+      if (m[1] === '') { // suffix range: last N bytes
+        const suffix = parseInt(m[2], 10);
+        if (!suffix) { res.set('Content-Range', `bytes */${fileSize}`); return res.status(416).json({ error: "Range not satisfiable" }); }
+        start = Math.max(0, fileSize - suffix);
+        end = fileSize - 1;
+      } else {
+        start = parseInt(m[1], 10);
+        end = m[2] ? Math.min(parseInt(m[2], 10), fileSize - 1) : fileSize - 1;
+      }
+      if (start >= fileSize || start > end) {
+        res.set('Content-Range', `bytes */${fileSize}`);
+        return res.status(416).json({ error: "Range not satisfiable" });
       }
 
       const chunksize = (end - start) + 1;
@@ -102,6 +129,7 @@ router.get("/:id/audio", async (req, res) => {
 });
 
 router.get("/:id/timing", async (req, res) => {
+  if (!SAFE_ID.test(req.params.id)) return res.status(400).json({ error: "Invalid story id" });
   try {
     const timingPath = path.join(__dirname, '..', 'output', 'audio', `${req.params.id}-timing.json`);
     

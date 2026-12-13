@@ -10,7 +10,7 @@ function ChatBubble({ message, sender }) {
     <div className={`flex gap-3 mb-6 ${isUser ? "justify-end" : "justify-start"} items-end`}>
       
       {!isUser && (
-        <div className="w-8 h-8 md:w-10 md:h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center text-white shrink-0 shadow-lg border border-indigo-400 mb-1">
+        <div className="w-8 h-8 md:w-10 md:h-10 rounded-2xl bg-gradient-to-br from-palm-500 to-palm-600 flex items-center justify-center text-white shrink-0 shadow-lg border border-palm-400 mb-1">
           <Sparkles size={18} className="md:w-5 md:h-5" />
         </div>
       )}

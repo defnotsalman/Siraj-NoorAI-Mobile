@@ -30,6 +30,7 @@ export const getManifest = async (req, res) => {
         return res.status(404).json({ error: "Quran data not built yet. Run: node scripts/buildQuranData.js" });
       }
     }
+    res.set('Cache-Control', 'public, max-age=3600');
     res.json(manifestCache);
   } catch (err) {
     console.error("Error serving manifest:", err);
@@ -39,6 +40,9 @@ export const getManifest = async (req, res) => {
 
 export const getSurah = async (req, res) => {
   try {
+    if (!/^\d+$/.test(req.params.number)) {
+      return res.status(400).json({ error: "Invalid surah number" });
+    }
     const num = parseInt(req.params.number, 10);
     if (isNaN(num) || num < 1 || num > 114) {
       return res.status(400).json({ error: "Invalid surah number" });
@@ -67,9 +71,21 @@ export const getSurah = async (req, res) => {
   }
 };
 
+const ALLOWED_AUDIO_HOSTS = new Set([
+  'verses.quran.com',
+  'everyayah.com',
+  'audio.qurancdn.com',
+  'cdn.islamic.network',
+]);
+
 export const proxyAudio = async (req, res) => {
   const { url } = req.query;
   if (!url) return res.status(400).json({ error: "No URL provided" });
+  let parsed;
+  try { parsed = new URL(url); } catch { return res.status(400).json({ error: "Invalid URL" }); }
+  if (parsed.protocol !== 'https:' || !ALLOWED_AUDIO_HOSTS.has(parsed.hostname)) {
+    return res.status(403).json({ error: "Audio host not allowed" });
+  }
 
   const fetchAudioStream = async (targetUrl) => {
     const headers = {};
@@ -108,7 +124,6 @@ export const proxyAudio = async (req, res) => {
     if (response.headers['content-length']) res.set('Content-Length', response.headers['content-length']);
     if (response.headers['content-range']) res.set('Content-Range', response.headers['content-range']);
     res.set('Accept-Ranges', 'bytes');
-    res.set('Access-Control-Allow-Origin', '*');
     res.set('Cache-Control', 'public, max-age=31536000'); // Cache for 1 year
 
     response.data.pipe(res);

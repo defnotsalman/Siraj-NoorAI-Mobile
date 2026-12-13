@@ -52,9 +52,9 @@ function ColouredWord({ word }) {
 }
 
 function encouragementFor(score, total) {
-  if (score === total) return 'SubhanAllah! Saare jawab sahi — tum Tajweed Star ho! 🌟';
-  if (score >= Math.ceil(total * 0.6)) return 'MashAllah! Bohat khoob — bas thora sa aur! 💪';
-  if (score >= 1) return 'Bohat achha! Seekho wale cards dobara parho aur phir khelo! 📖';
+  if (score === total) return 'SubhanAllah! Saare jawab sahi — tum Tajweed Star ho.';
+  if (score >= Math.ceil(total * 0.6)) return 'MashAllah! Bohat khoob — bas thora sa aur.';
+  if (score >= 1) return 'Bohat achha! Seekho wale cards dobara parho aur phir khelo.';
   return 'Koi baat nahi! Seekho wale cards parho — har koshish ek seekh hai 🌱';
 }
 
@@ -153,7 +153,7 @@ export default function TajweedPractice() {
       awardXp(result.xpAwarded);
       setFeedback({ kind: 'correct', text: `MashAllah! Sahi jawab! ⭐ +${result.xpAwarded} XP` });
     } else if (!result.alreadyAnswered) {
-      setFeedback({ kind: 'retry', text: 'Dobara koshish karo — tum kar sakte ho! 💪' });
+      setFeedback({ kind: 'retry', text: 'Dobara koshish karo — tum kar sakte ho.' });
     }
   };
 
@@ -195,14 +195,14 @@ export default function TajweedPractice() {
             onClick={() => setMode('learn')}
             className={`segmented-btn ${mode === 'learn' ? 'segmented-btn-active' : ''}`}
           >
-            <BookOpen size={16} /> Seekho 📖
+            <BookOpen size={16} /> Seekho
           </button>
           <button
             type="button"
             onClick={startPlaying}
             className={`segmented-btn ${mode === 'play' ? 'segmented-btn-active-gold' : ''}`}
           >
-            <Gamepad2 size={16} /> Khelo 🎮
+            <Gamepad2 size={16} /> Khelo
           </button>
         </div>
       </div>

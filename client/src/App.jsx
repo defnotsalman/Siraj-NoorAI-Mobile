@@ -3,9 +3,12 @@ import Background from "./components/Background";
 import Navbar from "./components/Navbar";
 import BottomNav from "./components/BottomNav";
 
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { Capacitor } from "@capacitor/core";
+import { App as CapacitorApp } from "@capacitor/app";
 
 import ProtectedRoute from "./components/Auth/ProtectedRoute";
+import ErrorBoundary from "./components/ErrorBoundary";
 import { AuthProvider } from "./context/AuthContext";
 import useAuth from "./hooks/useAuth";
 
@@ -154,6 +157,39 @@ function AppContent() {
   );
 }
 
+
+// Android back button / edge-swipe gesture: without this listener
+// Capacitor exits the app from any screen. Convention: close an open
+// modal first, otherwise go back in router history, and only exit
+// from the root (home / landing / login) screens.
+function BackButtonHandler() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined;
+    let listener;
+    CapacitorApp.addListener("backButton", ({ canGoBack }) => {
+      const openModal = document.querySelector("[data-modal-open='true']");
+      if (openModal) {
+        window.dispatchEvent(new CustomEvent("app:back-close-modal"));
+        return;
+      }
+      const rootPaths = ["/", "/login", "/register"];
+      if (!rootPaths.includes(location.pathname) && (canGoBack || window.history.length > 1)) {
+        navigate(-1);
+      } else if (!rootPaths.includes(location.pathname)) {
+        navigate("/");
+      } else {
+        CapacitorApp.exitApp();
+      }
+    }).then((handle) => { listener = handle; });
+    return () => { listener?.remove(); };
+  }, [navigate, location.pathname]);
+
+  return null;
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -169,7 +205,8 @@ function App() {
     <AuthProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <AppContent />
+        <BackButtonHandler />
+        <ErrorBoundary><AppContent /></ErrorBoundary>
       </BrowserRouter>
     </AuthProvider>
   );

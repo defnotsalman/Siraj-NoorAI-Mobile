@@ -20,7 +20,7 @@ export const STORY_VIDEO_MAP = {
   "hazrat-yunus-as": "/Quranic Stories/Hazrat Yunus As.mp4",
   "hazrat-zulqarnain": "/Quranic Stories/Hazrat Zulqarnain.mp4",
   "people-of-cave": "/Quranic Stories/People Of Cave.mp4",
-  "qaroon-s-teasure": "/Quranic Stories/Qaroon Treasures.mp4",
+  "qaroon-s-treasure": "/Quranic Stories/Qaroon Treasures.mp4",
   "story-of-hazrat-hood": "/Quranic Stories/Hazrat Hood As.mp4",
   "story-of-hazrat-nooh-as": "/Quranic Stories/Hazrat Nooh As.mp4",
   "story-of-hazrat-saleh-as": "/Quranic Stories/Hazrat Saleh As.mp4",

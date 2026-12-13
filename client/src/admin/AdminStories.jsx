@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import API_BASE from '../services/api';
 import { createPortal } from 'react-dom';
 import { supabase } from '../supabase/supabaseClient';
-import { Plus, Edit2, CheckCircle, XCircle, Loader2, BookOpen, Search, Filter, AlertCircle, FileText, UploadCloud, ChevronRight, Activity, X } from 'lucide-react';
+import { Plus, Edit2, CheckCircle, XCircle, Loader2, BookOpen, Search, Filter, FileText, UploadCloud, ChevronRight, Activity, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAdminTheme } from './context/AdminThemeContext';
 
@@ -127,7 +127,7 @@ const AdminStories = () => {
                   setProcessingStatus(prev => [...prev, { type: 'success', message: 'All done!' }]);
                   fetchStories();
                 }
-              } catch (e) {}
+              } catch (e) { console.error(e); }
             }
           }
         });
@@ -274,13 +274,13 @@ const AdminStories = () => {
           <div className={`${isDark ? 'bg-[#0b1021] border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.6)]' : 'bg-white border-slate-200 shadow-2xl'} rounded-[2rem] border w-full max-w-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-300 relative group/modal`}>
             
             {/* Glowing top accent */}
-            <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent ${isDark ? 'opacity-50' : 'opacity-100'}`}></div>
+            <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-palm-500 to-transparent ${isDark ? 'opacity-50' : 'opacity-100'}`}></div>
 
             {/* Modal Header */}
             <div className={`px-6 py-5 border-b ${isDark ? 'border-white/5' : 'border-slate-100'} flex justify-between items-center relative z-10`}>
               <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-400/20 flex items-center justify-center border ${isDark ? 'border-indigo-500/30' : 'border-indigo-200'}`}>
-                  <UploadCloud size={20} className="text-indigo-500" />
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br from-palm-500/20 to-cyan-400/20 flex items-center justify-center border ${isDark ? 'border-palm-500/30' : 'border-palm-200'}`}>
+                  <UploadCloud size={20} className="text-palm-500" />
                 </div>
                 <div>
                   <h2 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-900'} tracking-tight`}>
@@ -306,8 +306,8 @@ const AdminStories = () => {
                 
                 {[1, 2, 3].map(step => (
                   <div key={step} className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all duration-300 ${
-                    uploadStep > step ? 'bg-indigo-500 border-indigo-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.5)]' :
-                    uploadStep === step ? `${isDark ? 'bg-[#0b1021]' : 'bg-white'} border-indigo-500 text-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.3)]` :
+                    uploadStep > step ? 'bg-palm-500 border-palm-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.5)]' :
+                    uploadStep === step ? `${isDark ? 'bg-[#0b1021]' : 'bg-white'} border-palm-500 text-palm-500 shadow-[0_0_15px_rgba(99,102,241,0.3)]` :
                     `${isDark ? 'bg-[#151a2d] border-white/10 text-slate-500' : 'bg-slate-50 border-slate-200 text-slate-400'}`
                   }`}>
                     {uploadStep > step ? <CheckCircle size={16} /> : step}
@@ -315,9 +315,9 @@ const AdminStories = () => {
                 ))}
               </div>
               <div className={`flex justify-between text-xs font-bold mt-3 px-1 uppercase tracking-wider ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
-                <span className={uploadStep >= 1 ? 'text-indigo-400' : ''}>Upload</span>
-                <span className={uploadStep >= 2 ? 'text-indigo-400' : ''}>Review</span>
-                <span className={uploadStep === 3 ? 'text-indigo-400' : ''}>Process</span>
+                <span className={uploadStep >= 1 ? 'text-palm-400' : ''}>Upload</span>
+                <span className={uploadStep >= 2 ? 'text-palm-400' : ''}>Review</span>
+                <span className={uploadStep === 3 ? 'text-palm-400' : ''}>Process</span>
               </div>
             </div>
 
@@ -327,7 +327,7 @@ const AdminStories = () => {
                 <div className="animate-in fade-in zoom-in-95 duration-300">
                   <div 
                     onClick={() => fileInputRef.current.click()}
-                    className={`mt-2 border-2 border-dashed ${uploadFile ? 'border-indigo-500 bg-indigo-500/10' : (isDark ? 'border-white/20 bg-[#151a2d]/50 hover:bg-[#151a2d]' : 'border-slate-300 bg-slate-50 hover:bg-slate-100')} rounded-2xl p-10 text-center cursor-pointer transition-all duration-300 group`}
+                    className={`mt-2 border-2 border-dashed ${uploadFile ? 'border-palm-500 bg-palm-500/10' : (isDark ? 'border-white/20 bg-[#151a2d]/50 hover:bg-[#151a2d]' : 'border-slate-300 bg-slate-50 hover:bg-slate-100')} rounded-2xl p-10 text-center cursor-pointer transition-all duration-300 group`}
                   >
                     <input 
                       type="file" 
@@ -336,13 +336,13 @@ const AdminStories = () => {
                       onChange={handleFileChange}
                       className="hidden" 
                     />
-                    <div className={`w-16 h-16 mx-auto rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform ${uploadFile ? 'bg-indigo-500 shadow-lg shadow-indigo-500/30' : (isDark ? 'bg-white/5 border border-white/10' : 'bg-white border border-slate-200 shadow-sm')}`}>
-                      <FileText className={`${uploadFile ? 'text-white' : (isDark ? 'text-slate-400 group-hover:text-white' : 'text-slate-400 group-hover:text-indigo-500')}`} size={28} />
+                    <div className={`w-16 h-16 mx-auto rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform ${uploadFile ? 'bg-palm-500 shadow-lg shadow-palm-500/30' : (isDark ? 'bg-white/5 border border-white/10' : 'bg-white border border-slate-200 shadow-sm')}`}>
+                      <FileText className={`${uploadFile ? 'text-white' : (isDark ? 'text-slate-400 group-hover:text-white' : 'text-slate-400 group-hover:text-palm-500')}`} size={28} />
                     </div>
                     {uploadFile ? (
                       <div>
                         <p className={`text-lg font-bold mb-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>{uploadFile.name}</p>
-                        <p className="text-sm text-indigo-500">Ready to parse</p>
+                        <p className="text-sm text-palm-500">Ready to parse</p>
                       </div>
                     ) : (
                       <div>
@@ -374,14 +374,14 @@ const AdminStories = () => {
 
                   <div className={`rounded-xl p-4 border shadow-inner ${isDark ? 'bg-[#151a2d] border-white/10' : 'bg-slate-50 border-slate-200'}`}>
                     <label className={`block text-[11px] font-bold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Preview Text Extract</label>
-                    <div className={`text-sm leading-relaxed max-h-32 overflow-y-auto pr-2 custom-scrollbar italic border-l-2 border-indigo-500 pl-4 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                    <div className={`text-sm leading-relaxed max-h-32 overflow-y-auto pr-2 custom-scrollbar italic border-l-2 border-palm-500 pl-4 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
                       "{previewMetadata.previewText}"
                     </div>
                   </div>
 
-                  <div className={`border p-4 rounded-xl flex items-start gap-3 ${isDark ? 'bg-indigo-500/10 border-indigo-500/20' : 'bg-indigo-50 border-indigo-200'}`}>
-                    <Activity className="text-indigo-500 mt-0.5 shrink-0" size={18} />
-                    <p className={`text-sm ${isDark ? 'text-indigo-100/80' : 'text-indigo-900/80'}`}>
+                  <div className={`border p-4 rounded-xl flex items-start gap-3 ${isDark ? 'bg-palm-500/10 border-palm-500/20' : 'bg-palm-50 border-palm-200'}`}>
+                    <Activity className="text-palm-500 mt-0.5 shrink-0" size={18} />
+                    <p className={`text-sm ${isDark ? 'text-palm-100/80' : 'text-palm-900/80'}`}>
                       Confirming will immediately trigger the AI to generate a custom quiz and natural voice narration. This usually takes 1-2 minutes.
                     </p>
                   </div>
@@ -392,9 +392,9 @@ const AdminStories = () => {
                 <div className="animate-in fade-in zoom-in-95 duration-300">
                   <div className="flex flex-col items-center justify-center mb-6 mt-4">
                     <div className="relative">
-                      <div className={`w-20 h-20 border-4 rounded-full animate-spin ${isDark ? 'border-indigo-500/20 border-t-indigo-500' : 'border-indigo-100 border-t-indigo-500'}`}></div>
+                      <div className={`w-20 h-20 border-4 rounded-full animate-spin ${isDark ? 'border-palm-500/20 border-t-palm-500' : 'border-palm-100 border-t-palm-500'}`}></div>
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <Activity className="text-indigo-500 animate-pulse" size={28} />
+                        <Activity className="text-palm-500 animate-pulse" size={28} />
                       </div>
                     </div>
                     <h3 className={`font-bold text-lg mt-5 ${isDark ? 'text-white' : 'text-slate-900'}`}>AI is Processing...</h3>
@@ -406,7 +406,7 @@ const AdminStories = () => {
                       <div key={i} className={`mb-2.5 flex gap-3 ${s.type === 'error' ? 'text-rose-500' : s.type === 'success' ? 'text-emerald-600' : (isDark ? 'text-slate-300' : 'text-slate-700')}`}>
                         <span className={`shrink-0 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>[{new Date().toLocaleTimeString()}]</span>
                         <span className="flex-1">
-                          {s.type === 'info' && <span className="text-indigo-500 mr-2">➜</span>}
+                          {s.type === 'info' && <span className="text-palm-500 mr-2">➜</span>}
                           {s.type === 'success' && <span className="text-emerald-500 mr-2">✔</span>}
                           {s.type === 'error' && <span className="text-rose-500 mr-2">✖</span>}
                           {s.message}
@@ -430,7 +430,7 @@ const AdminStories = () => {
                   </button>
                   <button
                     disabled={!uploadFile || uploading}
-                    className="flex items-center justify-center gap-2 px-8 py-3 bg-gradient-to-r from-indigo-500 to-indigo-600 hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] text-white rounded-xl font-bold transition-all disabled:opacity-50 border border-indigo-400/30"
+                    className="flex items-center justify-center gap-2 px-8 py-3 bg-gradient-to-r from-palm-500 to-palm-600 hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] text-white rounded-xl font-bold transition-all disabled:opacity-50 border border-palm-400/30"
                     onClick={handleUploadSubmit}
                   >
                     {uploading ? <Loader2 className="animate-spin" size={18} /> : 'Parse Document'} 
@@ -459,7 +459,7 @@ const AdminStories = () => {
               {uploadStep === 3 && processingStatus.some(s => s.type === 'success' || s.type === 'error') && (
                 <button
                   onClick={resetUploadModal}
-                  className="w-full sm:w-auto px-10 py-3 bg-gradient-to-r from-indigo-500 to-indigo-600 hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] text-white rounded-xl font-bold transition-all border border-indigo-400/30"
+                  className="w-full sm:w-auto px-10 py-3 bg-gradient-to-r from-palm-500 to-palm-600 hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] text-white rounded-xl font-bold transition-all border border-palm-400/30"
                 >
                   Done
                 </button>

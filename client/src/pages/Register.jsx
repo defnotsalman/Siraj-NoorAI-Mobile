@@ -1,5 +1,5 @@
 import RegisterForm from "../components/Auth/RegisterForm";
-import { Moon, Sparkles, ArrowLeft, Star } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
 function Register() {

@@ -84,7 +84,7 @@ export default function CompleteProfileForm() {
 
   return (
     <div className="bg-[#18345F] p-8 rounded-3xl shadow-xl w-full max-w-lg mx-auto text-white mt-10">
-      <h2 className="text-3xl font-bold mb-2 text-center text-blue-300">Complete Your Profile! 🚀</h2>
+      <h2 className="text-3xl font-bold mb-2 text-center text-blue-300">Apni Profile Mukammal Karo</h2>
       <p className="text-center text-slate-300 mb-8">Just a few quick things before we start exploring.</p>
       
       {errors.global && <div className="bg-red-500/20 text-red-200 p-3 rounded-lg mb-4 text-sm">{errors.global}</div>}
@@ -179,7 +179,7 @@ export default function CompleteProfileForm() {
           disabled={loading}
           className="w-full bg-blue-500 text-white py-4 rounded-full hover:bg-blue-400 transition font-bold text-lg shadow-lg disabled:opacity-50 mt-2"
         >
-          {loading ? "Saving..." : "Start Exploring! 🌟"}
+          {loading ? "Saving..." : "Shuru Karo"}
         </button>
       </form>
     </div>

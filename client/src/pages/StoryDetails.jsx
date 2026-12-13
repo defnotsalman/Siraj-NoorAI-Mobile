@@ -5,13 +5,14 @@ import AIChat from "../components/AI/AIChat";
 import ProgressBar from "../components/ProgressBar";
 import AudioPlayer from "../components/AudioPlayer";
 import EnglishAudioPlayer from "../components/EnglishAudioPlayer";
-import { Volume2, VolumeX, Bot, ClipboardList, Bookmark, ArrowLeft, Loader2, Sparkles, Trophy, Play, Film, X } from "lucide-react";
+import { Volume2, VolumeX, Bot, ClipboardList, Bookmark, ArrowLeft, Loader2, Sparkles, Play, Film, X } from "lucide-react";
 import useAuth from '../hooks/useAuth';
 import { updateUserProfile } from '../services/profile';
 import { markStoryAsRead } from '../services/progress';
 import confetti from 'canvas-confetti';
 import { getStoryTimingUrl } from '../services/speech';
 import { getStoryVideoUrl } from '../utils/storyVideos';
+import { safeParseArray } from '../utils/safeStorage.js';
 
 function StoryDetails() {
   const { id } = useParams();
@@ -34,7 +35,13 @@ function StoryDetails() {
   const [isPlayingEnglish, setIsPlayingEnglish] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
-  console.log("NoorKidsApp Audio Controller Loaded (v2.1) - Language:", language, "ShowAudio:", showAudio);
+  // Android back gesture closes the video modal instead of leaving the page.
+  useEffect(() => {
+    const close = () => setIsVideoModalOpen(false);
+    window.addEventListener("app:back-close-modal", close);
+    return () => window.removeEventListener("app:back-close-modal", close);
+  }, []);
+
 
   const activeWordRef = useRef(null);
   const lastScrolledIndex = useRef(-1);
@@ -63,20 +70,20 @@ function StoryDetails() {
 
   useEffect(() => {
     if (id) {
-      const bookmarks = JSON.parse(localStorage.getItem('bookmarks') || '[]');
+      const bookmarks = safeParseArray('bookmarks');
       setIsBookmarked(bookmarks.includes(id));
       
-      const completed = JSON.parse(localStorage.getItem('completedStories') || '[]');
+      const completed = safeParseArray('completedStories');
       setHasRead(completed.includes(id));
       
-      const records = JSON.parse(localStorage.getItem('quizRecords') || '[]');
+      const records = safeParseArray('quizRecords');
       const attempts = records.filter(r => r.storyId === id).length;
       setQuizAttempts(attempts);
     }
   }, [id]);
 
   const toggleBookmark = () => {
-    const bookmarks = JSON.parse(localStorage.getItem('bookmarks') || '[]');
+    const bookmarks = safeParseArray('bookmarks');
     let newBookmarks;
     if (bookmarks.includes(id)) {
       newBookmarks = bookmarks.filter(b => b !== id);
@@ -121,7 +128,7 @@ function StoryDetails() {
         localStorage.removeItem(`lastOpenedStory_${user.id}`);
       }
       
-      const completed = JSON.parse(localStorage.getItem('completedStories') || '[]');
+      const completed = safeParseArray('completedStories');
       if (!completed.includes(id)) {
         localStorage.setItem('completedStories', JSON.stringify([...completed, id]));
       }
@@ -153,7 +160,7 @@ function StoryDetails() {
         particleCount: 150,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899'],
+        colors: ['#f59e0b', '#10b981', '#3b82f6', '#239668', '#ec4899'],
         zIndex: 9999
       });
 
@@ -170,7 +177,7 @@ function StoryDetails() {
       setHasRead(true);
     } catch (err) {
       console.error("Error updating progress:", err);
-      const completed = JSON.parse(localStorage.getItem('completedStories') || '[]');
+      const completed = safeParseArray('completedStories');
       if (!completed.includes(id)) {
         localStorage.setItem('completedStories', JSON.stringify([...completed, id]));
       }
@@ -245,22 +252,12 @@ function StoryDetails() {
             videoUrl ? 'cursor-pointer hover:border-amber-400/40 transition-all duration-300' : ''
           }`}
         >
-          {/* Low Opacity Looping Video Backdrop if video exists */}
-          {videoUrl ? (
-            <>
-              <video 
-                src={videoUrl}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="absolute inset-0 w-full h-full object-cover opacity-35 filter brightness-90 contrast-105 pointer-events-none group-hover:scale-105 group-hover:opacity-50 transition-all duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#161a26] via-[#161a26]/75 to-[#161a26]/40 pointer-events-none" />
-            </>
-          ) : (
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-400/10 rounded-full blur-[100px] pointer-events-none" />
-          )}
+          {/* Static hero backdrop. The story video (200MB+) must NOT autoplay
+              here: it saturates the connection and decoder before the child
+              even taps Watch, then competes with the modal player. The video
+              loads only when the modal opens. */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#161a26] via-[#161a26]/75 to-[#161a26]/40 pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-400/10 rounded-full blur-[100px] pointer-events-none" />
 
           {/* Back Button */}
           <button 
@@ -335,7 +332,7 @@ function StoryDetails() {
                     <button
                       onClick={() => setLanguage('ur')}
                       className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all ${
-                        language === 'ur' ? 'bg-amber-500 text-white shadow-md' : 'text-slate-400 hover:text-white'
+                        language === 'ur' ? 'bg-amber-500 text-slate-900 shadow-md' : 'text-slate-400 hover:text-white'
                       }`}
                     >
                       اردو
@@ -343,7 +340,7 @@ function StoryDetails() {
                     <button
                       onClick={() => setLanguage('en')}
                       className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all ${
-                        language === 'en' ? 'bg-amber-500 text-white shadow-md' : 'text-slate-400 hover:text-white'
+                        language === 'en' ? 'bg-amber-500 text-slate-900 shadow-md' : 'text-slate-400 hover:text-white'
                       }`}
                     >
                       ENG
@@ -352,7 +349,7 @@ function StoryDetails() {
                 )}
 
                 <h2 className="text-xl md:text-2xl font-bold text-amber-400 mb-10 pb-6 border-b border-white/5 tracking-wide">
-                  📖 Let's Read
+                  Kahani Parho
                 </h2>
                 
                 {language === 'en' && story.englishContent ? (
@@ -563,7 +560,7 @@ function StoryDetails() {
 
       {/* FULLSCREEN CINEMA VIDEO MODAL */}
       {isVideoModalOpen && videoUrl && (
-        <div className="fixed inset-0 z-[9999] bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6 md:p-10">
+        <div data-modal-open="true" className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center p-4 sm:p-6 md:p-10">
           <div className="relative w-full max-w-5xl bg-[#0f1422] rounded-3xl border border-white/15 overflow-hidden shadow-2xl flex flex-col">
             
             {/* Header */}
@@ -584,10 +581,12 @@ function StoryDetails() {
 
             {/* Video Player */}
             <div className="relative aspect-video bg-black flex items-center justify-center">
-              <video 
-                src={videoUrl} 
-                controls 
-                autoPlay 
+              <video
+                src={videoUrl}
+                controls
+                autoPlay
+                playsInline
+                preload="auto"
                 className="w-full h-full object-contain"
               />
             </div>

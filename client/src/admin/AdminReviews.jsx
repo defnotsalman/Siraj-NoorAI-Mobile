@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import API_BASE from '../services/api';
 import { useAdminTheme } from "./context/AdminThemeContext";
-import { MessageSquare, CheckCircle, XCircle, Trash2, Loader2, Star } from "lucide-react";
+import { MessageSquare, CheckCircle, Trash2, Loader2, Star } from "lucide-react";
 
 export default function AdminReviews() {
   const { adminTheme } = useAdminTheme();
@@ -77,7 +77,7 @@ export default function AdminReviews() {
       <div className="flex justify-between items-center mb-8">
         <div>
           <h1 className="text-3xl font-black mb-2 flex items-center gap-3">
-            <MessageSquare className="text-indigo-500 w-8 h-8" />
+            <MessageSquare className="text-palm-500 w-8 h-8" />
             Manage Reviews
           </h1>
           <p className={adminTheme === 'dark' ? 'text-slate-400' : 'text-slate-500'}>
@@ -88,7 +88,7 @@ export default function AdminReviews() {
 
       {reviews.length === 0 ? (
         <div className={`flex flex-col items-center justify-center py-20 px-4 text-center rounded-2xl border border-dashed ${adminTheme === 'dark' ? 'bg-[var(--admin-surface)] border-[var(--admin-border)]' : 'bg-white border-slate-300'}`}>
-          <div className="w-16 h-16 bg-indigo-50 text-indigo-500 rounded-full flex items-center justify-center mb-4 shadow-sm">
+          <div className="w-16 h-16 bg-palm-50 text-palm-500 rounded-full flex items-center justify-center mb-4 shadow-sm">
             <MessageSquare size={28} />
           </div>
           <h3 className="text-xl font-bold text-[var(--admin-text-primary)] mb-2">No Reviews Yet</h3>
@@ -102,7 +102,7 @@ export default function AdminReviews() {
             <div 
               key={review.id} 
               className={`p-6 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all ${
-                adminTheme === 'dark' ? 'bg-[#131b2f] border-slate-800 hover:border-indigo-500/30' : 'bg-white border-slate-200 hover:border-indigo-200 shadow-sm'
+                adminTheme === 'dark' ? 'bg-[#131b2f] border-slate-800 hover:border-palm-500/30' : 'bg-white border-slate-200 hover:border-palm-200 shadow-sm'
               }`}
             >
               <div className="flex-1">

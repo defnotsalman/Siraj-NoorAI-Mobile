@@ -53,9 +53,13 @@ function Flashcard({ item, isFavorite, onToggleFavorite }) {
   };
 
   return (
-    <div 
+    <div
+      role="button"
+      tabIndex={0}
+      aria-label="Flip flashcard"
       className="w-full h-[360px] cursor-pointer group [perspective:1000px]"
       onClick={() => setIsFlipped(!isFlipped)}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIsFlipped(!isFlipped); } }}
     >
       <div 
         className={`relative w-full h-full duration-700 [transform-style:preserve-3d] transition-all ease-out ${

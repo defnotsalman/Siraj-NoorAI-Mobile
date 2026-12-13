@@ -1,21 +1,21 @@
-import { useState } from "react";
+
 import LoginForm from "../components/Auth/LoginForm";
-import { ShieldCheck, ArrowLeft, Users } from "lucide-react";
+import { ArrowLeft, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
 function AdminLogin() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[#020617] relative overflow-hidden font-sans selection:bg-indigo-500/30 selection:text-indigo-200">
+    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[#020617] relative overflow-hidden font-sans selection:bg-palm-500/30 selection:text-palm-200">
       
       {/* Modern Professional Background */}
       <div className="absolute inset-0 z-0">
         {/* Subtle Grid Pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:32px_32px]"></div>
         
-        {/* Deep Mesh Gradient Orbs (Admin themed - deeper blues/purples) */}
-        <div className="absolute top-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-indigo-900/40 rounded-full blur-[150px] pointer-events-none mix-blend-screen animate-pulse-slow"></div>
+        {/* Deep Mesh Gradient Orbs (Admin themed - deep emerald tones) */}
+        <div className="absolute top-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-palm-900/40 rounded-full blur-[150px] pointer-events-none mix-blend-screen animate-pulse-slow"></div>
         <div className="absolute bottom-[-20%] left-[-10%] w-[50vw] h-[50vw] bg-blue-900/30 rounded-full blur-[150px] pointer-events-none mix-blend-screen animate-pulse" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute top-[30%] right-[50%] w-[40vw] h-[40vw] bg-violet-900/30 rounded-full blur-[150px] pointer-events-none mix-blend-screen animate-pulse" style={{ animationDelay: '4s' }}></div>
+        <div className="absolute top-[30%] right-[50%] w-[40vw] h-[40vw] bg-palm-900/30 rounded-full blur-[150px] pointer-events-none mix-blend-screen animate-pulse" style={{ animationDelay: '4s' }}></div>
         
         {/* Noise overlay for texture */}
         <div className="absolute inset-0 opacity-[0.015] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay"></div>
@@ -33,8 +33,8 @@ function AdminLogin() {
       {/* Center Form Card */}
       <div className="w-full max-w-md bg-white/[0.03] backdrop-blur-2xl border border-white/10 rounded-[2.5rem] shadow-[0_0_80px_rgba(0,0,0,0.8)] relative z-10 overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-700 p-8 sm:p-10 group/card hover:border-white/20 transition-colors duration-500 mt-10 mb-10">
         
-        {/* Glowing border top (Admin themed - indigo) */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-30 group-hover/card:opacity-100 transition-opacity duration-700"></div>
+        {/* Glowing border top (Admin themed - emerald) */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-palm-500 to-transparent opacity-30 group-hover/card:opacity-100 transition-opacity duration-700"></div>
         
         <div className="flex flex-col items-center mb-8 relative z-10">
           <div className="mb-5 group-hover/card:scale-110 group-hover/card:rotate-[2deg] transition-transform duration-500">
@@ -61,7 +61,7 @@ function AdminLogin() {
         <div className="mt-8 pt-6 border-t border-white/5 text-center">
           <Link 
             to="/login"
-            className="inline-flex items-center justify-center gap-2 text-xs font-bold text-slate-500 hover:text-indigo-400 transition-colors px-4 py-2 rounded-lg hover:bg-indigo-500/10 group/user"
+            className="inline-flex items-center justify-center gap-2 text-xs font-bold text-slate-500 hover:text-palm-400 transition-colors px-4 py-2 rounded-lg hover:bg-palm-500/10 group/user"
           >
             <Users size={14} className="group-hover/user:-translate-x-1 transition-transform" />
             Return to User Login

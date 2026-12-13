@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import API_BASE from '../services/api';
 import { supabase } from '../supabase/supabaseClient';
-import { Loader2, ArrowLeft, RefreshCw, Trash2, CheckCircle, XCircle } from 'lucide-react';
+import { Loader2, ArrowLeft, Trash2, CheckCircle, XCircle } from 'lucide-react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 
 const AdminStoryDetail = () => {

@@ -8,6 +8,7 @@ import {
 import useAuth from '../hooks/useAuth';
 import { supabase } from '../supabase/supabaseClient';
 import { getRecitationAttempts, getMistakeStats } from '../services/recitationHistory';
+import { safeParseArray } from '../utils/safeStorage.js';
 
 /**
  * "Your Journey" — the personal leaderboard (Phase 3).
@@ -22,7 +23,7 @@ import { getRecitationAttempts, getMistakeStats } from '../services/recitationHi
 
 const readLocalList = (key) => {
   try {
-    return JSON.parse(localStorage.getItem(key) || '[]');
+    return safeParseArray(key);
   } catch {
     return [];
   }
@@ -65,7 +66,7 @@ function MilestoneCard({ milestone }) {
       <div className="w-full pt-3 mt-3 border-t border-palm-900/10 dark:border-white/5">
         {milestone.unlocked ? (
           <span className="inline-block text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full border border-emerald-500/20">
-            Unlocked! 🎉
+            Unlocked!
           </span>
         ) : (
           <div className="w-full">
@@ -156,9 +157,9 @@ export default function Leaderboard() {
     : null;
 
   const milestones = [
-    { id: 'first-story', text: 'First Steps', urduText: 'پہلا قدم', icon: Medal, color: 'from-blue-500 to-indigo-500', current: storiesCount, target: 1, unlocked: storiesCount >= 1, description: 'Read 1 Islamic story' },
+    { id: 'first-story', text: 'First Steps', urduText: 'پہلا قدم', icon: Medal, color: 'from-blue-500 to-palm-500', current: storiesCount, target: 1, unlocked: storiesCount >= 1, description: 'Read 1 Islamic story' },
     { id: 'streak-3', text: '3-Day Streak', urduText: 'مستقل مزاج', icon: Flame, color: 'from-orange-500 to-red-500', current: streakCount, target: 3, unlocked: streakCount >= 3, description: 'Maintain a 3-day streak' },
-    { id: 'quiz-1', text: 'Quiz Explorer', urduText: 'ذہین بچہ', icon: Brain, color: 'from-purple-500 to-indigo-600', current: quizzesCount, target: 1, unlocked: quizzesCount >= 1, description: 'Complete 1 story quiz' },
+    { id: 'quiz-1', text: 'Quiz Explorer', urduText: 'ذہین بچہ', icon: Brain, color: 'from-palm-500 to-palm-600', current: quizzesCount, target: 1, unlocked: quizzesCount >= 1, description: 'Complete 1 story quiz' },
     { id: 'recite-1', text: 'First Recitation', urduText: 'پہلی تلاوت', icon: Mic, color: 'from-teal-500 to-emerald-600', current: attemptCount, target: 1, unlocked: attemptCount >= 1, description: 'Practice 1 ayah recitation' },
     { id: 'stories-5', text: 'Avid Reader', urduText: 'کتابوں کا دوست', icon: BookHeart, color: 'from-pink-500 to-rose-500', current: storiesCount, target: 5, unlocked: storiesCount >= 5, description: 'Read 5 Islamic stories' },
     { id: 'recite-10', text: 'Recitation Star', urduText: 'تلاوت کا ستارہ', icon: Star, color: 'from-amber-400 to-yellow-500', current: attemptCount, target: 10, unlocked: attemptCount >= 10, description: 'Practice 10 recitations' },
@@ -300,7 +301,7 @@ export default function Leaderboard() {
       {/* Quiz & reading snapshot */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
         <div className="card-surface rounded-3xl p-5">
-          <Brain className="text-purple-400 mb-2" size={22} />
+          <Brain className="text-palm-400 mb-2" size={22} />
           <div className="text-xl font-black text-palm-950 dark:text-white">{quizzesCount} quizzes</div>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             {quizAvg !== null ? `Average quiz score ${quizAvg}%` : 'Complete a story quiz to see your average score here.'}
@@ -313,7 +314,7 @@ export default function Leaderboard() {
         </div>
         <div className="card-surface rounded-3xl p-5">
           <Flame className="text-orange-400 mb-2" size={22} />
-          <div className="text-xl font-black text-palm-950 dark:text-white">{streakCount}-day streak 🔥</div>
+          <div className="text-xl font-black text-palm-950 dark:text-white">{streakCount}-day streak</div>
           <p className="text-xs text-slate-500 dark:text-slate-400">Come back tomorrow to keep your flame burning.</p>
         </div>
       </div>

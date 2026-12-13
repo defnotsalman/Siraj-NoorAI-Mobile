@@ -23,12 +23,12 @@ function AI() {
   return (
     <div className="max-w-5xl mx-auto p-10 text-white">
       <h1 className="text-5xl font-bold mb-6">
-        🤖 NoorKids AI Teacher
+        Noor — Tumhara AI Teacher
       </h1>
       
       {storyTitle && (
         <div className="mb-6 inline-block bg-blue-500/30 text-blue-200 px-4 py-2 rounded-full font-medium">
-          📖 Chatting about: {storyTitle}
+          Kahani: {storyTitle}
         </div>
       )}
 

@@ -1,4 +1,5 @@
 import { supabase } from '../supabase/supabaseClient';
+import { safeParseArray } from '../utils/safeStorage.js';
 
 /**
  * Mark a story as read in the reading_progress table
@@ -32,7 +33,7 @@ export const markStoryAsRead = async (userId, storyId) => {
  */
 export const syncLocalProgress = async (userId, currentStoriesRead, updateProfileFn) => {
   try {
-    const completedLocal = JSON.parse(localStorage.getItem('completedStories') || '[]');
+    const completedLocal = safeParseArray('completedStories');
     if (!completedLocal || completedLocal.length === 0) return;
 
     // First fetch existing records so we don't do unnecessary upserts

@@ -155,8 +155,8 @@ h1, h2, h3, h4, h5, h6 {
 @layer utilities {
   .glass-panel {
     background: rgba(255, 255, 255, 0.82);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     border: 1px solid rgb(11 61 46 / 0.10);
     box-shadow: var(--shadow-soft);
     transform: translateZ(0);
@@ -169,8 +169,8 @@ h1, h2, h3, h4, h5, h6 {
   }
   .glass-card {
     background: rgba(255, 255, 255, 0.72);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     border: 1px solid rgb(11 61 46 / 0.10);
     box-shadow: var(--shadow-soft);
     transform: translateZ(0);
@@ -349,7 +349,7 @@ h1, h2, h3, h4, h5, h6 {
 .waqf-symbol.waqf-laa { color: #dc2626; font-weight: bold; } /* No Stop - Deep Red */
 .waqf-symbol.waqf-wasl { color: #10b981; } /* Wasl/Continuation Preferred - Emerald */
 .waqf-symbol.waqf-qif { color: #f59e0b; } /* Stop Preferred - Amber */
-.waqf-symbol.waqf-muanaqah { color: #a855f7; } /* Embracing stop - Purple */
+.waqf-symbol.waqf-muanaqah { color: #45b483; } /* Embracing stop - Purple */
 .waqf-symbol.waqf-saktah { color: #eab308; } /* Saktah/Silence - Yellow */
 
 /* Admin Portal Theme Variables (Premium Modern Aesthetic) */
@@ -374,4 +374,12 @@ h1, h2, h3, h4, h5, h6 {
   --admin-text-secondary: #94a3b8;
   --admin-accent: #818cf8;
   --admin-accent-bg: rgba(99, 102, 241, 0.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Skip rendering off-screen Home sections until scrolled near */
+@layer utilities {
+  .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 480px; }
 }

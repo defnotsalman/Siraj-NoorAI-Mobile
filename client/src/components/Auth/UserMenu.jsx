@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import { logoutUser } from '../../services/auth';
-import { User, LogOut, ChevronDown, Settings } from 'lucide-react';
+import { User, LogOut, ChevronDown } from 'lucide-react';
 import { SHOP_ITEMS } from '../Profile/RewardShop';
 
 export default function UserMenu() {
@@ -78,7 +78,7 @@ export default function UserMenu() {
             <div className="p-1.5 rounded-lg bg-amber-400/10 text-amber-400 group-hover:scale-110 group-hover:bg-amber-400 group-hover:text-slate-900 transition-all">
               <User size={16} strokeWidth={2.5} />
             </div>
-            <span className="font-bold text-sm">Hero Profile & Shop 🛒</span>
+            <span className="font-bold text-sm">Profile aur Shop</span>
           </Link>
           
           <div className="h-px bg-white/10 my-2 mx-4" />

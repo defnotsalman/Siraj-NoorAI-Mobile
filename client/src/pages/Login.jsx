@@ -1,6 +1,6 @@
-import { useState } from "react";
+
 import LoginForm from "../components/Auth/LoginForm";
-import { Moon, Sparkles, ShieldCheck, ArrowLeft, Star } from "lucide-react";
+import { ShieldCheck, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
 function Login() {

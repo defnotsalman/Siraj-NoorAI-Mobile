@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import API_BASE from '../services/api';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import { Users, BookOpen, Clock, AlertCircle, CheckCircle, Volume2, Activity, Loader2, RefreshCw, Download, TrendingUp, MessageSquare } from 'lucide-react';
+import { Users, BookOpen, AlertCircle, CheckCircle, Volume2, Activity, RefreshCw, TrendingUp } from 'lucide-react';
 import { supabase } from '../supabase/supabaseClient';
 
 const AdminDashboard = () => {

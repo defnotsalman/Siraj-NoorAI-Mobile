@@ -2,9 +2,13 @@ import express from 'express';
 import { supabaseAdmin } from '../supabaseClient.js';
 
 const router = express.Router();
+let reviewsCache = { at: 0, data: null };
 
 // Public route to get APPROVED reviews
 router.get('/', async (req, res) => {
+  if (reviewsCache.data && Date.now() - reviewsCache.at < 60000) {
+    return res.json(reviewsCache.data);
+  }
   try {
     const { data, error } = await supabaseAdmin
       .from('reviews')
@@ -17,7 +21,8 @@ router.get('/', async (req, res) => {
       return res.status(500).json({ error: "Failed to fetch reviews" });
     }
 
-    res.json(data || []);
+    reviewsCache = { at: Date.now(), data: data || [] };
+    res.json(reviewsCache.data);
   } catch (err) {
     console.error("Reviews GET Error:", err);
     res.status(500).json({ error: "Internal server error" });
@@ -28,8 +33,15 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
   const { name, email, rating, text } = req.body;
 
-  if (!name || !email || !rating || !text) {
+  if (!name || !email || rating === undefined || !text) {
     return res.status(400).json({ error: "All fields are required (name, email, rating, text)" });
+  }
+  const ratingNum = Number(rating);
+  if (typeof name !== 'string' || name.length > 100 ||
+      typeof email !== 'string' || email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !Number.isInteger(ratingNum) || ratingNum < 1 || ratingNum > 5 ||
+      typeof text !== 'string' || text.length > 1000) {
+    return res.status(400).json({ error: "Invalid review fields" });
   }
 
   try {
@@ -39,7 +51,7 @@ router.post('/', async (req, res) => {
         {
           name,
           email,
-          rating: parseInt(rating),
+          rating: ratingNum,
           text,
           is_approved: false
         }

@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import API_BASE from '../../services/api';
-import { Mic, Square, Loader2, AlertCircle, Volume2, Play, Pause, Star, Sparkles, Eye, EyeOff } from 'lucide-react';
+import { Mic, Square, Loader2, AlertCircle, Volume2, Pause, Star, Sparkles, Eye, EyeOff } from 'lucide-react';
 import useAuth from '../../hooks/useAuth';
 import { updateUserProfile } from '../../services/profile';
 import { saveRecitationAttempt } from '../../services/recitationHistory';
 import { advanceReveal, splitWords } from '../../utils/revealMatch';
+import { safeParseArray } from '../../utils/safeStorage.js';
 
 export default function PracticeRecitation({ surahNumber, ayahNumber, targetText, hideMode = false, onToggleHideMode, onPeek, revealMode = false, onToggleRevealMode, onRevealProgress }) {
   const { user, profile, refreshProfile } = useAuth();
@@ -238,7 +239,6 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
         }
 
         const options = selectedMimeType ? { mimeType: selectedMimeType } : {};
-        console.log("Starting MediaRecorder with options:", options);
         const mediaRecorder = new MediaRecorder(stream, options);
         mediaRecorderRef.current = mediaRecorder;
         audioChunksRef.current = [];
@@ -281,7 +281,6 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
               body: formData,
             });
             const data = await response.json();
-            console.log("[PracticeRecitation] Server response:", JSON.stringify(data));
             
             if (!response.ok) {
               if (data.aiEngineDown) {
@@ -352,7 +351,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
             // Award 10 XP & Save Mastered Ayah Progress if recitation score is 100%
             if (data.score === 100 || data.overall_pass) {
               const storageKey = user?.id ? `masteredAyahs_${user.id}` : 'masteredAyahs_guest';
-              const existingMastered = JSON.parse(localStorage.getItem(storageKey) || '[]');
+              const existingMastered = safeParseArray(storageKey);
               const ayahKey = `${surahNumber}:${ayahNumber}`;
               if (!existingMastered.includes(ayahKey)) {
                 existingMastered.push(ayahKey);
@@ -538,7 +537,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
         <div className="mb-4">
           <div className="flex items-center justify-between gap-2 mb-1.5">
             <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-              {isRecording ? '🎙️ Bolte jao — lafz khud khul rahe hain…' : 'Ayah chhupi hai — parhna shuru karo, sahi lafz khud khulte jayenge ✨'}
+              {isRecording ? 'Bolte jao — lafz khud khul rahe hain…' : 'Ayah chhupi hai — parhna shuru karo, sahi lafz khud khulte jayenge.'}
             </span>
             <span className="text-[11px] font-bold text-palm-700 dark:text-palm-300 whitespace-nowrap">
               {revealedCount} of {totalWords} words revealed
@@ -563,7 +562,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
             className="w-full max-w-md h-[60px]"
           />
           <span className="text-[10px] text-amber-500 font-mono tracking-wider animate-pulse">
-            🎤 RECORDING ACTIVE... SPEAK NOW
+            Recording ho rahi hai — bolo
           </span>
         </div>
       )}
@@ -583,7 +582,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
             <div className="space-y-3">
               <div>
                 <h5 className="text-palm-950 dark:text-white font-medium flex items-center gap-2 mb-1">
-                  {(result.overall_pass || result.score === 100) ? '✨ Perfect Recitation!' : '⚠️ Try Again!'} 
+                  {(result.overall_pass || result.score === 100) ? 'Bohat khoob! Perfect recitation' : 'Ek dafa aur koshish karo'} 
                   <span className="text-xs text-slate-500 font-normal">(Attempt #{attemptCount})</span>
                 </h5>
                 <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -613,7 +612,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
                     isPlayingAttempt 
                       ? 'bg-rose-500/20 text-rose-300 border-rose-500/30 hover:bg-rose-500/30' 
-                      : 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30 hover:bg-indigo-500/25'
+                      : 'bg-palm-500/15 text-palm-700 dark:text-palm-300 border-palm-500/30 hover:bg-palm-500/25'
                   }`}
                 >
                   {isPlayingAttempt ? <Pause size={12} fill="currentColor" /> : <Volume2 size={12} />}
@@ -663,9 +662,9 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
           )}
 
           {/* Tips Section */}
-          <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-lg p-4 text-left">
-            <h6 className="text-indigo-600 dark:text-indigo-300 font-medium text-sm flex items-center gap-2 mb-3">
-              💡 Tips:
+          <div className="bg-palm-500/10 border border-palm-500/20 rounded-lg p-4 text-left">
+            <h6 className="text-palm-600 dark:text-palm-300 font-medium text-sm flex items-center gap-2 mb-3">
+              Tips:
             </h6>
             <ul className="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-5">
               <li>Listen to the reference pronunciation</li>
@@ -679,7 +678,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
           {revealFailed && (
             <div className="bg-gold-400/10 border border-gold-500/30 rounded-lg p-3 text-center">
               <p className="text-xs font-semibold text-gold-700 dark:text-gold-300">
-                🌙 Live reveal is dafa kaam nahi kar saka, lekin score tayyar hai
+                Live reveal is dafa kaam nahi kar saka, lekin score tayyar hai
               </p>
             </div>
           )}

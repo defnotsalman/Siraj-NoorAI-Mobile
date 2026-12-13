@@ -14,7 +14,7 @@ const __dirname = path.dirname(__filename);
 const MANIFEST_FILE = path.join(process.cwd(), 'output', 'stories-manifest.json');
 
 // Memory storage for multer
-const upload = multer({ storage: multer.memoryStorage() });
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 25 * 1024 * 1024, files: 1 } });
 
 export const uploadStoryMiddleware = upload.single('file');
 

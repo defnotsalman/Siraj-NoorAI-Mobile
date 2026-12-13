@@ -166,7 +166,7 @@ export default function LoginForm({ isAdminMode = false }) {
           disabled={loading}
           className={`relative overflow-hidden w-full py-3.5 rounded-full transition-all font-black text-[15px] disabled:opacity-50 mt-1 flex justify-center items-center gap-2 group/btn btn-press ${
             isAdminMode 
-              ? "bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-400 hover:to-indigo-500 text-white shadow-[0_4px_14px_0_rgba(99,102,241,0.39)]"
+              ? "bg-gradient-to-r from-palm-500 to-palm-600 hover:from-palm-400 hover:to-palm-500 text-white shadow-[0_4px_14px_0_rgba(99,102,241,0.39)]"
               : "bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-palm-950 shadow-gold-glow"
           }`}
         >

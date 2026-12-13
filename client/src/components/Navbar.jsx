@@ -4,6 +4,7 @@ import useAuth from "../hooks/useAuth";
 import UserMenu from "./Auth/UserMenu";
 import ThemeToggle from "./ThemeToggle";
 import { BookOpen, Sparkles, Brain, Home, BookHeart, Bookmark, Trophy, Clock } from 'lucide-react';
+import { safeParseArray } from '../utils/safeStorage.js';
 
 function Navbar() {
   const { user } = useAuth();
@@ -15,13 +16,13 @@ function Navbar() {
 
   useEffect(() => {
     const checkPending = () => {
-      const completedStories = JSON.parse(localStorage.getItem('completedStories') || '[]');
-      const completedQuizzes = JSON.parse(localStorage.getItem('completedQuizzes') || '[]');
+      const completedStories = safeParseArray('completedStories');
+      const completedQuizzes = safeParseArray('completedQuizzes');
       const pending = completedStories.filter(id => !completedQuizzes.includes(id));
       setPendingQuizCount(pending.length);
 
       // Load quiz stats for popup
-      const records = JSON.parse(localStorage.getItem('quizRecords') || '[]');
+      const records = safeParseArray('quizRecords');
       if (records.length > 0) {
         const latest = records[0];
         const totalCompleted = records.length;
@@ -135,7 +136,7 @@ function Navbar() {
                       to="/quiz"
                       className="block text-center text-xs font-bold text-palm-950 bg-gradient-to-r from-gold-400 to-gold-500 py-2.5 rounded-full hover:scale-[1.02] transition-transform shadow-gold-glow"
                     >
-                      View Full Log 📊
+                      View Full Log
                     </Link>
                   </div>
                 )}
