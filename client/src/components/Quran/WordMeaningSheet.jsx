@@ -59,7 +59,7 @@ export default function WordMeaningSheet({ selection, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-[80] flex items-end justify-center" role="dialog" aria-modal="true">
       {/* Backdrop */}
       <button
         aria-label="Close word meaning"
@@ -67,7 +67,7 @@ export default function WordMeaningSheet({ selection, onClose }) {
         className="absolute inset-0 bg-black/60 backdrop-blur-[2px] cursor-pointer"
       />
       {/* Sheet */}
-      <div className="relative w-full max-w-3xl bg-[#141824] border-t border-x border-amber-400/30 rounded-t-3xl px-6 pt-5 pb-8 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] animate-fade-in-up">
+      <div className="relative w-full max-w-3xl max-h-[85dvh] overflow-y-auto bg-gradient-to-b from-[#0a4a30] to-[#053624] border-t-2 border-x border-amber-400/50 rounded-t-3xl px-6 pt-5 pb-[max(2rem,env(safe-area-inset-bottom))] shadow-[0_-10px_40px_rgba(0,0,0,0.5)] animate-fade-in-up">
         <button
           onClick={handleClose}
           aria-label="Close"
@@ -100,7 +100,7 @@ export default function WordMeaningSheet({ selection, onClose }) {
                 <button
                   onClick={togglePlay}
                   aria-label={playing ? 'Stop word sound' : 'Listen to this word'}
-                  className="mt-4 inline-flex items-center gap-2 min-h-[52px] px-7 py-3 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-[#141824] font-black text-base shadow-[0_0_20px_rgba(245,158,11,0.35)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+                  className="mt-4 inline-flex items-center gap-2 min-h-[52px] px-7 py-3 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-[#053624] font-black text-base shadow-[0_0_20px_rgba(245,158,11,0.35)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
                 >
                   {playing ? <Square size={20} /> : <Volume2 size={22} />}
                   {playing ? 'Ruko' : 'Sunno'}
