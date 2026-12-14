@@ -32,9 +32,9 @@ function Register() {
         <div className="flex flex-col items-center mb-8 relative z-10">
           <div className="mb-5 group-hover/card:scale-110 group-hover/card:rotate-[2deg] transition-transform duration-500">
             <img
-              src="/logo.jpg"
-              alt="NoorKids Logo"
-              className="w-16 h-16 rounded-2xl shadow-gold-glow border-2 border-gold-400/50 object-cover"
+              src="/logo.png"
+              alt="SIRAAJ Logo"
+              className="w-20 h-20 rounded-2xl shadow-gold-glow border-2 border-gold-400/50 object-contain bg-[#053624] p-1"
             />
           </div>
           <h1 className="text-3xl font-black text-palm-950 dark:text-white tracking-tight mb-2 text-center">

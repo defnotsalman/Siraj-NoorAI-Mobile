@@ -383,3 +383,10 @@ h1, h2, h3, h4, h5, h6 {
 @layer utilities {
   .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 480px; }
 }
+
+/* SIRAAJ brand: Urdu wordmark in Nastaliq */
+.brand-urdu {
+  font-family: var(--font-urdu);
+  line-height: 1.9;
+  font-weight: 700;
+}

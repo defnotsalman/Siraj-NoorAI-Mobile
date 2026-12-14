@@ -30,10 +30,10 @@ const AdminLayout = ({ children }) => {
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-palm-500 to-cyan-400 shadow-md shadow-palm-500/20 p-[2px]">
             <div className="w-full h-full bg-white rounded-md flex items-center justify-center overflow-hidden">
-              <img src="/logo.jpg" alt="NoorKids" className="w-full h-full object-contain transform scale-110" />
+              <img src="/logo.png" alt="SIRAAJ" className="w-full h-full object-contain transform scale-110" />
             </div>
           </div>
-          <span className="text-lg font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-palm-500 to-cyan-400 tracking-tight">NoorKids AI</span>
+          <span className="text-lg font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-palm-500 to-cyan-400 tracking-tight">SIRAAJ AI</span>
         </div>
         <button onClick={() => setSidebarOpen(!sidebarOpen)} className="text-[var(--admin-text-primary)]">
           {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
@@ -52,11 +52,11 @@ const AdminLayout = ({ children }) => {
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-palm-500 to-cyan-400 shadow-lg shadow-palm-500/20 transform hover:scale-105 transition-transform duration-300 p-[2px]">
                 <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center overflow-hidden">
-                  <img src="/logo.jpg" alt="NoorKids" className="w-full h-full object-contain transform scale-110" />
+                  <img src="/logo.png" alt="SIRAAJ" className="w-full h-full object-contain transform scale-110" />
                 </div>
               </div>
               <div className="flex flex-col">
-                <span className="text-2xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-palm-500 to-cyan-400 tracking-tight leading-none">NoorKids AI</span>
+                <span className="text-2xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-palm-500 to-cyan-400 tracking-tight leading-none">SIRAAJ AI</span>
                 <span className="text-[10px] font-bold text-[var(--admin-text-secondary)] uppercase tracking-widest mt-1">Admin Portal</span>
               </div>
             </div>

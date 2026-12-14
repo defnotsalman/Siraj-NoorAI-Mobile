@@ -26,7 +26,7 @@ export const SHOP_ITEMS = [
   { id: 'title-wizard', category: 'titles', name: 'Word Magic Wizard', titleText: '🪄 Word Wizard', cost: 150, desc: 'Master of vocabulary games' },
   { id: 'title-storyteller', category: 'titles', name: 'Master Storyteller', titleText: '📖 Master Storyteller', cost: 220, desc: 'Knows stories of all Prophets' },
   { id: 'title-guardian', category: 'titles', name: 'Quran Guardian', titleText: '🛡️ Quran Guardian', cost: 300, desc: 'Fluent reciter of Juz Amma' },
-  { id: 'title-legend', category: 'titles', name: 'Legendary Hero', titleText: '👑 Legendary Hero', cost: 500, desc: 'Ultimate NoorKids Champion' }
+  { id: 'title-legend', category: 'titles', name: 'Legendary Hero', titleText: '👑 Legendary Hero', cost: 500, desc: 'Ultimate SIRAAJ Champion' }
 ];
 
 export default function RewardShop() {

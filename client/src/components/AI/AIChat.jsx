@@ -9,8 +9,8 @@ function AIChat({ storyId, storyTitle }) {
     {
       sender: "ai",
       message: storyTitle 
-        ? `Assalamu Alaikum! I am NoorKids AI. What would you like to know about "${storyTitle}"?`
-        : "Assalamu Alaikum! I am NoorKids AI. Ask me anything about Islamic stories."
+        ? `Assalamu Alaikum! I am SIRAAJ AI. What would you like to know about "${storyTitle}"?`
+        : "Assalamu Alaikum! I am SIRAAJ AI. Ask me anything about Islamic stories."
     }
   ]);
   const [isTyping, setIsTyping] = useState(false);
@@ -108,7 +108,7 @@ function AIChat({ storyId, storyTitle }) {
                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
              </div>
              
-             <h2 className="text-3xl md:text-4xl font-black text-white mb-3 tracking-tight drop-shadow-md">NoorKids AI</h2>
+             <h2 className="text-3xl md:text-4xl font-black text-white mb-3 tracking-tight drop-shadow-md">SIRAAJ AI</h2>
              <p className="text-slate-300 text-center max-w-lg mb-10 text-sm md:text-base leading-relaxed">
                Your intelligent assistant for exploring Islamic stories, answering questions, and learning more about your beautiful faith.
              </p>

@@ -66,11 +66,11 @@ function Navbar() {
           className="flex items-center gap-3 text-2xl font-black text-gradient-brand hover:scale-105 transition-transform duration-300"
         >
           <img
-            src="/logo.jpg"
-            alt="NoorKids"
-            className="w-10 h-10 rounded-[14px] shadow-soft ring-2 ring-gold-400/60 object-cover"
+            src="/logo.png"
+            alt="SIRAAJ"
+            className="w-11 h-11 rounded-[14px] shadow-soft ring-2 ring-gold-400/60 object-contain bg-[#053624] p-0.5"
           />
-          NoorKids
+          <span className="flex flex-col leading-none">SIRAAJ<span className="brand-urdu text-base text-gold-500 -mt-1">سراج</span></span>
         </Link>
 
         <div className="hidden md:flex gap-2 items-center">

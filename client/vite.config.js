@@ -31,6 +31,18 @@ export default defineConfig({
       // inside the Capacitor native app (a service worker in the WebView
       // can keep serving a stale UI after app updates).
       injectRegister: null,
+      manifest: {
+        name: 'SIRAAJ — سراج',
+        short_name: 'SIRAAJ',
+        description: 'AI-powered Islamic learning for children',
+        theme_color: '#053624',
+        background_color: '#053624',
+        display: 'standalone',
+        icons: [
+          { src: '/favicon.png', sizes: '256x256', type: 'image/png' },
+          { src: '/logo.png', sizes: '482x512', type: 'image/png' },
+        ],
+      },
       workbox: {
         runtimeCaching: [
           {

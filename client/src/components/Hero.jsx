@@ -21,8 +21,9 @@ function Hero() {
 
       <div className="relative z-10 fade-in">
         <h1 className="text-6xl sm:text-7xl md:text-8xl font-black tracking-tight mb-6 text-transparent bg-clip-text bg-gradient-to-b from-palm-800 via-palm-600 to-gold-500 dark:from-amber-100 dark:via-amber-300 dark:to-amber-500">
-          NoorKids AI
+          SIRAAJ
         </h1>
+        <div className="brand-urdu text-4xl sm:text-5xl text-gold-500 -mt-4 mb-2" dir="rtl" lang="ur">سراج</div>
 
         <p className="mt-6 text-xl md:text-2xl max-w-3xl mx-auto text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
           Kahaniyon, Quran aur duaon ke saath seekhne ka safar.{" "}

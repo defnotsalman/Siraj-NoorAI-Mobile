@@ -39,8 +39,8 @@ function AdminLogin() {
         <div className="flex flex-col items-center mb-8 relative z-10">
           <div className="mb-5 group-hover/card:scale-110 group-hover/card:rotate-[2deg] transition-transform duration-500">
             <img 
-              src="/logo.jpg" 
-              alt="NoorKids Logo" 
+              src="/logo.png" 
+              alt="SIRAAJ Logo" 
               className="w-16 h-16 rounded-2xl shadow-[0_0_30px_rgba(99,102,241,0.3)] border border-white/20 object-cover"
             />
           </div>
@@ -48,7 +48,7 @@ function AdminLogin() {
             Admin Portal
           </h1>
           <p className="text-slate-400 text-sm font-medium text-center">
-            Secure access to manage the NoorKids platform.
+            Secure access to manage the SIRAAJ platform.
           </p>
         </div>
 

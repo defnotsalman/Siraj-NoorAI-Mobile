@@ -37,7 +37,7 @@ function AI() {
           <div className="text-6xl mb-4">📚</div>
           <h2 className="text-2xl font-bold mb-4">Select a Story to begin!</h2>
           <p className="text-gray-300 text-lg mb-8 max-w-md">
-            I am your NoorKids AI teacher! To ask me questions, please go to the Stories page, pick a story, and click "Ask AI".
+            I am your SIRAAJ AI teacher! To ask me questions, please go to the Stories page, pick a story, and click "Ask AI".
           </p>
           <a href="/stories" className="bg-green-500 px-6 py-3 rounded-full hover:scale-105 transition font-bold">
             Go to Stories

@@ -128,7 +128,7 @@ export function getWordInfo(displayWord, quranWord) {
       meaning: vocab.englishMeaning || null,
       urduMeaning: vocab.urduMeaning || null,
       audioUrl: null, // the local Word Bank has no verified word audio
-      source: 'NoorKids Word Bank',
+      source: 'SIRAAJ Word Bank',
     };
   }
   return null;

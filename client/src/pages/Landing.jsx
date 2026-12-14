@@ -75,11 +75,11 @@ function TiltCard({ children, className }) {
 }
 
 const mockReviewsPool = [
-  { id: 1, name: "Fatima A.", role: "Mother of 2", text: "My son used to spend hours on random YouTube videos. Now he asks to log into NoorKids every single day. The AI companion is incredibly smart and safe!", rating: 5, initial: "F" },
+  { id: 1, name: "Fatima A.", role: "Mother of 2", text: "My son used to spend hours on random YouTube videos. Now he asks to log into SIRAAJ every single day. The AI companion is incredibly smart and safe!", rating: 5, initial: "F" },
   { id: 2, name: "Omar Y.", role: "Father of 3", text: "The gamification is brilliant. Earning badges for answering questions about the Prophets has completely transformed how my kids view Islamic studies.", rating: 5, initial: "O" },
   { id: 3, name: "Sarah A.", role: "Mother of 1", text: "Finally, a premium, modern app that doesn't compromise on Islamic values. It's beautiful, fast, and my daughter absolutely loves the interactive stories.", rating: 5, initial: "S" },
   { id: 4, name: "Ahmed K.", role: "Father of 2", text: "A wonderful initiative. The stories are written beautifully and the audio narration is so soothing. Highly recommended for all Muslim parents.", rating: 5, initial: "A" },
-  { id: 5, name: "Aisha M.", role: "Mother of 4", text: "NoorKids makes learning Islam so fun. My kids are actually competing to see who can finish more stories and get more XP!", rating: 4, initial: "A" },
+  { id: 5, name: "Aisha M.", role: "Mother of 4", text: "SIRAAJ makes learning Islam so fun. My kids are actually competing to see who can finish more stories and get more XP!", rating: 4, initial: "A" },
   { id: 6, name: "Bilal H.", role: "Father of 1", text: "The AI companion is a game changer. It answers my son's questions patiently and always stays within the bounds of the story.", rating: 5, initial: "B" },
   { id: 7, name: "Zainab T.", role: "Mother of 2", text: "I love that there are no ads or popups. It's a completely safe environment where I don't have to look over their shoulder constantly.", rating: 5, initial: "Z" },
   { id: 8, name: "Tariq S.", role: "Uncle", text: "Gifted this to my nephews and they love it. The quizzes really help them remember the details of the Prophets' lives.", rating: 5, initial: "T" },
@@ -164,11 +164,11 @@ export default function Landing() {
   const faqs = [
     {
       q: "Is the AI Guide safe for my children?",
-      a: "Absolutely. Our AI is highly constrained and custom-tuned specifically for NoorKids. It will only answer questions related to Islamic history, morals, and the stories provided, refusing any inappropriate or off-topic queries."
+      a: "Absolutely. Our AI is highly constrained and custom-tuned specifically for SIRAAJ. It will only answer questions related to Islamic history, morals, and the stories provided, refusing any inappropriate or off-topic queries."
     },
     {
       q: "What age group is this app designed for?",
-      a: "NoorKids is designed to be accessible and engaging for children ages 5 to 12. The interactive stories use simple language, while the quizzes adapt to challenge older children appropriately."
+      a: "SIRAAJ is designed to be accessible and engaging for children ages 5 to 12. The interactive stories use simple language, while the quizzes adapt to challenge older children appropriately."
     },
     {
       q: "Do I need an active internet connection?",
@@ -220,8 +220,8 @@ export default function Landing() {
       >
         <nav className="flex items-center justify-between w-full px-6 md:px-10 lg:px-16 py-3 sm:py-4">
           <div className="flex items-center gap-2 sm:gap-3">
-            <img src="/logo.jpg" alt="NoorKids Logo" className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl shadow-[0_0_15px_rgba(245,158,11,0.3)] border border-white/20 hover:scale-105 transition-transform" />
-            <span className="text-xl sm:text-2xl font-black tracking-tight text-gradient-brand drop-shadow-md hidden sm:block">NoorKids</span>
+            <img src="/logo.png" alt="SIRAAJ Logo" className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl shadow-[0_0_15px_rgba(245,158,11,0.3)] border border-white/20 hover:scale-105 transition-transform" />
+            <span className="hidden sm:flex flex-col leading-none"><span className="text-xl sm:text-2xl font-black tracking-tight text-gradient-brand drop-shadow-md">SIRAAJ</span><span className="brand-urdu text-sm text-gold-500 -mt-0.5">سراج</span></span>
           </div>
           <div className="hidden md:flex items-center gap-8 text-sm sm:text-base font-semibold text-slate-600 dark:text-slate-300">
             <a href="#features" onClick={(e) => handleScrollTo(e, 'features')} className="hover:text-palm-600 dark:hover:text-gold-400 transition-colors">Features</a>
@@ -421,7 +421,7 @@ export default function Landing() {
                 Meet Noor, Your Child's Learning Companion
               </motion.h2>
               <motion.p variants={fadeUpVariant} className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                Noor is a specially trained AI designed exclusively for NoorKids. It answers questions directly related to the stories your child is reading, gently explaining Islamic concepts in a way young minds can grasp.
+                Noor is a specially trained AI designed exclusively for SIRAAJ. It answers questions directly related to the stories your child is reading, gently explaining Islamic concepts in a way young minds can grasp.
               </motion.p>
               <motion.p variants={fadeUpVariant} className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
                 Strict guardrails ensure Noor never leaves the safe topic boundary, providing a secure, uplifting, and highly educational conversational experience.
@@ -456,7 +456,7 @@ export default function Landing() {
             Simple & Effective
           </motion.div>
           <motion.h2 variants={fadeUpVariant} className="text-3xl sm:text-4xl md:text-5xl font-black text-palm-950 dark:text-white mb-10 sm:mb-16">
-            How NoorKids Works
+            How SIRAAJ Works
           </motion.h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-8 relative max-w-4xl mx-auto px-4 sm:px-0">
@@ -594,10 +594,10 @@ export default function Landing() {
                 Our Mission
               </h2>
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-4 sm:mb-6 font-medium">
-                At <span className="text-amber-400 font-bold">NoorKids</span>, we believe that learning about Islam should be the most exciting part of a child's day. 
+                At <span className="text-amber-400 font-bold">SIRAAJ</span>, we believe that learning about Islam should be the most exciting part of a child's day. 
               </p>
               <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
-                In today's digital age, children are surrounded by endless entertainment. We built NoorKids to provide a safe, engaging, and premium digital environment where modern technology (like our custom AI guide) meets timeless Islamic values. Our goal is to nurture a lifelong love for the Deen in the hearts of the next generation.
+                In today's digital age, children are surrounded by endless entertainment. We built SIRAAJ to provide a safe, engaging, and premium digital environment where modern technology (like our custom AI guide) meets timeless Islamic values. Our goal is to nurture a lifelong love for the Deen in the hearts of the next generation.
               </p>
             </motion.div>
             
@@ -608,8 +608,8 @@ export default function Landing() {
               <div className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-80 md:h-80 mx-auto">
                 <div className="absolute inset-0 bg-gradient-to-br from-palm-500/20 to-amber-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
                 <img 
-                  src="/logo.jpg" 
-                  alt="NoorKids About" 
+                  src="/logo.png" 
+                  alt="SIRAAJ About" 
                   className="relative z-10 w-full h-full object-cover rounded-3xl sm:rounded-[2.5rem] shadow-2xl border border-white/10"
                 />
               </div>
@@ -861,7 +861,7 @@ export default function Landing() {
             Ready to begin the adventure?
           </h2>
           <p className="text-lg sm:text-xl md:text-2xl text-slate-400 mb-10 sm:mb-14 max-w-2xl mx-auto relative z-10 font-medium leading-relaxed px-4">
-            Join thousands of parents who trust <span className="text-amber-400 font-bold">NoorKids</span> to make Islamic education engaging, safe, and incredibly fun.
+            Join thousands of parents who trust <span className="text-amber-400 font-bold">SIRAAJ</span> to make Islamic education engaging, safe, and incredibly fun.
           </p>
           <div className="relative z-10 px-4 sm:px-0 flex justify-center">
             <Link to="/register">
@@ -895,8 +895,8 @@ export default function Landing() {
             {/* Brand */}
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-3">
-                <img src="/logo.jpg" alt="NoorKids" className="w-10 h-10 rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.05)] border border-white/10" />
-                <span className="text-2xl font-black text-white tracking-tight">NoorKids</span>
+                <img src="/logo.png" alt="SIRAAJ" className="w-10 h-10 rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.05)] border border-white/10" />
+                <span className="flex flex-col leading-none"><span className="text-2xl font-black text-white tracking-tight">SIRAAJ</span><span className="brand-urdu text-base text-gold-400 -mt-0.5">سراج</span></span>
               </div>
               <p className="text-slate-400 text-sm leading-relaxed max-w-xs">
                 A safe, engaging, and premium digital environment where modern technology meets timeless Islamic values.
@@ -941,7 +941,7 @@ export default function Landing() {
           </div>
 
           <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-500">
-            <p>© {new Date().getFullYear()} NoorKids AI. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} SIRAAJ AI. All rights reserved.</p>
             <div className="flex gap-6">
               <a href="#" className="hover:text-slate-300 transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-slate-300 transition-colors">Terms of Service</a>
@@ -1006,7 +1006,7 @@ export default function Landing() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-slate-400 mb-1">Your Review</label>
-                      <textarea required rows={4} value={reviewForm.text} onChange={e => setReviewForm({...reviewForm, text: e.target.value})} className="w-full bg-[#1e293b] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-palm-500 transition-colors resize-none" placeholder="Tell us what you love about NoorKids!"></textarea>
+                      <textarea required rows={4} value={reviewForm.text} onChange={e => setReviewForm({...reviewForm, text: e.target.value})} className="w-full bg-[#1e293b] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-palm-500 transition-colors resize-none" placeholder="Tell us what you love about SIRAAJ!"></textarea>
                     </div>
                     
                     {reviewSubmitStatus === 'error' && (

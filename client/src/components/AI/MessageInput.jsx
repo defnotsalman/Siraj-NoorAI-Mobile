@@ -23,7 +23,7 @@ function MessageInput({ onSend }) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Ask NoorKids AI..."
+          placeholder="Ask SIRAAJ AI..."
           className="w-full bg-slate-900/80 backdrop-blur-2xl border border-white/20 rounded-[2rem] pl-8 pr-16 py-5 text-lg text-white placeholder-slate-400 focus:outline-none focus:border-palm-400 focus:bg-slate-800/90 focus:ring-4 ring-palm-500/20 transition-all duration-300 shadow-[0_10px_40px_rgba(0,0,0,0.5)]"
         />
         
