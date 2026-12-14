@@ -22,3 +22,5 @@ sk_keys.txt
 mongodb_keys.txt
 *.env
 .env.*
+
+client/ota-out/

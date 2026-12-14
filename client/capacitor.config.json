@@ -1,5 +1,11 @@
 {
   "appId": "com.gambler.sirajnoor",
   "appName": "SIRAAJ",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "appReadyTimeout": 10000
+    }
+  }
 }

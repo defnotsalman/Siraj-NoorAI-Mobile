@@ -54,6 +54,15 @@ app.use("/videos", express.static(path.join(__dirname, "videos"), {
   setHeaders: (res) => res.set("Cache-Control", "public, max-age=86400"),
 }));
 
+// OTA web-bundle updates (self-hosted): latest.json manifest + bundle zips.
+// Manifest must never be cached; zips are versioned so they can cache briefly.
+app.use("/updates", express.static(path.join(__dirname, "updates"), {
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith(".json")) res.set("Cache-Control", "no-store");
+    else res.set("Cache-Control", "public, max-age=3600");
+  },
+}));
+
 app.get("/", (req, res) => {
   res.send("🚀 NoorKids AI Server Running");
 });

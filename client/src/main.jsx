@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { ThemeProvider } from "./context/ThemeContext";
 
 import App from "./App.jsx";
+import { initOtaUpdates } from "./services/otaUpdate.js";
 import "./styles/global.css";
 
 // Global URL rewriting patch to support testing on physical mobile phones
@@ -75,3 +76,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     </ThemeProvider>
   </React.StrictMode>
 );
+
+// OTA: mark bundle good + background-check for a newer bundle (native only,
+// silent on failure, applies next launch — see services/otaUpdate.js).
+initOtaUpdates();
