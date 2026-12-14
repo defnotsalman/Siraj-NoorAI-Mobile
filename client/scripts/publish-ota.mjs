@@ -21,9 +21,65 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const clientDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const API_BASE = process.env.VITE_API_BASE_URL || 'https://92.6.2.219.sslip.io';
 const upload = process.argv.includes('--upload');
 const test = process.argv.includes('--test');
+
+// --- Required build env guard -------------------------------------------
+// OTA 1.2.1 shipped without VITE_SUPABASE_* (built in a clone whose .env
+// had demo values), which broke login on the phone. A bundle must NEVER
+// publish without the real Supabase config again: load the same env files
+// Vite would, require the values, and verify them inside dist/ after the
+// build (below) before zipping or uploading anything.
+function loadEnvFiles() {
+  const values = {};
+  // Vite precedence (lowest to highest) for a production build.
+  for (const name of ['.env', '.env.local', '.env.production', '.env.production.local']) {
+    const file = path.join(clientDir, name);
+    if (!fs.existsSync(file)) continue;
+    for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+      const m = line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+      if (!m) continue;
+      let value = m[2].trim();
+      if ((value.startsWith('"') && value.endsWith('"')) ||
+          (value.startsWith("'") && value.endsWith("'"))) {
+        value = value.slice(1, -1);
+      }
+      values[m[1]] = value;
+    }
+  }
+  return values;
+}
+
+const fileEnv = loadEnvFiles();
+const pick = (key) => process.env[key] || fileEnv[key] || '';
+const SUPABASE_URL = pick('VITE_SUPABASE_URL').trim();
+const SUPABASE_ANON_KEY = pick('VITE_SUPABASE_ANON_KEY').trim();
+const API_BASE = (pick('VITE_API_BASE_URL') || 'https://92.6.2.219.sslip.io').trim();
+
+const envErrors = [];
+let supabaseHost = '';
+try {
+  supabaseHost = new URL(SUPABASE_URL).hostname;
+} catch { /* handled below */ }
+if (!SUPABASE_URL) envErrors.push('VITE_SUPABASE_URL is missing');
+else if (!supabaseHost.endsWith('.supabase.co')) {
+  envErrors.push(`VITE_SUPABASE_URL host "${supabaseHost || SUPABASE_URL}" is not a *.supabase.co host`);
+} else if (supabaseHost === 'demo.supabase.co') {
+  envErrors.push('VITE_SUPABASE_URL points at demo.supabase.co — refusing to publish a demo bundle');
+}
+if (!SUPABASE_ANON_KEY) envErrors.push('VITE_SUPABASE_ANON_KEY is missing');
+else if (/demo|placeholder|your[-_]/i.test(SUPABASE_ANON_KEY)) {
+  envErrors.push('VITE_SUPABASE_ANON_KEY looks like a placeholder — refusing to publish');
+}
+if (!/^https:\/\//.test(API_BASE)) envErrors.push(`VITE_API_BASE_URL "${API_BASE}" is not an https URL`);
+if (envErrors.length) {
+  console.error('\nOTA publish aborted — required build env is not safe:');
+  for (const e of envErrors) console.error(`  - ${e}`);
+  console.error('Set VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY and VITE_API_BASE_URL');
+  console.error('in client/.env.production.local (or the shell) and re-run. Nothing was built or uploaded.');
+  process.exit(1);
+}
+console.log(`Env guard OK: Supabase host ${supabaseHost}, API base ${API_BASE}`);
 
 const versionSrc = fs.readFileSync(path.join(clientDir, 'src/version.js'), 'utf8');
 const version = versionSrc.match(/BUNDLE_VERSION\s*=\s*'([^']+)'/)?.[1];
@@ -34,12 +90,52 @@ console.log(`Building bundle ${publishVersion} with API base ${API_BASE} ...`);
 execSync('npm run build', {
   cwd: clientDir,
   stdio: 'inherit',
-  env: { ...process.env, VITE_API_BASE_URL: API_BASE },
+  env: {
+    ...process.env,
+    VITE_API_BASE_URL: API_BASE,
+    VITE_SUPABASE_URL: SUPABASE_URL,
+    VITE_SUPABASE_ANON_KEY: SUPABASE_ANON_KEY,
+    // A published bundle is never a demo bundle.
+    VITE_DEMO_MODE: 'false',
+  },
 });
 
 const distDir = path.join(clientDir, 'dist');
 if (!fs.existsSync(path.join(distDir, 'index.html'))) {
   console.error('dist/index.html missing — build failed?'); process.exit(1);
+}
+
+// Verify the built assets really carry the production config before
+// zipping/uploading. This is the check that would have caught 1.2.1.
+{
+  const apiHost = new URL(API_BASE).hostname;
+  let sawSupabase = false;
+  let sawApi = false;
+  let sawDemo = false;
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(js|mjs|html|json|webmanifest|txt)$/.test(entry.name)) {
+        const text = fs.readFileSync(full, 'utf8');
+        if (text.includes(supabaseHost)) sawSupabase = true;
+        if (text.includes(apiHost)) sawApi = true;
+        if (text.includes('demo.supabase.co')) sawDemo = true;
+      }
+    }
+  };
+  walk(distDir);
+  const problems = [];
+  if (sawDemo) problems.push('dist contains demo.supabase.co');
+  if (!sawSupabase) problems.push(`dist does not contain Supabase host ${supabaseHost}`);
+  if (!sawApi) problems.push(`dist does not contain API host ${apiHost}`);
+  if (problems.length) {
+    console.error('\nOTA publish aborted — built bundle failed config verification:');
+    for (const p of problems) console.error(`  - ${p}`);
+    console.error('Nothing was zipped or uploaded.');
+    process.exit(1);
+  }
+  console.log(`Bundle verification OK: ${supabaseHost} present, ${apiHost} present, no demo.supabase.co`);
 }
 
 const outDir = path.join(clientDir, 'ota-out');
