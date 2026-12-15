@@ -13,7 +13,10 @@ export const AuthProvider = ({ children }) => {
 
   const fetchProfile = async (uid) => {
     try {
-      const data = await getUserProfile(uid);
+      const data = await Promise.race([
+        getUserProfile(uid),
+        new Promise((resolve) => setTimeout(() => resolve(null), 8000)),
+      ]);
       setProfile(data);
       if (data && uid) {
         checkAndUpdateStreak({ id: uid }, data, null);
@@ -27,16 +30,32 @@ export const AuthProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    // Check active session
+    // Check active session. Never let the app hang on the loading spinner:
+    // if Supabase is slow/unreachable, stop loading after 8s (the auth-state
+    // listener below will still pick the session up when it arrives).
+    let settled = false;
+    const stopLoading = () => {
+      if (settled) return;
+      settled = true;
+      setLoadingAuth(false);
+      setLoadingProfile(false);
+    };
+    const timer = setTimeout(stopLoading, 8000);
     supabase.auth.getSession().then(({ data: { session } }) => {
+      clearTimeout(timer);
+      settled = true;
       setUser(session?.user ?? null);
       setLoadingAuth(false);
-      
+
       if (session?.user) {
         fetchProfile(session.user.id);
       } else {
         setLoadingProfile(false);
       }
+    }).catch((error) => {
+      console.error("Error checking session:", error);
+      clearTimeout(timer);
+      stopLoading();
     });
 
     // Listen for auth changes
