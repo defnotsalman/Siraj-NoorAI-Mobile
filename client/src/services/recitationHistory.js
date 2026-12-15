@@ -1,4 +1,5 @@
 import { supabase } from '../supabase/supabaseClient';
+import { saveLocalMistakes } from './mistakeNotebook.js';
 
 /**
  * Recitation history persistence (Phase 2).
@@ -31,6 +32,14 @@ const isWordCorrect = (w) => (w.matched !== undefined ? w.matched : w.correct);
 export const saveRecitationAttempt = async ({ userId, surahNumber, ayahNumber, score, words, peeked = false }) => {
   try {
     if (!userId || !Array.isArray(words) || words.length === 0) return;
+
+    // Same-phone copy for the Mistake Notebook — saved first so it exists
+    // even while the Supabase migration is still pending.
+    saveLocalMistakes({
+      surahNumber,
+      ayahNumber,
+      mistakes: words.filter((w) => !isWordCorrect(w)),
+    });
 
     const totalWords = words.length;
     const correctWords = words.filter(isWordCorrect).length;
@@ -138,5 +147,26 @@ export const getMistakeStats = async (userId, limit = 1000) => {
   } catch (err) {
     console.warn('[recitationHistory] Failed to load mistake stats:', err?.message || err);
     return empty;
+  }
+};
+
+/**
+ * Fetch raw mistake rows for the Mistake Notebook (newest first).
+ * @returns {Promise<Array>} rows ([] on error / migration not run yet)
+ */
+export const getMistakeRows = async (userId, limit = 500) => {
+  try {
+    if (!userId) return [];
+    const { data, error } = await supabase
+      .from('recitation_mistakes')
+      .select('word, issue, letter, note, created_at')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+      .limit(limit);
+    if (error) throw error;
+    return data || [];
+  } catch (err) {
+    console.warn('[recitationHistory] Failed to load mistake rows:', err?.message || err);
+    return [];
   }
 };

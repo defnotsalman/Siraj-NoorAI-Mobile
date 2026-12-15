@@ -22,11 +22,15 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
   // current attempt cycle; reset after the graded attempt is saved.
   const peekedRef = useRef(false);
 
-  // ── Phase 6: Recite & Reveal ──────────────────────────────────────────────
-  // While recording in reveal mode, every ~4s the audio captured SO FAR is
-  // sent to the same grading endpoint; the returned transcript advances a
-  // reveal pointer (utils/revealMatch) and the parent un-blurs those words.
-  // Reveal is best-effort only: it never blocks or loses the recording.
+  // ── Phase 6: Recite & Reveal (sped up Phase 14) ───────────────────────────
+  // While recording in reveal mode, the audio captured SO FAR is sent to the
+  // same grading endpoint; the returned transcript advances a reveal pointer
+  // (utils/revealMatch) and the parent un-blurs those words. First check at
+  // 1.5s, then each next check starts 0.4s after the previous one finishes
+  // (self-scheduling, never stacked) — measured 2026-12-15, the CPU Whisper
+  // engine itself takes ~9–20s per check, so the old fixed 4s interval only
+  // added idle waiting between checks. Reveal is best-effort only: it never
+  // blocks or loses the recording, and the final score is unchanged.
   const [revealedCount, setRevealedCount] = useState(0);
   const [revealFailed, setRevealFailed] = useState(false);
   const modeRef = useRef('normal'); // 'normal' | 'hide' | 'reveal'
@@ -62,11 +66,24 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
     }
   };
 
+  const revealActiveRef = useRef(false);
   const stopRevealTimer = () => {
+    revealActiveRef.current = false;
     if (revealTimerRef.current) {
-      clearInterval(revealTimerRef.current);
+      clearTimeout(revealTimerRef.current);
       revealTimerRef.current = null;
     }
+  };
+
+  // Self-scheduling reveal loop: check → wait 0.4s → check again, so a slow
+  // engine never causes stacked requests and a fast one is never left idle
+  // waiting for a fixed interval tick.
+  const scheduleRevealCheck = (delayMs) => {
+    if (!revealActiveRef.current) return;
+    revealTimerRef.current = setTimeout(async () => {
+      await runRevealCheck();
+      scheduleRevealCheck(400);
+    }, delayMs);
   };
 
   // One live-reveal check: POST the prefix audio to the normal practice
@@ -97,6 +114,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
       const response = await fetch(`${API_BASE}/api/quran/practice`, {
         method: 'POST',
         body: formData,
+        signal: AbortSignal.timeout(30000),
       });
       const data = await response.json();
       if (!response.ok || data.aiEngineDown) return; // engine busy/offline — skip tick
@@ -448,16 +466,17 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
           revealWorkedRef.current = false;
         }
 
-        // Timeslice (1s) so audio chunks accumulate during recording —
+        // Timeslice (0.5s) so audio chunks accumulate during recording —
         // the reveal checks build their prefix audio from these chunks.
         // The final graded blob is the same chunks joined, unchanged.
-        mediaRecorder.start(1000);
+        mediaRecorder.start(500);
         setIsRecording(true);
         setAttemptCount(prev => prev + 1);
 
         if (modeRef.current === 'reveal') {
           stopRevealTimer();
-          revealTimerRef.current = setInterval(runRevealCheck, 4000);
+          revealActiveRef.current = true;
+          scheduleRevealCheck(1500); // first reveal check after 1.5s of audio
         }
       } catch (err) {
         console.error("Mic access denied or error:", err);

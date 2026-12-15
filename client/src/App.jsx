@@ -9,6 +9,8 @@ import { App as CapacitorApp } from "@capacitor/app";
 
 import ProtectedRoute from "./components/Auth/ProtectedRoute";
 import ErrorBoundary from "./components/ErrorBoundary";
+import UsageGuard from "./components/UsageGuard";
+import ParentGate from "./components/ParentGate";
 import { AuthProvider } from "./context/AuthContext";
 import useAuth from "./hooks/useAuth";
 
@@ -30,12 +32,14 @@ const Quran = lazy(() => import("./pages/Quran"));
 const SurahDetails = lazy(() => import("./pages/SurahDetails"));
 const Vocab = lazy(() => import("./pages/Vocab"));
 const RecitationHistory = lazy(() => import("./pages/RecitationHistory"));
+const MistakeNotebook = lazy(() => import("./pages/MistakeNotebook"));
 const Leaderboard = lazy(() => import("./pages/Leaderboard"));
 const Prayers = lazy(() => import("./pages/Prayers"));
 const TajweedPractice = lazy(() => import("./pages/TajweedPractice"));
 const HifzTracker = lazy(() => import("./pages/HifzTracker"));
 const NooraniQaida = lazy(() => import("./pages/NooraniQaida"));
 const Parent = lazy(() => import("./pages/Parent"));
+const Bedtime = lazy(() => import("./pages/Bedtime"));
 const CompleteProfileForm = lazy(() => import("./components/Auth/CompleteProfileForm"));
 
 // Admin
@@ -113,6 +117,7 @@ function AppContent() {
             <Route path="/quran/:id" element={<ProtectedRoute><SurahDetails /></ProtectedRoute>} />
             <Route path="/vocab" element={<ProtectedRoute><Vocab /></ProtectedRoute>} />
             <Route path="/recitation-history" element={<ProtectedRoute><RecitationHistory /></ProtectedRoute>} />
+            <Route path="/mistake-notebook" element={<ProtectedRoute><MistakeNotebook /></ProtectedRoute>} />
             <Route path="/leaderboard" element={<ProtectedRoute><Leaderboard /></ProtectedRoute>} />
             <Route path="/prayers" element={<ProtectedRoute><Prayers /></ProtectedRoute>} />
             <Route path="/tajweed-practice" element={<ProtectedRoute><TajweedPractice /></ProtectedRoute>} />
@@ -120,7 +125,7 @@ function AppContent() {
             <Route path="/qaida" element={<ProtectedRoute><NooraniQaida /></ProtectedRoute>} />
 
             {/* Parent Dashboard */}
-            <Route path="/parent" element={<ProtectedRoute><Parent /></ProtectedRoute>} />
+            <Route path="/parent" element={<ProtectedRoute><ParentGate><Parent /></ParentGate></ProtectedRoute>} />
 
             {/* Authentication */}
             <Route path="/login" element={<Login />} />
@@ -150,6 +155,7 @@ function AppContent() {
 
             {/* Settings */}
             <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
+            <Route path="/bedtime" element={<ProtectedRoute><Bedtime /></ProtectedRoute>} />
           </Routes>
         </Suspense>
 
@@ -209,6 +215,7 @@ function App() {
         <ScrollToTop />
         <BackButtonHandler />
         <ErrorBoundary><AppContent /></ErrorBoundary>
+        <UsageGuard />
       </BrowserRouter>
     </AuthProvider>
   );

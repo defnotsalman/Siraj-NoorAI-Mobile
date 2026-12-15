@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import API_BASE from '../services/api';
+import { fetchJsonCached } from '../services/offlineCache';
 import StoryCard from "../components/StoryCard";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
@@ -14,12 +15,8 @@ function Stories() {
   const [selected, setSelected] = useState("All");
 
   useEffect(() => {
-    fetch(`${API_BASE}/api/stories`)
-      .then(res => {
-        if (!res.ok) throw new Error("Failed to fetch stories");
-        return res.json();
-      })
-      .then(data => {
+    fetchJsonCached(`${API_BASE}/api/stories`)
+      .then(({ data }) => {
         setStories(data);
         setLoading(false);
       })

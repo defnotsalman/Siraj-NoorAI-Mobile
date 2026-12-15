@@ -56,5 +56,20 @@ check('repeated word unlocks when actually recited', rs.pointer, 3);
 check('empty transcript advances nothing', advanceReveal(basmalah, [], { pointer: 0, transcriptCursor: 0 }).pointer, 0);
 check('empty target is a no-op', advanceReveal([], splitWords('بسم'), { pointer: 0, transcriptCursor: 0 }).pointer, 0);
 
+// Phase 14 fast checks: frequent partial transcripts (1.5s first check,
+// then back-to-back) must stay monotonic — words never un-reveal even when
+// a later transcript is shorter, garbled, or repeats earlier words.
+let fs = { pointer: 0, transcriptCursor: 0 };
+const partials = ['بسم', 'بسم الله', 'بسم', 'بسم الله الرحمن الرحيم', 'الله الرحمن', 'بسم الله الرحمن الرحيم'];
+let lastPointer = 0;
+let monotonic = true;
+for (const t of partials) {
+  fs = advanceReveal(basmalah, splitWords(t), fs);
+  if (fs.pointer < lastPointer) monotonic = false;
+  lastPointer = fs.pointer;
+}
+check('fast partial transcripts never un-reveal', monotonic, true);
+check('fast partials end fully revealed', fs.pointer, 4);
+
 console.log(failures === 0 ? '\nALL PASS' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);

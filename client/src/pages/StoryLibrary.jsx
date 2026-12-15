@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import API_BASE from '../services/api';
+import { fetchJsonCached } from '../services/offlineCache';
 import { Link } from "react-router-dom";
 import StoryCard from "../components/StoryCard";
 import { Sparkles, ArrowRight, Loader2 } from "lucide-react";
@@ -10,9 +11,8 @@ function StoryLibrary() {
 
   useEffect(() => {
     // Fetch stories from API for the featured section
-    fetch(`${API_BASE}/api/stories`)
-      .then(res => res.json())
-      .then(data => {
+    fetchJsonCached(`${API_BASE}/api/stories`)
+      .then(({ data }) => {
         const sortedData = [...data].sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' }));
         const featured = [];
         const usedHues = new Set();

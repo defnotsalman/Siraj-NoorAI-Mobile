@@ -4,6 +4,7 @@ import { AuthContext } from '../context/AuthContext';
 import { updateUserProfile } from '../services/profile';
 import MouthDiagram from '../components/qaida/MouthDiagram';
 import { playQaidaAudio } from '../services/qaidaAudio';
+import { getQaidaAutoplay } from '../services/trustPack';
 import {
   HARAKAT,
   MAKHRAJ_GROUPS,
@@ -87,7 +88,9 @@ export default function NooraniQaida() {
 
   const openLetter = (letterObj) => {
     setSelected(letterObj);
-    speakArabic(letterObj.letter);
+    // Parent trust-pack toggle: letter sound autoplay can be turned off in
+    // Settings; the Sunno button in the popup always plays on tap.
+    if (getQaidaAutoplay()) speakArabic(letterObj.letter);
   };
 
   const stepLetter = (dir) => {

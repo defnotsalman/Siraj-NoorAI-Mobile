@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, Fragment } from 'react';
 import API_BASE from '../services/api';
+import { fetchJsonCached } from '../services/offlineCache';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { ArrowLeft, Loader2, Info, DownloadCloud, CheckCircle2, Star, Bookmark } from 'lucide-react';
 import useAuth from '../hooks/useAuth';
@@ -219,9 +220,8 @@ export default function SurahDetails() {
   };
 
   useEffect(() => {
-    fetch(`${API_BASE}/api/quran/surah/${id}`)
-      .then(res => res.json())
-      .then(data => {
+    fetchJsonCached(`${API_BASE}/api/quran/surah/${id}`)
+      .then(({ data }) => {
         setSurah(data);
         setLoading(false);
       })

@@ -1,4 +1,5 @@
 import API_BASE from './api';
+import { fetchJsonCached } from './offlineCache';
 const API_URL = `${API_BASE}/api/quiz`;
 
 /**
@@ -7,11 +8,10 @@ const API_URL = `${API_BASE}/api/quiz`;
  * @returns {Promise<Object>} The quiz data containing questions and options (without answers)
  */
 export const getQuiz = async (storyId, lang = 'ur') => {
-  const response = await fetch(`${API_URL}/${storyId}?lang=${lang}`);
-  if (!response.ok) {
-    throw new Error('Failed to fetch quiz');
-  }
-  return response.json();
+  // Network-first with offline-pack cache fallback (Phase 14). Submitting
+  // answers still needs the server for grading.
+  const { data } = await fetchJsonCached(`${API_URL}/${storyId}?lang=${lang}`);
+  return data;
 };
 
 /**

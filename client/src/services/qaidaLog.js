@@ -1,4 +1,5 @@
 import { safeParseObject } from '../utils/safeStorage.js';
+import { dateKey } from './prayerLog.js';
 // ─────────────────────────────────────────────────────────────────────────────
 // qaidaLog.js — Noorani Qaida progress, localStorage-only like prayerLog /
 // hifzLog. Shape:
@@ -62,14 +63,14 @@ function saveQaidaLog(log) {
 }
 
 export function markLetterLearned(letter) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = dateKey(); // local day, same as Namaz/mission
   const { log, xp } = applyLetterLearned(getQaidaLog(), letter, today);
   saveQaidaLog(log);
   return xp;
 }
 
 export function markLessonDone(lessonId) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = dateKey(); // local day, same as Namaz/mission
   const { log, xp } = applyLessonDone(getQaidaLog(), lessonId, today);
   saveQaidaLog(log);
   return xp;

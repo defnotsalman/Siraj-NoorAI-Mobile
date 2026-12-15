@@ -8,6 +8,7 @@ import { getPrayerLog, PRAYER_LOG_EVENT } from '../services/prayerLog';
 import { getHifzLog, HIFZ_LOG_EVENT } from '../services/hifzLog';
 import { getAyahBookmarks, AYAH_BOOKMARKS_EVENT } from '../services/ayahBookmarks';
 import { summarizeLocalProgress } from '../utils/parentLocalProgress';
+import WeeklyReportCard from '../components/WeeklyReportCard';
 
 /** Read this device's local logs and summarize them (Phase 12). */
 function readLocalProgress() {
@@ -121,6 +122,8 @@ export default function Parent() {
           <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Learning streak</p>
         </div>
       </div>
+
+      <WeeklyReportCard childName={childName} xp={profile?.xp ?? 0} streak={profile?.streak ?? 0} />
 
       {/* Same-device progress: Namaz, Hifz aur bookmarks is phone par save
           hote hain (localStorage) — Supabase migration ke baghair bhi yahan

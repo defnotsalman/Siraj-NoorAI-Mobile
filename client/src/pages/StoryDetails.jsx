@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import API_BASE from '../services/api';
+import { fetchJsonCached } from '../services/offlineCache';
 import { useParams, useNavigate } from "react-router-dom";
 import AIChat from "../components/AI/AIChat";
 import ProgressBar from "../components/ProgressBar";
@@ -188,12 +189,8 @@ function StoryDetails() {
   };
 
   useEffect(() => {
-    fetch(`${API_BASE}/api/stories/${id}`)
-      .then(res => {
-        if (!res.ok) throw new Error("Not found");
-        return res.json();
-      })
-      .then(data => {
+    fetchJsonCached(`${API_BASE}/api/stories/${id}`)
+      .then(({ data }) => {
         setStory(data);
         setLoading(false);
         
