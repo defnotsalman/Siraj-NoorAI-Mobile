@@ -227,8 +227,8 @@
   }
  ],
  "syntheticRemaining": {
-  "count": 144,
-  "detail": "311 forms mein se 143 (madd/sukoon/shadda + hamzah forms) + Aameen example; koi licensed asal qari set nahi mila"
+  "count": 133,
+  "detail": "311 forms mein se 132 synthetic + Aameen example"
  },
  "attribution": "Example-word audio: Quran.com word-by-word recitation (audio.qurancdn.com), embedded for offline use.",
  "letterNamesRealHuman": [
@@ -1814,6 +1814,10 @@
     "license": "CC0",
     "file": "forms/29-zer.mp3"
    }
-  ]
+  ],
+  "quranComExactForms": {
+   "count": 11,
+   "detail": "madd/sukoon exact Quran words: laa maa dhaa fee lee bee dhee dhuu am aw an (Quran.com wbw)"
+  }
  }
 }
