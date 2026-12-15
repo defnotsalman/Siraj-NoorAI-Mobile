@@ -86,6 +86,26 @@ const version = versionSrc.match(/BUNDLE_VERSION\s*=\s*'([^']+)'/)?.[1];
 if (!version) { console.error('BUNDLE_VERSION not found in src/version.js'); process.exit(1); }
 const publishVersion = test ? `${version}-test` : version;
 
+// Android versionName lag check: the APK version shown on the phone comes
+// from android/app/build.gradle, NOT from BUNDLE_VERSION. It sat at 1.2.0
+// through bundle 1.2.9 because nothing bumped it. Warn loudly on mismatch
+// (OTA still publishes; the fix lands with his next APK rebuild).
+{
+  const gradlePath = path.join(clientDir, 'android/app/build.gradle');
+  const gradle = fs.existsSync(gradlePath) ? fs.readFileSync(gradlePath, 'utf8') : '';
+  const androidName = gradle.match(/versionName\s+"([^"]+)"/)?.[1];
+  const androidCode = gradle.match(/versionCode\s+(\d+)/)?.[1];
+  const [maj, min, pat] = version.split('.').map(Number);
+  const expectedCode = String(maj * 100 + min * 10 + pat);
+  if (androidName !== version || androidCode !== expectedCode) {
+    console.warn(`\nWARNING: Android versionName "${androidName}" (code ${androidCode}) lags bundle ${version} (expected code ${expectedCode}).`);
+    console.warn('Bump versionName/versionCode in android/app/build.gradle before his next APK rebuild,');
+    console.warn('or the installed APK will keep showing the old version on the phone.\n');
+  } else {
+    console.log(`Android version OK: versionName ${androidName}, versionCode ${androidCode}`);
+  }
+}
+
 console.log(`Building bundle ${publishVersion} with API base ${API_BASE} ...`);
 execSync('npm run build', {
   cwd: clientDir,
