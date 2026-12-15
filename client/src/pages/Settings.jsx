@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock3, LockKeyhole, MoonStar, Settings as SettingsIcon, Volume2 } from 'lucide-react';
+import { ArrowRight, Clock3, LockKeyhole, MoonStar, RefreshCw, Settings as SettingsIcon, Volume2 } from 'lucide-react';
+import { BUNDLE_VERSION } from '../version';
+import { checkForOtaUpdate, getOtaStatus } from '../services/otaUpdate';
 import ParentGate from '../components/ParentGate';
 import {
   getQaidaAutoplay,
@@ -25,6 +27,18 @@ function SettingsInner() {
   const [msg, setMsg] = useState('');
   const [limit, setLimit] = useState(getTimeLimitMin());
   const [autoplay, setAutoplay] = useState(getQaidaAutoplay());
+  const [ota, setOta] = useState(getOtaStatus());
+  const [checking, setChecking] = useState(false);
+
+  const checkUpdate = async () => {
+    setChecking(true);
+    try {
+      const result = await checkForOtaUpdate();
+      setOta(result || getOtaStatus());
+    } finally {
+      setChecking(false);
+    }
+  };
 
   const savePin = async () => {
     setMsg('');
@@ -150,6 +164,26 @@ function SettingsInner() {
           className="inline-flex items-center gap-2 min-h-[48px] px-6 py-2.5 rounded-full bg-gradient-to-r from-palm-600 to-palm-500 text-white font-bold text-sm shadow-palm-glow btn-press">
           Bedtime mode kholo <ArrowRight size={16} />
         </Link>
+      </section>
+
+      <section className={sectionCls}>
+        {goldBar}
+        <h2 className={headCls}><RefreshCw size={18} className="text-gold-600 dark:text-gold-400" /> App update</h2>
+        <p className={subCls}>
+          Mojooda version: <strong>{BUNDLE_VERSION}</strong>
+          {ota?.runningBundle ? <> · chal raha bundle: <strong>{ota.runningBundle}</strong></> : null}
+          {ota?.offered ? <> · server par: <strong>{ota.offered}</strong></> : null}
+        </p>
+        {ota?.detail && (
+          <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
+            Aakhri check{ota.at ? ` (${new Date(ota.at).toLocaleString()})` : ''}: {ota.detail}
+            {ota.result === 'error' ? ' — ye error Gambler ko bata dein.' : ''}
+          </p>
+        )}
+        <button type="button" onClick={checkUpdate} disabled={checking}
+          className="inline-flex items-center gap-2 min-h-[48px] px-6 py-2.5 rounded-full bg-gradient-to-r from-palm-600 to-palm-500 text-white font-bold text-sm shadow-palm-glow btn-press disabled:opacity-60">
+          <RefreshCw size={16} /> {checking ? 'Check ho raha hai…' : 'Abhi update check karo'}
+        </button>
       </section>
     </div>
   );

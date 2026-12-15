@@ -69,6 +69,11 @@ if (!window.Capacitor) {
     .catch(() => { /* PWA unavailable in this context — non-fatal */ });
 }
 
+// OTA first, before render: notifyAppReady() must land well inside
+// appReadyTimeout or the plugin rolls the new bundle back. Marking the
+// bundle good cannot wait for the full React tree to mount.
+initOtaUpdates();
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <ThemeProvider>
@@ -76,7 +81,3 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     </ThemeProvider>
   </React.StrictMode>
 );
-
-// OTA: mark bundle good + background-check for a newer bundle (native only,
-// silent on failure, applies next launch — see services/otaUpdate.js).
-initOtaUpdates();
