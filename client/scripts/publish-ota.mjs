@@ -96,7 +96,7 @@ const publishVersion = test ? `${version}-test` : version;
   const androidName = gradle.match(/versionName\s+"([^"]+)"/)?.[1];
   const androidCode = gradle.match(/versionCode\s+(\d+)/)?.[1];
   const [maj, min, pat] = version.split('.').map(Number);
-  const expectedCode = String(maj * 100 + min * 10 + pat);
+  const expectedCode = String(maj * 1000 + min * 100 + pat);
   if (androidName !== version || androidCode !== expectedCode) {
     console.warn(`\nWARNING: Android versionName "${androidName}" (code ${androidCode}) lags bundle ${version} (expected code ${expectedCode}).`);
     console.warn('Bump versionName/versionCode in android/app/build.gradle before his next APK rebuild,');
