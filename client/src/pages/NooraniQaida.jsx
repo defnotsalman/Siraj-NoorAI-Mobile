@@ -150,6 +150,10 @@ export default function NooraniQaida() {
         )}
       </header>
 
+      <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
+        Misaal alfaaz ki awaaz asal qari ki tilawat hai — Quran.com word-by-word audio se.
+      </p>
+
       {/* Lesson tabs */}
       <nav aria-label="Qaida sabq" className="flex gap-2 overflow-x-auto pb-2 mb-4 -mx-4 px-4">
         {QAIDA_LESSONS.map((l) => (

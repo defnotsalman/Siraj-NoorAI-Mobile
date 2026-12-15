@@ -1,0 +1,236 @@
+{
+ "totalClips": 134,
+ "quranComExamples": [
+  {
+   "index": 2,
+   "file": "example-02.mp3",
+   "example": "بَاب",
+   "verseKey": "15:44",
+   "quranWord": "بَابٍ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/015_044_005.mp3"
+  },
+  {
+   "index": 3,
+   "file": "example-03.mp3",
+   "example": "تِين",
+   "verseKey": "95:1",
+   "quranWord": "وَٱلتِّينِ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/095_001_001.mp3"
+  },
+  {
+   "index": 4,
+   "file": "example-04.mp3",
+   "example": "ثَمَر",
+   "verseKey": "18:34",
+   "quranWord": "ثَمَرٌ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/018_034_003.mp3"
+  },
+  {
+   "index": 5,
+   "file": "example-05.mp3",
+   "example": "جَنَّة",
+   "verseKey": "88:10",
+   "quranWord": "جَنَّةٍ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/088_010_002.mp3"
+  },
+  {
+   "index": 6,
+   "file": "example-06.mp3",
+   "example": "حَمْد",
+   "verseKey": "1:2",
+   "quranWord": "ٱلْحَمْدُ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/001_002_001.mp3"
+  },
+  {
+   "index": 7,
+   "file": "example-07.mp3",
+   "example": "خَيْر",
+   "verseKey": "23:72",
+   "quranWord": "خَيْرٌ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/023_072_006.mp3"
+  },
+  {
+   "index": 8,
+   "file": "example-08.mp3",
+   "example": "دِين",
+   "verseKey": "110:2",
+   "quranWord": "دِينِ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/110_002_005.mp3"
+  },
+  {
+   "index": 9,
+   "file": "example-09.mp3",
+   "example": "ذِكْر",
+   "verseKey": "15:9",
+   "quranWord": "ٱلذِّكْرَ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/015_009_004.mp3"
+  },
+  {
+   "index": 10,
+   "file": "example-10.mp3",
+   "example": "رَحْمَة",
+   "verseKey": "18:10",
+   "quranWord": "رَحْمَةً",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/018_010_011.mp3"
+  },
+  {
+   "index": 11,
+   "file": "example-11.mp3",
+   "example": "زَيْتُون",
+   "verseKey": "95:1",
+   "quranWord": "وَٱلزَّيْتُونِ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/095_001_002.mp3"
+  },
+  {
+   "index": 12,
+   "file": "example-12.mp3",
+   "example": "سَلَام",
+   "verseKey": "36:58",
+   "quranWord": "سَلَامٌ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/036_058_001.mp3"
+  },
+  {
+   "index": 13,
+   "file": "example-13.mp3",
+   "example": "شَمْس",
+   "verseKey": "91:1",
+   "quranWord": "وَٱلشَّمْسِ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/091_001_001.mp3"
+  },
+  {
+   "index": 14,
+   "file": "example-14.mp3",
+   "example": "صَلَاة",
+   "verseKey": "2:43",
+   "quranWord": "ٱلصَّلَوٰةَ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/002_043_002.mp3"
+  },
+  {
+   "index": 15,
+   "file": "example-15.mp3",
+   "example": "ضِيَاء",
+   "verseKey": "10:5",
+   "quranWord": "ضِيَاءً",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/010_005_005.mp3"
+  },
+  {
+   "index": 16,
+   "file": "example-16.mp3",
+   "example": "طَيِّب",
+   "verseKey": "35:10",
+   "quranWord": "ٱلطَّيِّبُ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/035_010_012.mp3"
+  },
+  {
+   "index": 17,
+   "file": "example-17.mp3",
+   "example": "ظِلّ",
+   "verseKey": "56:30",
+   "quranWord": "وَظِلٍّ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/056_030_001.mp3"
+  },
+  {
+   "index": 18,
+   "file": "example-18.mp3",
+   "example": "عِلْم",
+   "verseKey": "2:32",
+   "quranWord": "عِلْمَ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/002_032_004.mp3"
+  },
+  {
+   "index": 19,
+   "file": "example-19.mp3",
+   "example": "غَيْب",
+   "verseKey": "49:18",
+   "quranWord": "غَيْبَ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/049_018_004.mp3"
+  },
+  {
+   "index": 20,
+   "file": "example-20.mp3",
+   "example": "فَجْر",
+   "verseKey": "89:1",
+   "quranWord": "وَٱلْفَجْرِ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/089_001_001.mp3"
+  },
+  {
+   "index": 21,
+   "file": "example-21.mp3",
+   "example": "قَمَر",
+   "verseKey": "54:1",
+   "quranWord": "ٱلْقَمَرُ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/054_001_004.mp3"
+  },
+  {
+   "index": 22,
+   "file": "example-22.mp3",
+   "example": "كِتَاب",
+   "verseKey": "18:27",
+   "quranWord": "كِتَابِ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/018_027_006.mp3"
+  },
+  {
+   "index": 23,
+   "file": "example-23.mp3",
+   "example": "لَيْل",
+   "verseKey": "92:1",
+   "quranWord": "وَٱلَّيْلِ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/092_001_001.mp3"
+  },
+  {
+   "index": 24,
+   "file": "example-24.mp3",
+   "example": "مَاء",
+   "verseKey": "86:6",
+   "quranWord": "مَاءٍ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/086_006_003.mp3"
+  },
+  {
+   "index": 25,
+   "file": "example-25.mp3",
+   "example": "نُور",
+   "verseKey": "24:35",
+   "quranWord": "نُورُ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/024_035_003.mp3"
+  },
+  {
+   "index": 26,
+   "file": "example-26.mp3",
+   "example": "وَرْد",
+   "verseKey": "55:37",
+   "quranWord": "وَرْدَةً",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/055_037_005.mp3"
+  },
+  {
+   "index": 27,
+   "file": "example-27.mp3",
+   "example": "هُدَى",
+   "verseKey": "34:24",
+   "quranWord": "هُدًى",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/034_024_016.mp3"
+  },
+  {
+   "index": 28,
+   "file": "example-28.mp3",
+   "example": "أَمَل",
+   "verseKey": "18:46",
+   "quranWord": "أَمَلًا",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/018_046_013.mp3"
+  },
+  {
+   "index": 29,
+   "file": "example-29.mp3",
+   "example": "يَد",
+   "verseKey": "48:10",
+   "quranWord": "يَدُ",
+   "sourceUrl": "https://audio.qurancdn.com/wbw/048_010_007.mp3"
+  }
+ ],
+ "syntheticRemaining": {
+  "letterNames": 29,
+  "exampleAameen": 1,
+  "forms": 76,
+  "note": "Quran.com has no isolated Qaida letter-name/harakat clips; no clearly-licensed real qari Qaida set found (Wikimedia PD alphabet is Egyptian dialect, Internet Archive items lack clear licenses). These clips remain the previous synthetic voice until licensed qari recordings are obtained."
+ },
+ "attribution": "Example-word audio: Quran.com word-by-word recitation (audio.qurancdn.com), embedded for offline use."
+}
