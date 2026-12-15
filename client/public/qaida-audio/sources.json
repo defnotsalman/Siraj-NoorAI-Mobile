@@ -227,10 +227,1593 @@
   }
  ],
  "syntheticRemaining": {
-  "letterNames": 29,
-  "exampleAameen": 1,
-  "forms": 76,
-  "note": "Quran.com has no isolated Qaida letter-name/harakat clips; no clearly-licensed real qari Qaida set found (Wikimedia PD alphabet is Egyptian dialect, Internet Archive items lack clear licenses). These clips remain the previous synthetic voice until licensed qari recordings are obtained."
+  "count": 144,
+  "detail": "311 forms mein se 143 (madd/sukoon/shadda + hamzah forms) + Aameen example; koi licensed asal qari set nahi mila"
  },
- "attribution": "Example-word audio: Quran.com word-by-word recitation (audio.qurancdn.com), embedded for offline use."
+ "attribution": "Example-word audio: Quran.com word-by-word recitation (audio.qurancdn.com), embedded for offline use.",
+ "letterNamesRealHuman": [
+  {
+   "index": 1,
+   "letter": "ا",
+   "name": "Alif",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ا.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-01.mp3"
+  },
+  {
+   "index": 2,
+   "letter": "ب",
+   "name": "Baa",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-Zinou2go-ب.wav by Zinou2go (Lingua Libre)",
+   "license": "CC BY-SA 3",
+   "file": "letter-02.mp3"
+  },
+  {
+   "index": 3,
+   "letter": "ت",
+   "name": "Taa",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ت.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-03.mp3"
+  },
+  {
+   "index": 4,
+   "letter": "ث",
+   "name": "Thaa",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ث.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-04.mp3"
+  },
+  {
+   "index": 5,
+   "letter": "ج",
+   "name": "Jeem",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ج.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-05.mp3"
+  },
+  {
+   "index": 6,
+   "letter": "ح",
+   "name": "Haa",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ح.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-06.mp3"
+  },
+  {
+   "index": 7,
+   "letter": "خ",
+   "name": "Khaa",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-خ.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-07.mp3"
+  },
+  {
+   "index": 8,
+   "letter": "د",
+   "name": "Daal",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-Zinou2go-د.wav by Zinou2go (Lingua Libre)",
+   "license": "CC BY-SA 3",
+   "file": "letter-08.mp3"
+  },
+  {
+   "index": 9,
+   "letter": "ذ",
+   "name": "Zaal",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ذ.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-09.mp3"
+  },
+  {
+   "index": 10,
+   "letter": "ر",
+   "name": "Raa",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ر.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-10.mp3"
+  },
+  {
+   "index": 11,
+   "letter": "ز",
+   "name": "Zaa",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-Rashed Aljahdali-ز.wav by Rashed Aljahdali",
+   "license": "CC BY 4",
+   "file": "letter-11.mp3"
+  },
+  {
+   "index": 12,
+   "letter": "س",
+   "name": "Seen",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-س.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-12.mp3"
+  },
+  {
+   "index": 13,
+   "letter": "ش",
+   "name": "Sheen",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ش.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-13.mp3"
+  },
+  {
+   "index": 14,
+   "letter": "ص",
+   "name": "Saad",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ص.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-14.mp3"
+  },
+  {
+   "index": 15,
+   "letter": "ض",
+   "name": "Daad",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ض.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-15.mp3"
+  },
+  {
+   "index": 16,
+   "letter": "ط",
+   "name": "Taa bhaari",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ط.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-16.mp3"
+  },
+  {
+   "index": 17,
+   "letter": "ظ",
+   "name": "Zaa bhaari",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-Rashed Aljahdali-ظ.wav by Rashed Aljahdali",
+   "license": "CC BY 4",
+   "file": "letter-17.mp3"
+  },
+  {
+   "index": 18,
+   "letter": "ع",
+   "name": "Ain",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ع.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-18.mp3"
+  },
+  {
+   "index": 19,
+   "letter": "غ",
+   "name": "Ghain",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-غ.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-19.mp3"
+  },
+  {
+   "index": 20,
+   "letter": "ف",
+   "name": "Faa",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ف.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-20.mp3"
+  },
+  {
+   "index": 21,
+   "letter": "ق",
+   "name": "Qaaf",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ق.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-21.mp3"
+  },
+  {
+   "index": 22,
+   "letter": "ك",
+   "name": "Kaaf",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ك.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-22.mp3"
+  },
+  {
+   "index": 23,
+   "letter": "ل",
+   "name": "Laam",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ل.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-23.mp3"
+  },
+  {
+   "index": 24,
+   "letter": "م",
+   "name": "Meem",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-م.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-24.mp3"
+  },
+  {
+   "index": 25,
+   "letter": "ن",
+   "name": "Noon",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ن.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-25.mp3"
+  },
+  {
+   "index": 26,
+   "letter": "و",
+   "name": "Waaw",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-Zinou2go-و.wav by Zinou2go (Lingua Libre)",
+   "license": "CC BY-SA 3",
+   "file": "letter-26.mp3"
+  },
+  {
+   "index": 27,
+   "letter": "ه",
+   "name": "Haa halki",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ه.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-27.mp3"
+  },
+  {
+   "index": 28,
+   "letter": "ء",
+   "name": "Hamzah",
+   "source": "elsanussi-s-mneina self-recorded (GitHub)",
+   "license": "MIT",
+   "file": "letter-28.mp3"
+  },
+  {
+   "index": 29,
+   "letter": "ي",
+   "name": "Yaa",
+   "source": "Wikimedia Commons LL-Q13955 (ara)-AlNatiq-ي.wav by AlNatiq",
+   "license": "CC0",
+   "file": "letter-29.mp3"
+  }
+ ],
+ "formsRealHuman": {
+  "count": 168,
+  "source": "Telkom University Marked Hijaiyah Letters Pronunciation Dataset (doi:10.34820/FK2/XACWLX), speaker 6, zabar/zer/pesh + tanween for 28 letters",
+  "license": "CC0",
+  "clips": [
+   {
+    "index": 1,
+    "letter": "ا",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 1_un_6_1.wav",
+    "license": "CC0",
+    "file": "forms/01-do-pesh.mp3"
+   },
+   {
+    "index": 1,
+    "letter": "ا",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 1_an_6_1.wav",
+    "license": "CC0",
+    "file": "forms/01-do-zabar.mp3"
+   },
+   {
+    "index": 1,
+    "letter": "ا",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 1_in_6_1.wav",
+    "license": "CC0",
+    "file": "forms/01-do-zer.mp3"
+   },
+   {
+    "index": 1,
+    "letter": "ا",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 1_u_6_1.wav",
+    "license": "CC0",
+    "file": "forms/01-pesh.mp3"
+   },
+   {
+    "index": 1,
+    "letter": "ا",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 1_a_6_1.wav",
+    "license": "CC0",
+    "file": "forms/01-zabar.mp3"
+   },
+   {
+    "index": 1,
+    "letter": "ا",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 1_i_6_1.wav",
+    "license": "CC0",
+    "file": "forms/01-zer.mp3"
+   },
+   {
+    "index": 2,
+    "letter": "ب",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 2_bun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/02-do-pesh.mp3"
+   },
+   {
+    "index": 2,
+    "letter": "ب",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 2_ban_6_1.wav",
+    "license": "CC0",
+    "file": "forms/02-do-zabar.mp3"
+   },
+   {
+    "index": 2,
+    "letter": "ب",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 2_bin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/02-do-zer.mp3"
+   },
+   {
+    "index": 2,
+    "letter": "ب",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 2_bu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/02-pesh.mp3"
+   },
+   {
+    "index": 2,
+    "letter": "ب",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 2_ba_6_1.wav",
+    "license": "CC0",
+    "file": "forms/02-zabar.mp3"
+   },
+   {
+    "index": 2,
+    "letter": "ب",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 2_bi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/02-zer.mp3"
+   },
+   {
+    "index": 3,
+    "letter": "ت",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 3_tun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/03-do-pesh.mp3"
+   },
+   {
+    "index": 3,
+    "letter": "ت",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 3_tan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/03-do-zabar.mp3"
+   },
+   {
+    "index": 3,
+    "letter": "ت",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 3_tin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/03-do-zer.mp3"
+   },
+   {
+    "index": 3,
+    "letter": "ت",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 3_tu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/03-pesh.mp3"
+   },
+   {
+    "index": 3,
+    "letter": "ت",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 3_ta_6_1.wav",
+    "license": "CC0",
+    "file": "forms/03-zabar.mp3"
+   },
+   {
+    "index": 3,
+    "letter": "ت",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 3_ti_6_1.wav",
+    "license": "CC0",
+    "file": "forms/03-zer.mp3"
+   },
+   {
+    "index": 4,
+    "letter": "ث",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 4_tsun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/04-do-pesh.mp3"
+   },
+   {
+    "index": 4,
+    "letter": "ث",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 4_tsan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/04-do-zabar.mp3"
+   },
+   {
+    "index": 4,
+    "letter": "ث",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 4_tsin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/04-do-zer.mp3"
+   },
+   {
+    "index": 4,
+    "letter": "ث",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 4_tsu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/04-pesh.mp3"
+   },
+   {
+    "index": 4,
+    "letter": "ث",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 4_tsa_6_1.wav",
+    "license": "CC0",
+    "file": "forms/04-zabar.mp3"
+   },
+   {
+    "index": 4,
+    "letter": "ث",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 4_tsi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/04-zer.mp3"
+   },
+   {
+    "index": 5,
+    "letter": "ج",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 5_jun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/05-do-pesh.mp3"
+   },
+   {
+    "index": 5,
+    "letter": "ج",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 5_jan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/05-do-zabar.mp3"
+   },
+   {
+    "index": 5,
+    "letter": "ج",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 5_jin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/05-do-zer.mp3"
+   },
+   {
+    "index": 5,
+    "letter": "ج",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 5_ju_6_1.wav",
+    "license": "CC0",
+    "file": "forms/05-pesh.mp3"
+   },
+   {
+    "index": 5,
+    "letter": "ج",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 5_ja_6_1.wav",
+    "license": "CC0",
+    "file": "forms/05-zabar.mp3"
+   },
+   {
+    "index": 5,
+    "letter": "ج",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 5_ji_6_1.wav",
+    "license": "CC0",
+    "file": "forms/05-zer.mp3"
+   },
+   {
+    "index": 6,
+    "letter": "ح",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 6_hun'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/06-do-pesh.mp3"
+   },
+   {
+    "index": 6,
+    "letter": "ح",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 6_han'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/06-do-zabar.mp3"
+   },
+   {
+    "index": 6,
+    "letter": "ح",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 6_hin'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/06-do-zer.mp3"
+   },
+   {
+    "index": 6,
+    "letter": "ح",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 6_hu'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/06-pesh.mp3"
+   },
+   {
+    "index": 6,
+    "letter": "ح",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 6_ha'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/06-zabar.mp3"
+   },
+   {
+    "index": 6,
+    "letter": "ح",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 6_hi'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/06-zer.mp3"
+   },
+   {
+    "index": 7,
+    "letter": "خ",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 7_khun'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/07-do-pesh.mp3"
+   },
+   {
+    "index": 7,
+    "letter": "خ",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 7_khan'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/07-do-zabar.mp3"
+   },
+   {
+    "index": 7,
+    "letter": "خ",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 7_khin'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/07-do-zer.mp3"
+   },
+   {
+    "index": 7,
+    "letter": "خ",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 7_khu'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/07-pesh.mp3"
+   },
+   {
+    "index": 7,
+    "letter": "خ",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 7_kha'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/07-zabar.mp3"
+   },
+   {
+    "index": 7,
+    "letter": "خ",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 7_khi'_6_1.wav",
+    "license": "CC0",
+    "file": "forms/07-zer.mp3"
+   },
+   {
+    "index": 8,
+    "letter": "د",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 8_dun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/08-do-pesh.mp3"
+   },
+   {
+    "index": 8,
+    "letter": "د",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 8_dan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/08-do-zabar.mp3"
+   },
+   {
+    "index": 8,
+    "letter": "د",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 8_din_6_1.wav",
+    "license": "CC0",
+    "file": "forms/08-do-zer.mp3"
+   },
+   {
+    "index": 8,
+    "letter": "د",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 8_du_6_1.wav",
+    "license": "CC0",
+    "file": "forms/08-pesh.mp3"
+   },
+   {
+    "index": 8,
+    "letter": "د",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 8_da_6_1.wav",
+    "license": "CC0",
+    "file": "forms/08-zabar.mp3"
+   },
+   {
+    "index": 8,
+    "letter": "د",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 8_di_6_1.wav",
+    "license": "CC0",
+    "file": "forms/08-zer.mp3"
+   },
+   {
+    "index": 9,
+    "letter": "ذ",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 9_dzun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/09-do-pesh.mp3"
+   },
+   {
+    "index": 9,
+    "letter": "ذ",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 9_dzan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/09-do-zabar.mp3"
+   },
+   {
+    "index": 9,
+    "letter": "ذ",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 9_dzin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/09-do-zer.mp3"
+   },
+   {
+    "index": 9,
+    "letter": "ذ",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 9_dzu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/09-pesh.mp3"
+   },
+   {
+    "index": 9,
+    "letter": "ذ",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 9_dza_6_1.wav",
+    "license": "CC0",
+    "file": "forms/09-zabar.mp3"
+   },
+   {
+    "index": 9,
+    "letter": "ذ",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 9_dzi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/09-zer.mp3"
+   },
+   {
+    "index": 10,
+    "letter": "ر",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 10_run_6_1.wav",
+    "license": "CC0",
+    "file": "forms/10-do-pesh.mp3"
+   },
+   {
+    "index": 10,
+    "letter": "ر",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 10_ran_6_1.wav",
+    "license": "CC0",
+    "file": "forms/10-do-zabar.mp3"
+   },
+   {
+    "index": 10,
+    "letter": "ر",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 10_rin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/10-do-zer.mp3"
+   },
+   {
+    "index": 10,
+    "letter": "ر",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 10_ru_6_1.wav",
+    "license": "CC0",
+    "file": "forms/10-pesh.mp3"
+   },
+   {
+    "index": 10,
+    "letter": "ر",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 10_ra_6_1.wav",
+    "license": "CC0",
+    "file": "forms/10-zabar.mp3"
+   },
+   {
+    "index": 10,
+    "letter": "ر",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 10_ri_6_1.wav",
+    "license": "CC0",
+    "file": "forms/10-zer.mp3"
+   },
+   {
+    "index": 11,
+    "letter": "ز",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 11_zun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/11-do-pesh.mp3"
+   },
+   {
+    "index": 11,
+    "letter": "ز",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 11_zan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/11-do-zabar.mp3"
+   },
+   {
+    "index": 11,
+    "letter": "ز",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 11_zin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/11-do-zer.mp3"
+   },
+   {
+    "index": 11,
+    "letter": "ز",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 11_zu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/11-pesh.mp3"
+   },
+   {
+    "index": 11,
+    "letter": "ز",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 11_za_6_1.wav",
+    "license": "CC0",
+    "file": "forms/11-zabar.mp3"
+   },
+   {
+    "index": 11,
+    "letter": "ز",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 11_zi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/11-zer.mp3"
+   },
+   {
+    "index": 12,
+    "letter": "س",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 12_sun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/12-do-pesh.mp3"
+   },
+   {
+    "index": 12,
+    "letter": "س",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 12_san_6_1.wav",
+    "license": "CC0",
+    "file": "forms/12-do-zabar.mp3"
+   },
+   {
+    "index": 12,
+    "letter": "س",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 12_sin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/12-do-zer.mp3"
+   },
+   {
+    "index": 12,
+    "letter": "س",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 12_su_6_1.wav",
+    "license": "CC0",
+    "file": "forms/12-pesh.mp3"
+   },
+   {
+    "index": 12,
+    "letter": "س",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 12_sa_6_1.wav",
+    "license": "CC0",
+    "file": "forms/12-zabar.mp3"
+   },
+   {
+    "index": 12,
+    "letter": "س",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 12_si_6_1.wav",
+    "license": "CC0",
+    "file": "forms/12-zer.mp3"
+   },
+   {
+    "index": 13,
+    "letter": "ش",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 13_syun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/13-do-pesh.mp3"
+   },
+   {
+    "index": 13,
+    "letter": "ش",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 13_syan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/13-do-zabar.mp3"
+   },
+   {
+    "index": 13,
+    "letter": "ش",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 13_syin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/13-do-zer.mp3"
+   },
+   {
+    "index": 13,
+    "letter": "ش",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 13_syu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/13-pesh.mp3"
+   },
+   {
+    "index": 13,
+    "letter": "ش",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 13_sya_6_1.wav",
+    "license": "CC0",
+    "file": "forms/13-zabar.mp3"
+   },
+   {
+    "index": 13,
+    "letter": "ش",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 13_syi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/13-zer.mp3"
+   },
+   {
+    "index": 14,
+    "letter": "ص",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 14_shun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/14-do-pesh.mp3"
+   },
+   {
+    "index": 14,
+    "letter": "ص",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 14_shan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/14-do-zabar.mp3"
+   },
+   {
+    "index": 14,
+    "letter": "ص",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 14_shin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/14-do-zer.mp3"
+   },
+   {
+    "index": 14,
+    "letter": "ص",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 14_shu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/14-pesh.mp3"
+   },
+   {
+    "index": 14,
+    "letter": "ص",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 14_sha_6_1.wav",
+    "license": "CC0",
+    "file": "forms/14-zabar.mp3"
+   },
+   {
+    "index": 14,
+    "letter": "ص",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 14_shi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/14-zer.mp3"
+   },
+   {
+    "index": 15,
+    "letter": "ض",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 15_dhun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/15-do-pesh.mp3"
+   },
+   {
+    "index": 15,
+    "letter": "ض",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 15_dhan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/15-do-zabar.mp3"
+   },
+   {
+    "index": 15,
+    "letter": "ض",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 15_dhin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/15-do-zer.mp3"
+   },
+   {
+    "index": 15,
+    "letter": "ض",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 15_dhu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/15-pesh.mp3"
+   },
+   {
+    "index": 15,
+    "letter": "ض",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 15_dha_6_1.wav",
+    "license": "CC0",
+    "file": "forms/15-zabar.mp3"
+   },
+   {
+    "index": 15,
+    "letter": "ض",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 15_dhi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/15-zer.mp3"
+   },
+   {
+    "index": 16,
+    "letter": "ط",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 16_thun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/16-do-pesh.mp3"
+   },
+   {
+    "index": 16,
+    "letter": "ط",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 16_than_6_1.wav",
+    "license": "CC0",
+    "file": "forms/16-do-zabar.mp3"
+   },
+   {
+    "index": 16,
+    "letter": "ط",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 16_thin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/16-do-zer.mp3"
+   },
+   {
+    "index": 16,
+    "letter": "ط",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 16_thu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/16-pesh.mp3"
+   },
+   {
+    "index": 16,
+    "letter": "ط",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 16_tha_6_1.wav",
+    "license": "CC0",
+    "file": "forms/16-zabar.mp3"
+   },
+   {
+    "index": 16,
+    "letter": "ط",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 16_thi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/16-zer.mp3"
+   },
+   {
+    "index": 17,
+    "letter": "ظ",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 17_zhun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/17-do-pesh.mp3"
+   },
+   {
+    "index": 17,
+    "letter": "ظ",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 17_zhan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/17-do-zabar.mp3"
+   },
+   {
+    "index": 17,
+    "letter": "ظ",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 17_zhin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/17-do-zer.mp3"
+   },
+   {
+    "index": 17,
+    "letter": "ظ",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 17_zhu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/17-pesh.mp3"
+   },
+   {
+    "index": 17,
+    "letter": "ظ",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 17_zha_6_1.wav",
+    "license": "CC0",
+    "file": "forms/17-zabar.mp3"
+   },
+   {
+    "index": 17,
+    "letter": "ظ",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 17_zhi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/17-zer.mp3"
+   },
+   {
+    "index": 18,
+    "letter": "ع",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 18_'un_6_1.wav",
+    "license": "CC0",
+    "file": "forms/18-do-pesh.mp3"
+   },
+   {
+    "index": 18,
+    "letter": "ع",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 18_'an_6_1.wav",
+    "license": "CC0",
+    "file": "forms/18-do-zabar.mp3"
+   },
+   {
+    "index": 18,
+    "letter": "ع",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 18_'in_6_1.wav",
+    "license": "CC0",
+    "file": "forms/18-do-zer.mp3"
+   },
+   {
+    "index": 18,
+    "letter": "ع",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 18_'u_6_1.wav",
+    "license": "CC0",
+    "file": "forms/18-pesh.mp3"
+   },
+   {
+    "index": 18,
+    "letter": "ع",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 18_'a_6_1.wav",
+    "license": "CC0",
+    "file": "forms/18-zabar.mp3"
+   },
+   {
+    "index": 18,
+    "letter": "ع",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 18_'i_6_1.wav",
+    "license": "CC0",
+    "file": "forms/18-zer.mp3"
+   },
+   {
+    "index": 19,
+    "letter": "غ",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 19_ghun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/19-do-pesh.mp3"
+   },
+   {
+    "index": 19,
+    "letter": "غ",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 19_ghan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/19-do-zabar.mp3"
+   },
+   {
+    "index": 19,
+    "letter": "غ",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 19_ghin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/19-do-zer.mp3"
+   },
+   {
+    "index": 19,
+    "letter": "غ",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 19_ghu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/19-pesh.mp3"
+   },
+   {
+    "index": 19,
+    "letter": "غ",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 19_gha_6_1.wav",
+    "license": "CC0",
+    "file": "forms/19-zabar.mp3"
+   },
+   {
+    "index": 19,
+    "letter": "غ",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 19_ghi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/19-zer.mp3"
+   },
+   {
+    "index": 20,
+    "letter": "ف",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 20_fun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/20-do-pesh.mp3"
+   },
+   {
+    "index": 20,
+    "letter": "ف",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 20_fan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/20-do-zabar.mp3"
+   },
+   {
+    "index": 20,
+    "letter": "ف",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 20_fin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/20-do-zer.mp3"
+   },
+   {
+    "index": 20,
+    "letter": "ف",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 20_fu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/20-pesh.mp3"
+   },
+   {
+    "index": 20,
+    "letter": "ف",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 20_fa_6_1.wav",
+    "license": "CC0",
+    "file": "forms/20-zabar.mp3"
+   },
+   {
+    "index": 20,
+    "letter": "ف",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 20_fi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/20-zer.mp3"
+   },
+   {
+    "index": 21,
+    "letter": "ق",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 21_qun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/21-do-pesh.mp3"
+   },
+   {
+    "index": 21,
+    "letter": "ق",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 21_qan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/21-do-zabar.mp3"
+   },
+   {
+    "index": 21,
+    "letter": "ق",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 21_qin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/21-do-zer.mp3"
+   },
+   {
+    "index": 21,
+    "letter": "ق",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 21_qu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/21-pesh.mp3"
+   },
+   {
+    "index": 21,
+    "letter": "ق",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 21_qa_6_1.wav",
+    "license": "CC0",
+    "file": "forms/21-zabar.mp3"
+   },
+   {
+    "index": 21,
+    "letter": "ق",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 21_qi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/21-zer.mp3"
+   },
+   {
+    "index": 22,
+    "letter": "ك",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 22_kun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/22-do-pesh.mp3"
+   },
+   {
+    "index": 22,
+    "letter": "ك",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 22_kan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/22-do-zabar.mp3"
+   },
+   {
+    "index": 22,
+    "letter": "ك",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 22_kin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/22-do-zer.mp3"
+   },
+   {
+    "index": 22,
+    "letter": "ك",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 22_ku_6_1.wav",
+    "license": "CC0",
+    "file": "forms/22-pesh.mp3"
+   },
+   {
+    "index": 22,
+    "letter": "ك",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 22_ka_6_1.wav",
+    "license": "CC0",
+    "file": "forms/22-zabar.mp3"
+   },
+   {
+    "index": 22,
+    "letter": "ك",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 22_ki_6_1.wav",
+    "license": "CC0",
+    "file": "forms/22-zer.mp3"
+   },
+   {
+    "index": 23,
+    "letter": "ل",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 23_lun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/23-do-pesh.mp3"
+   },
+   {
+    "index": 23,
+    "letter": "ل",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 23_lan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/23-do-zabar.mp3"
+   },
+   {
+    "index": 23,
+    "letter": "ل",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 23_lin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/23-do-zer.mp3"
+   },
+   {
+    "index": 23,
+    "letter": "ل",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 23_lu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/23-pesh.mp3"
+   },
+   {
+    "index": 23,
+    "letter": "ل",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 23_la_6_1.wav",
+    "license": "CC0",
+    "file": "forms/23-zabar.mp3"
+   },
+   {
+    "index": 23,
+    "letter": "ل",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 23_li_6_1.wav",
+    "license": "CC0",
+    "file": "forms/23-zer.mp3"
+   },
+   {
+    "index": 24,
+    "letter": "م",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 24_mun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/24-do-pesh.mp3"
+   },
+   {
+    "index": 24,
+    "letter": "م",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 24_man_6_1.wav",
+    "license": "CC0",
+    "file": "forms/24-do-zabar.mp3"
+   },
+   {
+    "index": 24,
+    "letter": "م",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 24_min_6_1.wav",
+    "license": "CC0",
+    "file": "forms/24-do-zer.mp3"
+   },
+   {
+    "index": 24,
+    "letter": "م",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 24_mu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/24-pesh.mp3"
+   },
+   {
+    "index": 24,
+    "letter": "م",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 24_ma_6_1.wav",
+    "license": "CC0",
+    "file": "forms/24-zabar.mp3"
+   },
+   {
+    "index": 24,
+    "letter": "م",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 24_mi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/24-zer.mp3"
+   },
+   {
+    "index": 25,
+    "letter": "ن",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 25_nun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/25-do-pesh.mp3"
+   },
+   {
+    "index": 25,
+    "letter": "ن",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 25_nan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/25-do-zabar.mp3"
+   },
+   {
+    "index": 25,
+    "letter": "ن",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 25_nin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/25-do-zer.mp3"
+   },
+   {
+    "index": 25,
+    "letter": "ن",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 25_nu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/25-pesh.mp3"
+   },
+   {
+    "index": 25,
+    "letter": "ن",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 25_na_6_1.wav",
+    "license": "CC0",
+    "file": "forms/25-zabar.mp3"
+   },
+   {
+    "index": 25,
+    "letter": "ن",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 25_ni_6_1.wav",
+    "license": "CC0",
+    "file": "forms/25-zer.mp3"
+   },
+   {
+    "index": 26,
+    "letter": "و",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 26_wun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/26-do-pesh.mp3"
+   },
+   {
+    "index": 26,
+    "letter": "و",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 26_wan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/26-do-zabar.mp3"
+   },
+   {
+    "index": 26,
+    "letter": "و",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 26_win_6_1.wav",
+    "license": "CC0",
+    "file": "forms/26-do-zer.mp3"
+   },
+   {
+    "index": 26,
+    "letter": "و",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 26_wu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/26-pesh.mp3"
+   },
+   {
+    "index": 26,
+    "letter": "و",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 26_wa_6_1.wav",
+    "license": "CC0",
+    "file": "forms/26-zabar.mp3"
+   },
+   {
+    "index": 26,
+    "letter": "و",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 26_wi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/26-zer.mp3"
+   },
+   {
+    "index": 27,
+    "letter": "ه",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 27_hun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/27-do-pesh.mp3"
+   },
+   {
+    "index": 27,
+    "letter": "ه",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 27_han_6_1.wav",
+    "license": "CC0",
+    "file": "forms/27-do-zabar.mp3"
+   },
+   {
+    "index": 27,
+    "letter": "ه",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 27_hin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/27-do-zer.mp3"
+   },
+   {
+    "index": 27,
+    "letter": "ه",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 27_hu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/27-pesh.mp3"
+   },
+   {
+    "index": 27,
+    "letter": "ه",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 27_ha_6_1.wav",
+    "license": "CC0",
+    "file": "forms/27-zabar.mp3"
+   },
+   {
+    "index": 27,
+    "letter": "ه",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 27_hi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/27-zer.mp3"
+   },
+   {
+    "index": 29,
+    "letter": "ي",
+    "form": "do-pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 28_yun_6_1.wav",
+    "license": "CC0",
+    "file": "forms/29-do-pesh.mp3"
+   },
+   {
+    "index": 29,
+    "letter": "ي",
+    "form": "do-zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 28_yan_6_1.wav",
+    "license": "CC0",
+    "file": "forms/29-do-zabar.mp3"
+   },
+   {
+    "index": 29,
+    "letter": "ي",
+    "form": "do-zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 28_yin_6_1.wav",
+    "license": "CC0",
+    "file": "forms/29-do-zer.mp3"
+   },
+   {
+    "index": 29,
+    "letter": "ي",
+    "form": "pesh",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 28_yu_6_1.wav",
+    "license": "CC0",
+    "file": "forms/29-pesh.mp3"
+   },
+   {
+    "index": 29,
+    "letter": "ي",
+    "form": "zabar",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 28_ya_6_1.wav",
+    "license": "CC0",
+    "file": "forms/29-zabar.mp3"
+   },
+   {
+    "index": 29,
+    "letter": "ي",
+    "form": "zer",
+    "source": "Telkom Marked Hijaiyah dataset speaker 6 file 28_yi_6_1.wav",
+    "license": "CC0",
+    "file": "forms/29-zer.mp3"
+   }
+  ]
+ }
 }

@@ -162,7 +162,9 @@ export default function NooraniQaida() {
       </header>
 
       <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
-        Misaal alfaaz ki awaaz asal qari ki tilawat hai — Quran.com word-by-word audio se.
+        Misaal alfaaz asal qari ki tilawat hain (Quran.com). Haroof ke naam asal insani awaaz hain
+        (Lingua Libre / Wikimedia Commons — AlNatiq, Zinou2go, Rashed Aljahdali; CC0/CC BY/CC BY-SA).
+        Zabar, zer, pesh aur tanween ki awaaz Telkom University ke Marked Hijaiyah dataset se hai (CC0).
       </p>
 
       {/* Lesson tabs */}

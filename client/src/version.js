@@ -2,4 +2,4 @@
 // Bump this (and package.json "version") for every OTA release.
 // The update manifest on the server offers a version; the app only
 // downloads it when it is strictly newer than this value.
-export const BUNDLE_VERSION = '1.2.7';
+export const BUNDLE_VERSION = '1.2.8';

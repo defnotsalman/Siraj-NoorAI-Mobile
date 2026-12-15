@@ -1,8 +1,11 @@
 // Qaida audio: bundled clips first (client/public/qaida-audio/).
 // Example words (28/29) are real Quran.com word-by-word reciter audio,
 // embedded offline — see public/qaida-audio/sources.json for verse keys.
-// Letter names + harakat/forms remain synthetic (no licensed qari Qaida
-// set found yet; Quran.com has no isolated letter clips). Device TTS only as
+// Letter names (29/29) are real human Lingua Libre/Wikimedia Commons
+// recordings (CC0/CC BY/CC BY-SA; hamzah MIT self-recorded). Zabar/zer/
+// pesh + tanween forms (168) are real human Telkom Marked Hijaiyah
+// dataset clips (CC0). Madd/sukoon/shadda forms remain synthetic — no
+// licensed real set found. Device TTS only as
 // fallback. Android WebView often has NO Arabic TTS voice, which made the
 // old TTS-only Qaida silently fail on the phone — bundled clips always work,
 // including offline. Never fail silently: callers get a status callback.
@@ -84,7 +87,9 @@ export function qaidaClipCount() { return CLIPS.size; }
 // chart clip exists for the same glyph in another voice.
 for (const l of QAIDA_LETTERS) {
   for (const f of letterForms(l)) {
-    if (!CLIPS.has(f.glyph)) CLIPS.set(f.glyph, f.clip);
+    // Prefer the per-letter form clip: zabar/zer/pesh/tanween are real
+    // human recordings, lesson-chart clips for the same glyph are older.
+    CLIPS.set(f.glyph, f.clip);
   }
 }
 
