@@ -6,7 +6,7 @@
 // fallback. Android WebView often has NO Arabic TTS voice, which made the
 // old TTS-only Qaida silently fail on the phone — bundled clips always work,
 // including offline. Never fail silently: callers get a status callback.
-import { HARAKAT, MADD_SETS, PRACTICE_LETTERS, QAIDA_LETTERS, SHADDA_FORMS, SUKOON_FORMS, TANWEEN } from '../data/qaida';
+import { HARAKAT, MADD_SETS, PRACTICE_LETTERS, QAIDA_LETTERS, SHADDA_FORMS, SUKOON_FORMS, TANWEEN, letterForms } from '../data/qaida';
 
 const BASE = `${import.meta.env.BASE_URL || '/'}qaida-audio/`.replace(/\/{2,}/g, '/');
 
@@ -78,3 +78,22 @@ export function playQaidaAudio(text, onStatus) {
 }
 
 export function qaidaClipCount() { return CLIPS.size; }
+
+// Per-letter form clips (qaida-audio/forms/NN-<id>.mp3) — play by file so
+// the popup grid always uses the exact form clip, even where a lesson
+// chart clip exists for the same glyph in another voice.
+for (const l of QAIDA_LETTERS) {
+  for (const f of letterForms(l)) {
+    if (!CLIPS.has(f.glyph)) CLIPS.set(f.glyph, f.clip);
+  }
+}
+
+export function playQaidaClip(file, onStatus) {
+  try { current?.pause(); } catch { /* ignore */ }
+  const audio = new Audio(BASE + file);
+  current = audio;
+  audio.onplay = () => onStatus?.('playing');
+  audio.onended = () => onStatus?.('ended');
+  audio.onerror = () => onStatus?.('error');
+  audio.play().catch(() => onStatus?.('error'));
+}

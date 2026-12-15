@@ -3,7 +3,7 @@ import { BookOpenCheck, Check, ChevronLeft, ChevronRight, Volume2, X } from 'luc
 import { AuthContext } from '../context/AuthContext';
 import { updateUserProfile } from '../services/profile';
 import MouthDiagram from '../components/qaida/MouthDiagram';
-import { playQaidaAudio } from '../services/qaidaAudio';
+import { playQaidaAudio, playQaidaClip } from '../services/qaidaAudio';
 import { getQaidaAutoplay } from '../services/trustPack';
 import {
   HARAKAT,
@@ -17,6 +17,7 @@ import {
   SUKOON_FORMS,
   TANWEEN,
   joinedForms,
+  letterForms,
 } from '../data/qaida';
 import {
   QAIDA_LOG_EVENT,
@@ -46,9 +47,18 @@ export default function NooraniQaida() {
   const [log, setLog] = useState(() => getQaidaLog());
   const [justAwarded, setJustAwarded] = useState(0);
   const [audioStatus, setAudioStatus] = useState('idle'); // idle|playing|error
+  const [playingForm, setPlayingForm] = useState(null); // form id in popup grid
   const speakArabic = useCallback((text) => {
     setAudioStatus('playing');
     playQaidaAudio(text, (status) => setAudioStatus(status === 'error' ? 'error' : status === 'ended' ? 'idle' : 'playing'));
+  }, []);
+  const speakForm = useCallback((form) => {
+    setPlayingForm(form.id);
+    setAudioStatus('playing');
+    playQaidaClip(form.clip, (status) => {
+      if (status !== 'playing') setPlayingForm(null);
+      setAudioStatus(status === 'error' ? 'error' : status === 'ended' ? 'idle' : 'playing');
+    });
   }, []);
 
   useEffect(() => {
@@ -88,6 +98,7 @@ export default function NooraniQaida() {
 
   const openLetter = (letterObj) => {
     setSelected(letterObj);
+    setPlayingForm(null);
     // Parent trust-pack toggle: letter sound autoplay can be turned off in
     // Settings; the Sunno button in the popup always plays on tap.
     if (getQaidaAutoplay()) speakArabic(letterObj.letter);
@@ -369,6 +380,35 @@ export default function NooraniQaida() {
                 </p>
               </div>
               <span className="text-4xl text-palm-800 dark:text-amber-50 font-bold" lang="ar">{selected.example}</span>
+            </div>
+
+            {/* Har tarah se parho — zabar/zer/pesh/tanween/madd/sukoon/shadda */}
+            <div className="mt-4">
+              <p className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                Har tarah se parho — har shakl par tap karo
+              </p>
+              <div dir="rtl" className="grid grid-cols-3 gap-2">
+                {letterForms(selected).map((form) => (
+                  <button
+                    key={form.id}
+                    onClick={() => speakForm(form)}
+                    aria-label={`${form.label}, ${form.sound}, suno`}
+                    aria-pressed={playingForm === form.id}
+                    className={`rounded-2xl min-h-[84px] flex flex-col items-center justify-center gap-0.5 px-1 py-2 btn-press border ${
+                      playingForm === form.id
+                        ? 'bg-gold-400/25 border-gold-400 ring-2 ring-gold-400'
+                        : 'bg-palm-600/5 dark:bg-white/5 border-palm-600/10 dark:border-palm-400/20'
+                    }`}
+                  >
+                    <span className={`text-4xl leading-tight text-palm-800 dark:text-amber-50 font-bold ${playingForm === form.id ? 'animate-pulse' : ''}`} lang="ar">
+                      {form.glyph}
+                    </span>
+                    <span dir="ltr" className="text-[11px] font-bold text-slate-600 dark:text-slate-300 text-center leading-tight">
+                      {form.label.replace(/^\S+ /, '')} · {form.sound}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-2">

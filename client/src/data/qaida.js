@@ -195,3 +195,87 @@ export const SHADDA_FORMS = ['بَّ', 'تَّ', 'مَّ', 'نَّ', 'إِنَّ
 
 // Practice letters for harakat/tanween charts (a Qaida-style subset).
 export const PRACTICE_LETTERS = ['ب', 'ت', 'م', 'ن', 'ل', 'ر', 'س', 'ق'];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Per-letter forms: tapping a letter teaches pronouncing it every way —
+// zabar, zer, pesh, tanween (do zabar/zer/pesh), madd (Alif/Waaw/Yaa),
+// sukoon and shadda — in one grid inside the letter popup.
+// Glyphs are generated programmatically from the letter + combining marks:
+//   fatha U+064E, kasra U+0650, damma U+064F, fathatan U+064B,
+//   kasratan U+064D, dammatan U+064C, sukoon U+0652, shadda U+0651.
+// Each form has its own bundled clip: qaida-audio/forms/NN-<id>.mp3
+// (NN = Qaida order position). Alif and Hamzah are special: Alif takes
+// harakat only on a hamzah carrier (أَ إِ أُ) and its madd is آ; sukoon and
+// shadda do not apply to Alif, and madd/sukoon do not apply to Hamzah.
+// ─────────────────────────────────────────────────────────────────────────────
+const MARK = {
+  fatha: 'َ',
+  kasra: 'ِ',
+  damma: 'ُ',
+  fathatan: 'ً',
+  kasratan: 'ٍ',
+  dammatan: 'ٌ',
+  sukoon: 'ْ',
+  shadda: 'ّ',
+};
+
+// Roman base sound for labels: Baa -> "b", Taa (bhaari) -> "t", Ain -> "".
+function baseSound(letterObj) {
+  if (letterObj.letter === 'ا' || letterObj.letter === 'ء' || letterObj.letter === 'ع') return '';
+  return letterObj.translit
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace('ʿ', '')
+    .replace('ʾ', '');
+}
+
+export function letterForms(letterObj) {
+  const idx = QAIDA_LETTERS.findIndex((l) => l.letter === letterObj.letter);
+  const nn = String(idx + 1).padStart(2, '0');
+  const L = letterObj.letter;
+  const name = letterObj.name.replace(/ \(.*\)$/, '');
+  const b = baseSound(letterObj);
+  const form = (id, glyph, label, sound) => ({
+    id,
+    glyph,
+    label,
+    sound,
+    clip: `forms/${nn}-${id}.mp3`,
+  });
+
+  if (L === 'ا') {
+    return [
+      form('zabar', 'أ' + MARK.fatha, `${name} zabar`, 'a'),
+      form('zer', 'إ' + MARK.kasra, `${name} zer`, 'i'),
+      form('pesh', 'أ' + MARK.damma, `${name} pesh`, 'u'),
+      form('do-zabar', 'أ' + MARK.fathatan, `${name} do zabar`, 'an'),
+      form('do-zer', 'إ' + MARK.kasratan, `${name} do zer`, 'in'),
+      form('do-pesh', 'أ' + MARK.dammatan, `${name} do pesh`, 'un'),
+      form('madd', 'آ', `${name} madd`, 'aa'),
+    ];
+  }
+  if (L === 'ء') {
+    return [
+      form('zabar', L + MARK.fatha, `${name} zabar`, 'a'),
+      form('zer', L + MARK.kasra, `${name} zer`, 'i'),
+      form('pesh', L + MARK.damma, `${name} pesh`, 'u'),
+      form('do-zabar', L + MARK.fathatan, `${name} do zabar`, 'an'),
+      form('do-zer', L + MARK.kasratan, `${name} do zer`, 'in'),
+      form('do-pesh', L + MARK.dammatan, `${name} do pesh`, 'un'),
+      form('shadda', L + MARK.shadda + MARK.fatha, `${name} shadda`, 'a (dohra)'),
+    ];
+  }
+  return [
+    form('zabar', L + MARK.fatha, `${name} zabar`, `${b}a`),
+    form('zer', L + MARK.kasra, `${name} zer`, `${b}i`),
+    form('pesh', L + MARK.damma, `${name} pesh`, `${b}u`),
+    form('do-zabar', L + MARK.fathatan, `${name} do zabar`, `${b}an`),
+    form('do-zer', L + MARK.kasratan, `${name} do zer`, `${b}in`),
+    form('do-pesh', L + MARK.dammatan, `${name} do pesh`, `${b}un`),
+    form('madd-alif', L + MARK.fatha + 'ا', `${name} madd Alif`, `${b}aa`),
+    form('madd-waaw', L + MARK.damma + 'و', `${name} madd Waaw`, `${b}oo`),
+    form('madd-yaa', L + MARK.kasra + 'ي', `${name} madd Yaa`, `${b}ee`),
+    form('sukoon', 'أ' + MARK.fatha + L + MARK.sukoon, `${name} sukoon`, `a${b}`),
+    form('shadda', L + MARK.shadda + MARK.fatha, `${name} shadda`, `${b}${b}a`),
+  ];
+}
