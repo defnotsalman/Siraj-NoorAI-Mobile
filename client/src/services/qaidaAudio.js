@@ -31,6 +31,50 @@ for (const form of [...MADD_SETS.flatMap((s) => s.forms), ...SUKOON_FORMS, ...SH
 
 let current = null;
 
+// URL candidates for a clip, most specific first. Absolute path works in
+// the APK (https://localhost) and OTA bundle; the document-relative form
+// covers bundle servers that mount assets under a sub-path, where an
+// absolute /qaida-audio/... would 404 and Android WebView reports a
+// media error. Trying both makes playback independent of the mount point.
+function clipUrls(file) {
+  const urls = [BASE + file];
+  try {
+    const rel = new URL(`qaida-audio/${file}`, document.baseURI).href;
+    if (!urls.includes(rel)) urls.push(rel);
+  } catch { /* ignore */ }
+  return urls;
+}
+
+// Play one clip file with URL fallbacks. onStatus('error', detail) where
+// detail carries the media error code so failures are diagnosable.
+function playClipFile(file, onStatus, onEnded) {
+  try { current?.pause(); } catch { /* ignore */ }
+  const urls = clipUrls(file);
+  let attempt = 0;
+  const tryNext = () => {
+    if (attempt >= urls.length) { onStatus?.('error', lastDetail); return; }
+    const audio = new Audio();
+    current = audio;
+    audio.preload = 'auto';
+    audio.src = urls[attempt++];
+    audio.onplay = () => onStatus?.('playing');
+    audio.onended = () => (onEnded ? onEnded() : onStatus?.('ended'));
+    audio.onerror = () => {
+      lastDetail = `code ${audio.error?.code ?? '?'} ${audio.currentSrc || urls[attempt - 1]}`;
+      tryNext();
+    };
+    audio.load();
+    audio.play().catch((e) => {
+      // NotAllowedError = autoplay policy, retrying another URL won't help.
+      if (e && e.name === 'NotAllowedError') { onStatus?.('error', 'autoplay-blocked'); return; }
+      lastDetail = `${e?.name || 'play-failed'} ${urls[attempt - 1]}`;
+      tryNext();
+    });
+  };
+  let lastDetail = 'unknown';
+  tryNext();
+}
+
 function speakTts(text, onStatus) {
   try {
     if (!('speechSynthesis' in window)) throw new Error('no-tts');
@@ -69,13 +113,10 @@ export function playQaidaAudio(text, onStatus) {
     const part = queue[i++];
     const file = CLIPS.get(part);
     if (!file) { speakTts(part, (s) => (s === 'ended' ? next() : onStatus?.(s))); return; }
-    try { current?.pause(); } catch { /* ignore */ }
-    const audio = new Audio(BASE + file);
-    current = audio;
-    audio.onplay = () => onStatus?.('playing');
-    audio.onended = next;
-    audio.onerror = () => speakTts(part, (s) => (s === 'ended' ? next() : onStatus?.(s)));
-    audio.play().catch(() => speakTts(part, (s) => (s === 'ended' ? next() : onStatus?.(s))));
+    playClipFile(file, (s, detail) => {
+      if (s === 'error') speakTts(part, (t) => (t === 'ended' ? next() : onStatus?.(t, detail)));
+      else onStatus?.(s);
+    }, next);
   };
   next();
 }
@@ -94,11 +135,5 @@ for (const l of QAIDA_LETTERS) {
 }
 
 export function playQaidaClip(file, onStatus) {
-  try { current?.pause(); } catch { /* ignore */ }
-  const audio = new Audio(BASE + file);
-  current = audio;
-  audio.onplay = () => onStatus?.('playing');
-  audio.onended = () => onStatus?.('ended');
-  audio.onerror = () => onStatus?.('error');
-  audio.play().catch(() => onStatus?.('error'));
+  playClipFile(file, onStatus, null);
 }

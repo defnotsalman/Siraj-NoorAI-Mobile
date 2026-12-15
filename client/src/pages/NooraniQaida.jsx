@@ -47,15 +47,17 @@ export default function NooraniQaida() {
   const [log, setLog] = useState(() => getQaidaLog());
   const [justAwarded, setJustAwarded] = useState(0);
   const [audioStatus, setAudioStatus] = useState('idle'); // idle|playing|error
+  const [audioError, setAudioError] = useState('');
   const [playingForm, setPlayingForm] = useState(null); // form id in popup grid
   const speakArabic = useCallback((text) => {
     setAudioStatus('playing');
-    playQaidaAudio(text, (status) => setAudioStatus(status === 'error' ? 'error' : status === 'ended' ? 'idle' : 'playing'));
+    playQaidaAudio(text, (status, detail) => { if (status === 'error') setAudioError(detail || ''); setAudioStatus(status === 'error' ? 'error' : status === 'ended' ? 'idle' : 'playing'); });
   }, []);
   const speakForm = useCallback((form) => {
     setPlayingForm(form.id);
     setAudioStatus('playing');
-    playQaidaClip(form.clip, (status) => {
+    playQaidaClip(form.clip, (status, detail) => {
+      if (status === 'error') setAudioError(detail || '');
       if (status !== 'playing') setPlayingForm(null);
       setAudioStatus(status === 'error' ? 'error' : status === 'ended' ? 'idle' : 'playing');
     });
@@ -435,7 +437,7 @@ export default function NooraniQaida() {
 
             {audioStatus === 'error' && (
               <p role="alert" className="mt-3 text-center text-sm font-bold text-red-600 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-2xl px-4 py-2">
-                Awaaz nahi chal saki — phone ki awaaz (volume) check karo aur dobara tap karo.
+                Awaaz nahi chal saki — phone ki awaaz (volume) check karo aur dobara tap karo.{audioError ? ` (${audioError})` : ''}
               </p>
             )}
             <div className="mt-3 flex items-center justify-between">
