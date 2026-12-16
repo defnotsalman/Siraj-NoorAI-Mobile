@@ -45,7 +45,7 @@ function ContinueReading() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 mt-12">
+    <div className="">
       
       <div className="flex items-center gap-3 mb-6">
         <div className="bg-gold-400/20 p-2.5 rounded-2xl text-gold-600 dark:text-gold-400 border border-gold-400/30">

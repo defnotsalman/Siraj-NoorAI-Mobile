@@ -82,8 +82,8 @@ export default function DailyMission() {
   const ringC = 2 * Math.PI * ringR;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 mt-6">
-      <div className="card-surface rounded-[2rem] p-6 md:p-8 relative overflow-hidden">
+    <div className="h-full">
+      <div className="card-surface rounded-[1.75rem] p-6 relative overflow-hidden h-full flex flex-col">
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
         <div className="absolute -top-6 -right-6 w-44 h-44 pattern-islamic opacity-70 pointer-events-none" />
         <div className="relative z-10">

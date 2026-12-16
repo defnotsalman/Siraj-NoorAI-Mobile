@@ -31,8 +31,8 @@ function Dashboard() {
   const displayStreak = Math.max(profile?.streak || 0, storedLocalStreak);
   
   return (
-    <div className="max-w-7xl mx-auto px-4 pt-8 md:pt-12">
-      <div className="relative overflow-hidden rounded-[2.5rem] p-8 md:p-12 shadow-lift bg-gradient-to-br from-palm-800 via-palm-600 to-teal-600 border border-gold-400/40">
+    <div className="">
+      <div className="relative overflow-hidden rounded-[2rem] p-6 md:p-10 shadow-lift bg-gradient-to-br from-palm-800 via-palm-600 to-teal-600 border border-gold-400/40">
 
         {/* Islamic geometric pattern + decorative glow */}
         <div className="absolute inset-0 pattern-islamic-gold pointer-events-none" />

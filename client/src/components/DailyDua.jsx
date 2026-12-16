@@ -12,12 +12,12 @@ export default function DailyDua() {
   const dua = getDailyDua();
 
   return (
-    <div id="aaj-ki-dua" className="max-w-7xl mx-auto px-4 mt-6 scroll-mt-24">
-      <div className="card-surface rounded-[2rem] p-6 md:p-8 relative overflow-hidden">
+    <div id="aaj-ki-dua" className="h-full scroll-mt-24">
+      <div className="card-surface rounded-[1.75rem] p-6 relative overflow-hidden h-full flex flex-col">
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
         <div className="absolute -top-6 -right-6 w-44 h-44 pattern-islamic opacity-70 pointer-events-none" />
         <HeartHandshake size={150} className="absolute -bottom-8 -left-8 text-palm-600/5 dark:text-gold-400/5 pointer-events-none" />
-        <div className="relative z-10">
+        <div className="relative z-10 flex flex-col flex-1">
           <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
             <div className="flex items-center gap-2 text-palm-700 dark:text-gold-300 font-black uppercase tracking-wider text-sm">
               <span className="w-9 h-9 rounded-full bg-gold-400/20 border border-gold-400/40 flex items-center justify-center">

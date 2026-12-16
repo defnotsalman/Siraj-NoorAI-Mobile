@@ -33,16 +33,23 @@ export default function DailyAyah() {
     };
   }, [entry.surah, entry.ayah]);
 
-  if (!ayah) return null;
+  if (!ayah) return (
+    <div className="h-full">
+      <div className="card-surface rounded-[1.75rem] p-6 h-full flex flex-col justify-center min-h-[220px]">
+        <p className="text-sm font-bold uppercase tracking-wider text-palm-700 dark:text-gold-300">Aaj ki Ayah</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">Ayah load ho rahi hai…</p>
+      </div>
+    </div>
+  );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 mt-6">
-      <div className="card-surface rounded-[2rem] p-6 md:p-8 relative overflow-hidden">
+    <div className="h-full">
+      <div className="card-surface rounded-[1.75rem] p-6 relative overflow-hidden h-full flex flex-col">
         {/* Gold hairline + pattern corner */}
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
         <div className="absolute -top-6 -right-6 w-44 h-44 pattern-islamic opacity-70 pointer-events-none" />
         <MoonStar size={150} className="absolute -bottom-8 -left-8 text-palm-600/5 dark:text-gold-400/5 pointer-events-none" />
-        <div className="relative z-10">
+        <div className="relative z-10 flex flex-col flex-1">
           <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
             <div className="flex items-center gap-2 text-palm-700 dark:text-gold-300 font-black uppercase tracking-wider text-sm">
               <span className="w-9 h-9 rounded-full bg-gold-400/20 border border-gold-400/40 flex items-center justify-center">
@@ -75,7 +82,7 @@ export default function DailyAyah() {
 
           <Link
             to={`/quran/${entry.surah}?ayah=${entry.ayah}`}
-            className="inline-flex items-center gap-2 min-h-[48px] px-6 py-2.5 rounded-full bg-gradient-to-r from-palm-600 to-palm-500 text-white font-bold text-sm shadow-palm-glow btn-press"
+            className="inline-flex items-center gap-2 min-h-[48px] mt-auto self-start px-6 py-2.5 rounded-full bg-gradient-to-r from-palm-600 to-palm-500 text-white font-bold text-sm shadow-palm-glow btn-press"
           >
             Read the full Surah <ArrowRight size={16} />
           </Link>

@@ -47,14 +47,14 @@ function StoryLibrary() {
   }, []);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-12 md:py-20">
+    <div className="">
 
-      <div className="flex flex-col md:flex-row items-center justify-between mb-12 gap-6">
+      <div className="flex flex-col md:flex-row items-center justify-between mb-6 gap-6">
         <div>
-          <h2 className="text-3xl md:text-5xl font-black text-gradient-brand mb-4 tracking-tight flex items-center gap-3">
+          <h2 className="text-xl md:text-2xl font-black text-gradient-brand mb-1 tracking-tight flex items-center gap-3">
             <Sparkles className="text-gold-500" /> Featured Stories
           </h2>
-          <p className="text-lg text-slate-500 dark:text-slate-400 font-medium">
+          <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">
             Begin your beautiful Islamic adventure today.
           </p>
         </div>

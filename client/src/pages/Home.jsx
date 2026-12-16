@@ -14,33 +14,29 @@ import ContinueReading from "../components/ContinueReading";
 import Achievements from "../components/Achievements";
 import StoryLibrary from "./StoryLibrary";
 
-// Home is organised as a short, predictable journey for a child:
-//   1. Greeting + streak/XP        (who am I, how am I doing)
-//   2. Aaj ke 5 Minute mission     (the one thing to do today)
-//   3. Seekhna jaari rakho         (Qaida, Hifz, Tajweed, Namaz)
-//   4. Aaj ka Noor                 (daily ayah + dua)
-//   5. Kahaniyan                   (continue reading + story library)
-//   6. Meri progress               (achievements + mistake notebook)
-//   7. Baron ke liye               (offline, parent dashboard, settings)
-// The old page stacked 15 identical full-width cards with no headings,
-// repeated the SIRAAJ branding hero mid-page, interleaved secondary
-// cards (offline/mistakes) between learning cards, and buried the
-// story library at the very bottom. Every feature is still here;
-// only the order and grouping changed. The marketing Hero/Features
-// blocks were dropped from Home (they duplicate the greeting and the
-// stories CTA); the components themselves are untouched.
+// Home layout system (round 2, 2026-12-16 — see HOME_UI_RESEARCH):
+// The PAGE owns the container (max-w-6xl, px-4/6). Cards carry no
+// container of their own; the previous version let each card wrap
+// itself in max-w-7xl/px-4 inside a 2-col grid, which produced the
+// ragged, misaligned edges the user screenshotted.
+// Spacing is one 8-point scale: section gap 12 (48px), grid gap 5
+// (20px), card padding 6 (24px). Grids use items-stretch and tiles
+// are h-full flex columns with the CTA pinned via mt-auto, so every
+// row is equal-height and edge-aligned on desktop and mobile.
+// Order: greeting → today's mission (one hero) → continue learning
+// (uniform tiles) → ayah/dua pair → stories → progress → grown-ups.
 
 function SectionHeader({ label, title, subtitle }) {
   return (
-    <div className="max-w-7xl mx-auto px-4 mt-10 md:mt-14 mb-1">
-      <span className="text-[11px] font-black uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">
+    <div className="mb-5">
+      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600 dark:text-gold-400">
         {label}
       </span>
-      <h2 className="text-2xl md:text-3xl font-black tracking-tight text-palm-900 dark:text-white mt-1">
+      <h2 className="text-2xl font-extrabold tracking-tight text-palm-900 dark:text-white mt-1">
         {title}
       </h2>
       {subtitle && (
-        <p className="text-sm md:text-base font-medium text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
           {subtitle}
         </p>
       )}
@@ -56,79 +52,97 @@ const parentLinks = [
 
 function Home() {
   return (
-    <main className="pb-10">
-      {/* 1 — Greeting, streak, XP */}
-      <Dashboard />
+    <main className="pb-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 md:pt-10 flex flex-col gap-12">
+        {/* Greeting + today's one clear job */}
+        <section className="flex flex-col gap-5">
+          <Dashboard />
+          <DailyMission />
+        </section>
 
-      {/* 2 — Today's one clear job */}
-      <DailyMission />
+        {/* Continue learning: uniform equal-height tiles */}
+        <section>
+          <SectionHeader
+            label="Seekho"
+            title="Seekhna jaari rakho"
+            subtitle="Jahan chhoda tha, wahin se aage barho"
+          />
+          <div className="grid md:grid-cols-2 gap-5 items-stretch">
+            <QaidaCard />
+            <HifzCard />
+            <TajweedPracticeCard />
+            <PrayerCard />
+          </div>
+        </section>
 
-      {/* 3 — Continue learning */}
-      <SectionHeader
-        label="Seekho"
-        title="Seekhna jaari rakho"
-        subtitle="Jahan chhoda tha, wahin se aage barho"
-      />
-      <div className="grid lg:grid-cols-2">
-        <QaidaCard />
-        <HifzCard />
-        <TajweedPracticeCard />
-        <PrayerCard />
-      </div>
+        {/* Daily ayah + dua: balanced pair */}
+        <section>
+          <SectionHeader
+            label="Roz ka Noor"
+            title="Aaj ki ayah aur dua"
+            subtitle="Ek minute parho, dil ko sukoon do"
+          />
+          <div className="grid md:grid-cols-2 gap-5 items-stretch">
+            <DailyAyah />
+            <DailyDua />
+          </div>
+        </section>
 
-      {/* 4 — Daily ayah + dua, side by side on wider screens */}
-      <SectionHeader
-        label="Roz ka Noor"
-        title="Aaj ki ayah aur dua"
-        subtitle="Ek minute parho, dil ko sukoon do"
-      />
-      <div className="grid lg:grid-cols-2">
-        <DailyAyah />
-        <DailyDua />
-      </div>
+        {/* Stories */}
+        <section>
+          <SectionHeader
+            label="Kahaniyan"
+            title="Prophet stories"
+            subtitle="Parho, suno, video dekho aur quiz khelo"
+          />
+          <div className="flex flex-col gap-8">
+            <div className="cv-auto"><ContinueReading /></div>
+            <div className="cv-auto"><StoryLibrary /></div>
+          </div>
+        </section>
 
-      {/* 5 — Stories: continue first, then the library */}
-      <SectionHeader
-        label="Kahaniyan"
-        title="Prophet stories"
-        subtitle="Parho, suno, video dekho aur quiz khelo"
-      />
-      <div className="cv-auto"><ContinueReading /></div>
-      <div className="cv-auto"><StoryLibrary /></div>
+        {/* Progress */}
+        <section>
+          <SectionHeader
+            label="Progress"
+            title="Meri kamyabi"
+            subtitle="Badges, aur jin galtiyon par practice karni hai"
+          />
+          <div className="flex flex-col gap-5">
+            <div className="cv-auto"><Achievements flush /></div>
+            <MistakeNotebookCard />
+          </div>
+        </section>
 
-      {/* 6 — Progress and gentle correction */}
-      <SectionHeader
-        label="Progress"
-        title="Meri kamyabi"
-        subtitle="Badges, aur jin galtiyon par practice karni hai"
-      />
-      <div className="cv-auto"><Achievements /></div>
-      <MistakeNotebookCard />
-
-      {/* 7 — Grown-ups: secondary, grouped at the bottom */}
-      <SectionHeader
-        label="Baron ke liye"
-        title="Parents aur settings"
-        subtitle="Offline pack, weekly report aur app ki settings"
-      />
-      <OfflineCard />
-      <div className="max-w-7xl mx-auto px-4 mt-6 grid sm:grid-cols-3 gap-4">
-        {parentLinks.map(({ to, icon: Icon, title, subtitle }) => (
-          <Link
-            key={to}
-            to={to}
-            className="card-surface rounded-[2rem] p-5 min-h-[96px] flex items-center gap-4 btn-press"
-          >
-            <span className="shrink-0 w-12 h-12 rounded-2xl bg-palm-600/10 dark:bg-gold-400/10 text-palm-700 dark:text-gold-400 flex items-center justify-center">
-              <Icon size={24} />
-            </span>
-            <span className="flex-1 min-w-0">
-              <span className="block font-black text-palm-900 dark:text-white">{title}</span>
-              <span className="block text-sm font-medium text-slate-500 dark:text-slate-400">{subtitle}</span>
-            </span>
-            <ChevronRight size={20} className="shrink-0 text-slate-400" />
-          </Link>
-        ))}
+        {/* Grown-ups: subtle, grouped at the bottom */}
+        <section>
+          <SectionHeader
+            label="Baron ke liye"
+            title="Parents aur settings"
+            subtitle="Offline pack, weekly report aur app ki settings"
+          />
+          <div className="flex flex-col gap-5">
+            <OfflineCard />
+            <div className="grid sm:grid-cols-3 gap-5 items-stretch">
+              {parentLinks.map(({ to, icon: Icon, title, subtitle }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="card-surface rounded-[1.75rem] p-5 min-h-[96px] h-full flex items-center gap-4 btn-press"
+                >
+                  <span className="shrink-0 w-12 h-12 rounded-2xl bg-palm-600/10 dark:bg-gold-400/10 text-palm-700 dark:text-gold-400 flex items-center justify-center">
+                    <Icon size={24} />
+                  </span>
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-bold text-palm-900 dark:text-white">{title}</span>
+                    <span className="block text-sm font-medium text-slate-500 dark:text-slate-400">{subtitle}</span>
+                  </span>
+                  <ChevronRight size={20} className="shrink-0 text-slate-400" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );

@@ -3,7 +3,7 @@ import { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { safeParseArray } from '../utils/safeStorage.js';
 
-function Achievements() {
+function Achievements({ flush = false }) {
   const { user, profile } = useContext(AuthContext);
   
   // Calculate real activity counts from profile & local storage fallback
@@ -116,7 +116,7 @@ function Achievements() {
   const progressPercent = Math.round((unlockedCount / badges.length) * 100);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-12">
+    <div className={flush ? "" : "max-w-7xl mx-auto px-4 py-12"}>
       
       {/* Header & Progress Summary */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 card-surface rounded-[2rem] p-6">
