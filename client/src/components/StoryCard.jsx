@@ -1,21 +1,16 @@
 import { Link } from "react-router-dom";
 import { Bookmark, ArrowRight, Film, Clock, Baby } from "lucide-react";
-import { memo, useState, useEffect } from "react";
+import { memo, useState } from "react";
 import { getStoryVideoUrl } from "../utils/storyVideos";
 import { safeParseArray } from '../utils/safeStorage.js';
 
 function StoryCard({ story }) {
   const [isHovered, setIsHovered] = useState(false);
-  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [isBookmarked, setIsBookmarked] = useState(
+    () => Boolean(story?.id) && safeParseArray('bookmarks').includes(story.id)
+  );
 
   const videoUrl = getStoryVideoUrl(story);
-
-  useEffect(() => {
-    if (story?.id) {
-      const bookmarks = safeParseArray('bookmarks');
-      setIsBookmarked(bookmarks.includes(story.id));
-    }
-  }, [story?.id]);
 
   const toggleBookmark = (e) => {
     e.preventDefault();
@@ -61,11 +56,11 @@ function StoryCard({ story }) {
         🕌
       </div>
 
-      <h2 className="relative text-2xl font-black text-white leading-tight mb-2 drop-shadow-sm">
+      <h2 className="relative text-2xl font-black text-white leading-tight mb-2 drop-shadow-sm sm:min-h-[4rem]">
         {story.title}
       </h2>
 
-      <p className="relative text-white/85 font-medium mb-6 line-clamp-3 flex-grow">
+      <p className="relative text-white/85 font-medium mb-6 line-clamp-3 flex-grow sm:min-h-[4.5rem]">
         {story.description || "Join this beautiful Islamic adventure and learn valuable lessons along the way."}
       </p>
 

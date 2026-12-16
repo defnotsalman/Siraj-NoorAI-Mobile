@@ -48,7 +48,7 @@ export default function Quran() {
   );
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
       <div className="mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-palm-950 dark:text-white mb-2 flex items-center gap-3">
@@ -92,7 +92,7 @@ export default function Quran() {
           <Loader2 className="w-8 h-8 text-gold-500 animate-spin" />
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {filteredSurahs.map(surah => {
             const countMastered = masteredAyahs.filter(a => a.startsWith(`${surah.number}:`)).length;
             const isFullyMastered = countMastered > 0 && countMastered === surah.numberOfAyahs;

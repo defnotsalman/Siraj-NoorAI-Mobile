@@ -4,4 +4,4 @@
 // in android/app/build.gradle, or the APK keeps showing the old version.
 // The update manifest on the server offers a version; the app only
 // downloads it when it is strictly newer than this value.
-export const BUNDLE_VERSION = '1.2.12';
+export const BUNDLE_VERSION = '1.2.13';

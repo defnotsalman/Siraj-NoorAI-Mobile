@@ -88,7 +88,7 @@ export default function Parent() {
     : null;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-palm-950 dark:text-white mb-2 flex items-center gap-3">
           <ShieldCheck className="text-palm-600 dark:text-gold-500" />

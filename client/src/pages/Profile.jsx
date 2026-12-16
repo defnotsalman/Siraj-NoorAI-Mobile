@@ -17,7 +17,7 @@ export default function Profile() {
   const [displayName, setDisplayName] = useState(profile?.displayName || '');
   const [age, setAge] = useState(profile?.age || '');
   const [avatar, setAvatar] = useState(profile?.avatar || AVATARS[0]);
-  const [preferredLanguage, setPreferredLanguage] = useState(profile?.preferredLanguage || 'en');
+  const [preferredLanguage] = useState(profile?.preferredLanguage || 'en');
   
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
@@ -209,7 +209,7 @@ export default function Profile() {
       <div className="flex items-center justify-center gap-2 md:gap-4 mb-8 border-b border-palm-900/10 dark:border-white/10 pb-4">
         <button
           onClick={() => setActiveTab('shop')}
-          className={`flex items-center gap-2 px-5 py-3 rounded-full font-black text-sm md:text-base transition-all duration-300 ${
+          className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 rounded-full font-black text-sm md:text-base whitespace-nowrap transition-all duration-300 ${
             activeTab === 'shop'
               ? 'bg-gradient-to-r from-gold-400 to-gold-500 text-palm-950 shadow-gold-glow scale-105'
               : 'text-slate-500 dark:text-slate-400 hover:text-palm-700 dark:hover:text-white hover:bg-palm-600/10 dark:hover:bg-white/5'
@@ -220,7 +220,7 @@ export default function Profile() {
 
         <button
           onClick={() => setActiveTab('achievements')}
-          className={`flex items-center gap-2 px-5 py-3 rounded-full font-black text-sm md:text-base transition-all duration-300 ${
+          className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 rounded-full font-black text-sm md:text-base whitespace-nowrap transition-all duration-300 ${
             activeTab === 'achievements'
               ? 'bg-gradient-to-r from-gold-400 to-gold-500 text-palm-950 shadow-gold-glow scale-105'
               : 'text-slate-500 dark:text-slate-400 hover:text-palm-700 dark:hover:text-white hover:bg-palm-600/10 dark:hover:bg-white/5'
@@ -231,7 +231,7 @@ export default function Profile() {
 
         <button
           onClick={() => setActiveTab('settings')}
-          className={`flex items-center gap-2 px-5 py-3 rounded-full font-black text-sm md:text-base transition-all duration-300 ${
+          className={`flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-3 rounded-full font-black text-sm md:text-base whitespace-nowrap transition-all duration-300 ${
             activeTab === 'settings'
               ? 'bg-gradient-to-r from-gold-400 to-gold-500 text-palm-950 shadow-gold-glow scale-105'
               : 'text-slate-500 dark:text-slate-400 hover:text-palm-700 dark:hover:text-white hover:bg-palm-600/10 dark:hover:bg-white/5'

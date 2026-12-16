@@ -87,7 +87,7 @@ function Stories() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 glass-panel rounded-[2rem] mt-8">
+        <div className="text-center py-20 px-6 glass-panel rounded-[2rem] mt-8">
           <div className="text-6xl mb-4 opacity-50">🔍</div>
           <h3 className="text-2xl font-bold text-palm-950 dark:text-white mb-2">No stories found</h3>
           <p className="text-slate-500 dark:text-slate-400">Try adjusting your search or category filter.</p>

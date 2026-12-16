@@ -157,7 +157,7 @@ function Bookmarks() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 glass-panel rounded-3xl mt-8">
+        <div className="text-center py-20 px-6 glass-panel rounded-3xl mt-8">
           <div className="text-6xl mb-4 opacity-50">🔍</div>
           <h3 className="text-2xl font-bold text-white mb-2">No bookmarks found</h3>
           <p className="text-slate-400 mb-6">You haven't bookmarked any stories matching this filter.</p>

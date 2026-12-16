@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { QURAN_VOCAB, VOCAB_CATEGORIES } from '../data/quranVocab';
 import Flashcard from '../components/Vocab/Flashcard';
 import MatchingGame from '../components/Vocab/MatchingGame';
@@ -9,13 +9,8 @@ function Vocab() {
   const [mode, setMode] = useState('explorer'); // 'explorer' | 'game'
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [favorites, setFavorites] = useState([]);
+  const [favorites, setFavorites] = useState(() => safeParseArray('vocabFavorites'));
   const [showOnlyFavorites, setShowOnlyFavorites] = useState(false);
-
-  useEffect(() => {
-    const storedFavs = safeParseArray('vocabFavorites');
-    setFavorites(storedFavs);
-  }, []);
 
   const toggleFavorite = (id) => {
     let newFavs;
@@ -64,10 +59,10 @@ function Vocab() {
           </div>
 
           {/* Mode Selector Tabs */}
-          <div className="flex bg-[#111420]/80 p-2 rounded-3xl border border-white/10 shrink-0 shadow-inner">
+          <div className="flex w-full sm:w-auto bg-[#111420]/80 p-2 rounded-3xl border border-white/10 shrink-0 shadow-inner">
             <button
               onClick={() => setMode('explorer')}
-              className={`flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-sm transition-all duration-300 ${
+              className={`flex flex-1 sm:flex-none items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${
                 mode === 'explorer'
                   ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 shadow-[0_0_20px_rgba(245,158,11,0.4)] scale-105'
                   : 'text-slate-400 hover:text-white'
@@ -77,7 +72,7 @@ function Vocab() {
             </button>
             <button
               onClick={() => setMode('game')}
-              className={`flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-sm transition-all duration-300 ${
+              className={`flex flex-1 sm:flex-none items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${
                 mode === 'game'
                   ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 shadow-[0_0_20px_rgba(245,158,11,0.4)] scale-105'
                   : 'text-slate-400 hover:text-white'
