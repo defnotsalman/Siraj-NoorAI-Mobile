@@ -146,7 +146,7 @@ RULES YOU MUST FOLLOW:
             'Authorization': `Bearer ${process.env.GROQ_API_KEY}`
           },
           body: JSON.stringify({
-            model: "llama-3.3-70b-versatile",
+            model: "openai/gpt-oss-120b",
             messages: groqMessages,
             temperature: 0.7,
             max_tokens: 500

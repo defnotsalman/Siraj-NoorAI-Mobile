@@ -53,7 +53,7 @@ export async function generateQuizForStory(story, storyText) {
       'Authorization': `Bearer ${groqApiKey}`
     },
     body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
+      model: "openai/gpt-oss-120b",
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userPrompt }
@@ -102,7 +102,7 @@ Output ONLY valid raw JSON without any markdown formatting, backticks, or conver
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${groqApiKey}` },
     body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
+      model: "openai/gpt-oss-120b",
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userPrompt }
