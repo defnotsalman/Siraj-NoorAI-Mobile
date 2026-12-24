@@ -4,7 +4,9 @@ import { fetchJsonCached } from '../services/offlineCache';
 import StoryCard from "../components/StoryCard";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
-import { Library, Loader2, AlertCircle } from "lucide-react";
+import { Library, AlertCircle } from "lucide-react";
+import NoorMascot from "../components/NoorMascot";
+import { Stagger, SkeletonCard } from "../components/motion";
 
 function Stories() {
   const [stories, setStories] = useState([]);
@@ -41,8 +43,9 @@ function Stories() {
   if (loading) {
     return (
       <div className="min-h-[70vh] flex flex-col justify-center items-center">
-        <Loader2 size={64} className="text-gold-500 animate-spin mb-6" />
-        <h2 className="text-2xl font-bold text-gold-600 dark:text-gold-300">Loading library...</h2>
+        <NoorMascot state="thinking" size={104} className="mb-6" />
+        <h2 className="text-2xl font-bold text-gold-600 dark:text-gold-300 mb-8">Loading library...</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-6xl px-4"><SkeletonCard /><SkeletonCard /><SkeletonCard /><SkeletonCard /></div>
       </div>
     );
   }
@@ -81,14 +84,14 @@ function Stories() {
       </div>
 
       {filteredStories.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+        <Stagger itemClassName="h-full" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
           {filteredStories.map((story) => (
             <StoryCard key={story.id} story={story} />
           ))}
-        </div>
+        </Stagger>
       ) : (
         <div className="text-center py-20 px-6 glass-panel rounded-[2rem] mt-8">
-          <div className="text-6xl mb-4 opacity-50">🔍</div>
+          <NoorMascot state="thinking" size={112} className="mx-auto mb-4" />
           <h3 className="text-2xl font-bold text-palm-950 dark:text-white mb-2">No stories found</h3>
           <p className="text-slate-500 dark:text-slate-400">Try adjusting your search or category filter.</p>
         </div>

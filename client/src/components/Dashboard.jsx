@@ -5,6 +5,8 @@ import { Flame, Star, BookOpen, Trophy } from 'lucide-react';
 import { syncLocalProgress } from '../services/progress';
 import { updateUserProfile } from '../services/profile';
 import { checkAndUpdateStreak } from '../utils/streak';
+import NoorMascot from './NoorMascot';
+import { CountUp, ProgressRing } from './motion';
 
 function Dashboard() {
   const { user, profile, refreshProfile } = useContext(AuthContext);
@@ -42,6 +44,7 @@ function Dashboard() {
         <div className="relative z-10 flex flex-col xl:flex-row gap-6 md:gap-8 justify-between items-center">
 
           <div className="text-center xl:text-left text-white flex-1">
+            <NoorMascot state="wave" size={112} className="mx-auto xl:mx-0 mb-2" />
             <span className="inline-block text-[11px] font-black uppercase tracking-[0.2em] text-gold-300 bg-white/10 border border-gold-400/30 px-3 py-1 rounded-full mb-3">
               SIRAAJ
             </span>
@@ -51,12 +54,18 @@ function Dashboard() {
             <p className="text-xl md:text-2xl font-medium text-palm-50/85 mb-5">
               Welcome back to your reading journey!
             </p>
+            <div className="flex items-center gap-4 justify-center xl:justify-start flex-wrap">
             <Link
               to="/leaderboard"
               className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-palm-950 font-black text-sm shadow-gold-glow btn-press"
             >
               <Trophy size={16} /> See My Journey
             </Link>
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-palm-50/90">
+              <ProgressRing value={displayXp % 100} max={100} size={52} className="bg-white/90 rounded-full" />
+              Level {Math.floor(displayXp / 100) + 1} ki taraf
+            </span>
+            </div>
           </div>
 
           <div className="flex gap-3 md:gap-4 flex-wrap justify-center shrink-0 pb-2 xl:pb-0 w-full xl:w-auto">
@@ -65,7 +74,7 @@ function Dashboard() {
               <div className="text-orange-500 mb-2 bg-orange-100 p-2 md:p-3 rounded-full">
                 <Flame size={24} strokeWidth={2.5} className="md:w-7 md:h-7" />
               </div>
-              <div className="text-2xl md:text-3xl font-black text-palm-950">{displayStreak}</div>
+              <div className="text-2xl md:text-3xl font-black text-palm-950"><CountUp value={displayStreak} /></div>
               <div className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Day Streak</div>
             </div>
 
@@ -73,7 +82,7 @@ function Dashboard() {
               <div className="text-gold-500 mb-2 bg-gold-100 p-2 md:p-3 rounded-full">
                 <Star size={24} strokeWidth={2.5} className="md:w-7 md:h-7" />
               </div>
-              <div className="text-2xl md:text-3xl font-black text-palm-950">{displayXp}</div>
+              <div className="text-2xl md:text-3xl font-black text-palm-950"><CountUp value={displayXp} /></div>
               <div className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Total XP</div>
             </div>
 
@@ -81,7 +90,7 @@ function Dashboard() {
               <div className="text-palm-600 mb-2 bg-palm-100 p-2 md:p-3 rounded-full">
                 <BookOpen size={24} strokeWidth={2.5} className="md:w-7 md:h-7" />
               </div>
-              <div className="text-2xl md:text-3xl font-black text-palm-950">{displayStoriesRead}</div>
+              <div className="text-2xl md:text-3xl font-black text-palm-950"><CountUp value={displayStoriesRead} /></div>
               <div className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Story Reads</div>
             </div>
 

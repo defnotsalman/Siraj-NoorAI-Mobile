@@ -11,6 +11,7 @@ import { colorizeTajweed, splitAyahWords, firstArabicLetter, TAJWEED_KID_LEGEND 
 import { fetchSurahWords, getWordInfo } from '../services/wordByWord';
 import { getAyahBookmarks, toggleAyahBookmark, AYAH_BOOKMARKS_EVENT } from '../services/ayahBookmarks';
 import { safeParseArray } from '../utils/safeStorage.js';
+import NoorMascot from '../components/NoorMascot';
 
 // Helper to convert Al Quran Cloud's custom bracket syntax to HTML spans
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -351,7 +352,7 @@ export default function SurahDetails() {
   if (loading) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center">
-        <Loader2 className="w-10 h-10 text-amber-500 animate-spin" />
+        <NoorMascot state="thinking" size={104} />
       </div>
     );
   }
@@ -370,6 +371,7 @@ export default function SurahDetails() {
         <div className="p-6 md:p-8 rounded-[2rem] text-center relative overflow-hidden bg-gradient-to-br from-palm-800 via-palm-600 to-teal-600 border border-gold-400/40 shadow-lift">
           <div className="absolute inset-0 pattern-islamic-gold pointer-events-none"></div>
           <div className="absolute -top-16 -right-16 w-56 h-56 bg-gold-400/20 rounded-full blur-3xl pointer-events-none"></div>
+          <NoorMascot state="listening" size={72} className="relative z-10 mx-auto mb-2 block" />
           <span className="relative z-10 inline-block text-[10px] font-black uppercase tracking-[0.25em] text-gold-300 bg-white/10 border border-gold-400/30 px-3 py-1 rounded-full mb-3">
             Surah {surah.number}
           </span>

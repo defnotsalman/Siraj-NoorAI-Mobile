@@ -5,6 +5,8 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Search, Loader2, Sparkles, CheckCircle2, Star, History } from 'lucide-react';
 import useAuth from '../hooks/useAuth';
 import { safeParseArray } from '../utils/safeStorage.js';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger, SkeletonCard } from '../components/motion';
 
 export default function Quran() {
   const { user } = useAuth();
@@ -60,6 +62,7 @@ export default function Quran() {
           <p className="text-slate-500 dark:text-slate-400 font-medium">Read, listen, and practice your recitation of the last Juz of the Quran.</p>
         </div>
 
+        <NoorMascot state="idle" size={72} className="shrink-0 hidden sm:block" />
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <Link
             to="/recitation-history"
@@ -88,11 +91,12 @@ export default function Quran() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-12">
-          <Loader2 className="w-8 h-8 text-gold-500 animate-spin" />
+        <div>
+          <NoorMascot state="thinking" size={88} className="mx-auto mb-6 block" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"><SkeletonCard /><SkeletonCard /><SkeletonCard /></div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+        <Stagger itemClassName="h-full" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {filteredSurahs.map(surah => {
             const countMastered = masteredAyahs.filter(a => a.startsWith(`${surah.number}:`)).length;
             const isFullyMastered = countMastered > 0 && countMastered === surah.numberOfAyahs;
@@ -136,7 +140,7 @@ export default function Quran() {
               </Link>
             );
           })}
-        </div>
+        </Stagger>
       )}
     </div>
   );

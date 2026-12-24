@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect } from "react";
 import Background from "./components/Background";
 import Navbar from "./components/Navbar";
 import BottomNav from "./components/BottomNav";
+import NoorMascot from "./components/NoorMascot";
+import { SkeletonCard } from "./components/motion";
 
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { Capacitor } from "@capacitor/core";
@@ -54,8 +56,20 @@ const AdminReviews = lazy(() => import("./admin/AdminReviews"));
 
 function PageFallback() {
   return (
-    <div className="flex h-[60vh] items-center justify-center">
-      <div className="w-12 h-12 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+    <div
+      role="status"
+      aria-busy="true"
+      aria-label="Loading"
+      className="mx-auto flex min-h-[60vh] w-full max-w-3xl flex-col items-center justify-center gap-5 px-4 py-10"
+    >
+      <NoorMascot state="thinking" size={112} label="" />
+      <p className="font-display text-base font-bold text-emerald-900 dark:text-amber-100">
+        Noor is getting things ready…
+      </p>
+      <div aria-hidden="true" className="grid w-full gap-4 sm:grid-cols-2">
+        <SkeletonCard />
+        <SkeletonCard lines={2} className="hidden sm:block" />
+      </div>
     </div>
   );
 }
@@ -70,6 +84,7 @@ function AppContent() {
   if (isAdminPage) {
     return (
       <Suspense fallback={<PageFallback />}>
+        <div key={location.pathname} className="siraaj-page">
         <Routes>
           <Route path="/admin" element={<AdminRoute />}>
             <Route index element={<AdminDashboard />} />
@@ -80,6 +95,7 @@ function AppContent() {
             <Route path="reviews" element={<AdminReviews />} />
           </Route>
         </Routes>
+        </div>
       </Suspense>
     );
   }
@@ -92,13 +108,12 @@ function AppContent() {
         {!isAuthPage && <Navbar />}
 
         <Suspense fallback={<PageFallback />}>
+          <div key={location.pathname} className="siraaj-page">
           <Routes>
             {/* Protected Main Routes */}
             <Route path="/" element={
               loading ? (
-                <div className="flex h-screen items-center justify-center">
-                  <div className="w-12 h-12 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
-                </div>
+                <PageFallback />
               ) : user ? (
                 <ProtectedRoute><Home /></ProtectedRoute>
               ) : (
@@ -157,6 +172,7 @@ function AppContent() {
             <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
             <Route path="/bedtime" element={<ProtectedRoute><Bedtime /></ProtectedRoute>} />
           </Routes>
+          </div>
         </Suspense>
 
         {!isAuthPage && <BottomNav />}

@@ -390,3 +390,205 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.9;
   font-weight: 700;
 }
+
+/* ════════════════════════════════════════════════════════════════════════
+   Core animation system (appended) — transform/opacity only.
+   Springy press feedback, staggered page entrances, skeleton shimmer,
+   bottom sheet, gentle wiggle, visible focus, reduced-motion off switch.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ── Springy press: every button / link / tappable card ──────────────────
+   Upgrades .btn-press (defined earlier in @layer utilities; these
+   unlayered rules win) and gives plain buttons/links/cards the same feel.
+   Inline transforms from framer-motion still take precedence. */
+.btn-press,
+button:not(:disabled),
+a[href],
+[role="button"],
+.card-pop {
+  transition:
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s ease,
+    box-shadow 0.25s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-press:hover:not(:disabled),
+  button:hover:not(:disabled):not([class*="translate"]):not([class*="scale-"]):not(.bottom-sheet-backdrop),
+  .card-pop:hover {
+    transform: translateY(-1px) scale(1.025);
+  }
+  .card-pop:hover { transform: translateY(-5px) scale(1.01); }
+}
+
+.btn-press:active:not(:disabled),
+button:active:not(:disabled):not([class*="translate"]):not([class*="scale-"]):not(.bottom-sheet-backdrop),
+a[href]:active:not([class*="translate"]):not([class*="scale-"]),
+[role="button"]:active:not([class*="translate"]):not([class*="scale-"]) {
+  transform: translateY(1px) scale(0.94);
+  transition-duration: 0.08s;
+}
+
+/* Tappable cards press a touch softer than buttons. */
+a.glass-card:active,
+a.card-surface:active,
+button.glass-card:active,
+button.card-surface:active,
+[role="button"].glass-card:active,
+[role="button"].card-surface:active,
+.card-pop:active {
+  transform: scale(0.982);
+}
+
+/* ── Page entrance: staggered rise for children / sections ───────────────
+   fill-mode backwards (not forwards) so no transform is retained after
+   the entrance — a retained transform would become the containing block
+   for position:fixed modals inside the page. */
+@keyframes siraaj-rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.siraaj-page > *,
+.siraaj-page > * > section,
+.siraaj-page > * > article {
+  animation: siraaj-rise 0.55s cubic-bezier(0.22, 1.36, 0.36, 1) backwards;
+}
+.siraaj-page > *:nth-child(2),
+.siraaj-page > * > section:nth-of-type(2) { animation-delay: 0.06s; }
+.siraaj-page > *:nth-child(3),
+.siraaj-page > * > section:nth-of-type(3) { animation-delay: 0.12s; }
+.siraaj-page > *:nth-child(4),
+.siraaj-page > * > section:nth-of-type(4) { animation-delay: 0.18s; }
+.siraaj-page > *:nth-child(5),
+.siraaj-page > * > section:nth-of-type(5) { animation-delay: 0.24s; }
+.siraaj-page > *:nth-child(6),
+.siraaj-page > * > section:nth-of-type(6) { animation-delay: 0.30s; }
+.siraaj-page > *:nth-child(n + 7),
+.siraaj-page > * > section:nth-of-type(n + 7) { animation-delay: 0.36s; }
+
+/* ── Skeleton shimmer ──────────────────────────────────────────────────── */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(11 61 46 / 0.10);
+}
+.dark .skeleton { background-color: rgb(255 255 255 / 0.10); }
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgb(255 255 255 / 0.55) 50%,
+    transparent 80%
+  );
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+.dark .skeleton::after {
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgb(255 255 255 / 0.14) 50%,
+    transparent 80%
+  );
+}
+@keyframes skeleton-shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* ── Bottom sheet (see BottomSheet in components/motion.jsx) ───────────── */
+.bottom-sheet-backdrop {
+  background: rgb(4 23 15 / 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.bottom-sheet {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  max-height: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.65rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: var(--color-cream-50);
+  color: var(--color-palm-950);
+  box-shadow: 0 -18px 50px -18px rgb(4 23 15 / 0.45);
+  will-change: transform;
+}
+.dark .bottom-sheet {
+  background: var(--color-night-900);
+  color: var(--color-starlight);
+}
+@media (min-width: 640px) {
+  .bottom-sheet {
+    inset-inline: auto;
+    left: 50%;
+    width: min(32rem, calc(100vw - 2rem));
+    /* framer-motion owns transform while animating; margin centres it
+       without a translateX that would fight the sheet's y spring. */
+    margin-left: max(-16rem, calc(-50vw + 1rem));
+    border-radius: 1.75rem;
+    bottom: 1rem;
+  }
+}
+.bottom-sheet-handle {
+  width: 2.75rem;
+  height: 0.32rem;
+  margin: 0.15rem auto 0.9rem;
+  border-radius: 9999px;
+  background: rgb(11 61 46 / 0.22);
+}
+.dark .bottom-sheet-handle { background: rgb(255 255 255 / 0.25); }
+
+/* ── Gentle wiggle (attention without shouting) ────────────────────────── */
+@keyframes gentle-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-3deg) scale(1.04); }
+  45% { transform: rotate(3deg) scale(1.04); }
+  70% { transform: rotate(-2deg) scale(1.02); }
+}
+.gentle-wiggle {
+  animation: gentle-wiggle 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: 50% 85%;
+}
+
+/* ── Visible keyboard focus ────────────────────────────────────────────── */
+:focus-visible {
+  outline: 3px solid var(--color-gold-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ── Reduced motion: everything above switches off ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .siraaj-page > *,
+  .siraaj-page > * > section,
+  .siraaj-page > * > article,
+  .gentle-wiggle {
+    animation: none !important;
+  }
+  .skeleton::after { animation: none !important; opacity: 0; }
+  .btn-press,
+  button,
+  a[href],
+  [role="button"],
+  .card-pop {
+    transition: none !important;
+  }
+  .btn-press:hover, .btn-press:active,
+  button:hover, button:active,
+  a[href]:active,
+  [role="button"]:active,
+  .card-pop:hover, .card-pop:active {
+    transform: none !important;
+  }
+}

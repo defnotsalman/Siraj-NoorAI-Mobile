@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Trophy, Loader2, Flame, Star, BookOpen, BookHeart, Medal, Brain,
+  Trophy, Flame, Star, BookOpen, BookHeart, Medal, Brain,
   Sparkles, MoonStar, Lock, CheckCircle2, Target, Mic, ArrowRight,
   ShieldCheck, History,
 } from 'lucide-react';
@@ -9,6 +9,8 @@ import useAuth from '../hooks/useAuth';
 import { supabase } from '../supabase/supabaseClient';
 import { getRecitationAttempts, getMistakeStats } from '../services/recitationHistory';
 import { safeParseArray } from '../utils/safeStorage.js';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger, ProgressRing, SkeletonCard } from '../components/motion';
 
 /**
  * "Your Journey" — the personal leaderboard (Phase 3).
@@ -122,8 +124,9 @@ export default function Leaderboard() {
 
   if (loading || !profile) {
     return (
-      <div className="flex h-[60vh] items-center justify-center">
-        <Loader2 className="animate-spin text-amber-500" size={40} />
+      <div className="max-w-5xl mx-auto px-4 py-8 space-y-4">
+        <NoorMascot state="thinking" size={96} className="mx-auto block" />
+        <SkeletonCard /><SkeletonCard />
       </div>
     );
   }
@@ -186,6 +189,7 @@ export default function Leaderboard() {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-palm-950 dark:text-white mb-2 flex items-center gap-3">
+          <NoorMascot state="celebrate" size={64} className="shrink-0" />
           <Trophy className="text-gold-500" /> Your Journey
         </h1>
         <p className="text-slate-500 dark:text-slate-400 font-medium">
@@ -200,6 +204,7 @@ export default function Leaderboard() {
           <div className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border-4 border-gold-400/50 flex items-center justify-center text-4xl shrink-0 relative">
             <span>{profile?.avatar || '⭐'}</span>
           </div>
+          <ProgressRing value={xpInCurrentLevel} max={100} size={76} className="shrink-0 bg-white/90 rounded-full" />
           <div className="flex-1 text-center sm:text-left w-full">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
               <h2 className="text-2xl font-black">{profile?.displayName}</h2>
@@ -226,7 +231,7 @@ export default function Leaderboard() {
       </div>
 
       {/* Stat cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
+      <Stagger itemClassName="h-full" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
         {statCards.map((s) => {
           const Icon = s.icon;
           return (
@@ -237,7 +242,7 @@ export default function Leaderboard() {
             </div>
           );
         })}
-      </div>
+      </Stagger>
 
       {/* Recitation journey */}
       <div className="card-surface rounded-[2rem] p-6 mb-6">

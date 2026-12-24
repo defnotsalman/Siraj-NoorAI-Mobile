@@ -9,6 +9,8 @@ import { getHifzLog, HIFZ_LOG_EVENT } from '../services/hifzLog';
 import { getAyahBookmarks, AYAH_BOOKMARKS_EVENT } from '../services/ayahBookmarks';
 import { summarizeLocalProgress } from '../utils/parentLocalProgress';
 import WeeklyReportCard from '../components/WeeklyReportCard';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger, CountUp, SkeletonCard } from '../components/motion';
 
 /** Read this device's local logs and summarize them (Phase 12). */
 function readLocalProgress() {
@@ -91,6 +93,7 @@ export default function Parent() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-palm-950 dark:text-white mb-2 flex items-center gap-3">
+          <NoorMascot state="idle" size={60} className="shrink-0" />
           <ShieldCheck className="text-palm-600 dark:text-gold-500" />
           Parent Dashboard
         </h1>
@@ -100,7 +103,7 @@ export default function Parent() {
       </div>
 
       {/* Summary cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <Stagger itemClassName="h-full" className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <div className="card-surface rounded-3xl p-5 card-pop">
           <BookOpen className="text-palm-600 dark:text-emerald-400 mb-2" size={20} />
           <p className="text-2xl font-black text-palm-950 dark:text-white">{storiesCompleted ?? profile?.storiesRead ?? 0}</p>
@@ -108,20 +111,20 @@ export default function Parent() {
         </div>
         <div className="card-surface rounded-3xl p-5 card-pop">
           <Mic className="text-palm-500 dark:text-palm-400 mb-2" size={20} />
-          <p className="text-2xl font-black text-palm-950 dark:text-white">{attempts.length}</p>
+          <p className="text-2xl font-black text-palm-950 dark:text-white"><CountUp value={attempts.length} /></p>
           <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Recitation attempts</p>
         </div>
         <div className="card-surface rounded-3xl p-5 card-pop">
           <Star className="text-gold-500 mb-2" size={20} />
-          <p className="text-2xl font-black text-palm-950 dark:text-white">{profile?.xp ?? 0} XP</p>
+          <p className="text-2xl font-black text-palm-950 dark:text-white"><CountUp value={profile?.xp ?? 0} /> XP</p>
           <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Level {Math.floor((profile?.xp || 0) / 100) + 1}</p>
         </div>
         <div className="card-surface rounded-3xl p-5 card-pop">
           <Flame className="text-orange-500 dark:text-orange-400 mb-2" size={20} />
-          <p className="text-2xl font-black text-palm-950 dark:text-white">{profile?.streak ?? 0} days</p>
+          <p className="text-2xl font-black text-palm-950 dark:text-white"><CountUp value={profile?.streak ?? 0} /> days</p>
           <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Learning streak</p>
         </div>
-      </div>
+      </Stagger>
 
       <WeeklyReportCard childName={childName} xp={profile?.xp ?? 0} streak={profile?.streak ?? 0} />
 

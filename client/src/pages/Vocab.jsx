@@ -4,6 +4,8 @@ import Flashcard from '../components/Vocab/Flashcard';
 import MatchingGame from '../components/Vocab/MatchingGame';
 import { Search, Sparkles, Gamepad2, BookOpen, Bookmark } from 'lucide-react';
 import { safeParseArray } from '../utils/safeStorage.js';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger } from '../components/motion';
 
 function Vocab() {
   const [mode, setMode] = useState('explorer'); // 'explorer' | 'game'
@@ -58,6 +60,7 @@ function Vocab() {
             </p>
           </div>
 
+          <NoorMascot state="happy" size={110} className="shrink-0 hidden lg:block" />
           {/* Mode Selector Tabs */}
           <div className="flex w-full sm:w-auto bg-[#111420]/80 p-2 rounded-3xl border border-white/10 shrink-0 shadow-inner">
             <button
@@ -134,7 +137,7 @@ function Vocab() {
 
           {/* Flashcards Grid */}
           {filteredVocab.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Stagger itemClassName="h-full" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredVocab.map((item) => (
                 <Flashcard
                   key={item.id}
@@ -143,12 +146,10 @@ function Vocab() {
                   onToggleFavorite={toggleFavorite}
                 />
               ))}
-            </div>
+            </Stagger>
           ) : (
             <div className="bg-[#131722] border border-white/10 rounded-3xl p-12 text-center my-12">
-              <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-4 text-3xl">
-                🔍
-              </div>
+              <NoorMascot state="thinking" size={104} className="mx-auto mb-4" />
               <h3 className="text-xl font-bold text-white mb-2">No Words Found</h3>
               <p className="text-slate-400 text-sm max-w-md mx-auto mb-6">
                 Try searching for a different word or clear your category filter to explore all Quranic vocabulary.

@@ -3,10 +3,12 @@ import API_BASE from '../services/api';
 import StoryCard from "../components/StoryCard";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
-import { Bookmark, Loader2, AlertCircle, Trash2, ArrowRight, BookOpen } from "lucide-react";
+import { Bookmark, AlertCircle, Trash2, ArrowRight, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getAyahBookmarks, removeAyahBookmark, AYAH_BOOKMARKS_EVENT } from "../services/ayahBookmarks";
 import { safeParseArray } from '../utils/safeStorage.js';
+import NoorMascot from "../components/NoorMascot";
+import { Stagger, SkeletonCard } from "../components/motion";
 
 function Bookmarks() {
   const [stories, setStories] = useState([]);
@@ -62,8 +64,9 @@ function Bookmarks() {
   if (loading) {
     return (
       <div className="min-h-[70vh] flex flex-col justify-center items-center text-white">
-        <Loader2 size={64} className="text-amber-400 animate-spin mb-6" />
-        <h2 className="text-2xl font-bold text-amber-300">Loading your bookmarks...</h2>
+        <NoorMascot state="thinking" size={96} className="mb-6" />
+        <h2 className="text-2xl font-bold text-amber-300 mb-8">Loading your bookmarks...</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full max-w-3xl px-4"><SkeletonCard /><SkeletonCard /><SkeletonCard /></div>
       </div>
     );
   }
@@ -106,7 +109,7 @@ function Bookmarks() {
               </span>
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <Stagger itemClassName="h-full" className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {ayahBookmarks.map((b) => (
               <div
                 key={`${b.surahNumber}:${b.ayahNumber}`}
@@ -137,7 +140,7 @@ function Bookmarks() {
                 </Link>
               </div>
             ))}
-          </div>
+          </Stagger>
         </div>
       )}
 
@@ -151,14 +154,14 @@ function Bookmarks() {
       </div>
 
       {filteredStories.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+        <Stagger itemClassName="h-full" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
           {filteredStories.map((story) => (
             <StoryCard key={story.id} story={story} />
           ))}
-        </div>
+        </Stagger>
       ) : (
         <div className="text-center py-20 px-6 glass-panel rounded-3xl mt-8">
-          <div className="text-6xl mb-4 opacity-50">🔍</div>
+          <NoorMascot state="idle" size={112} className="mx-auto mb-4" />
           <h3 className="text-2xl font-bold text-white mb-2">No bookmarks found</h3>
           <p className="text-slate-400 mb-6">You haven't bookmarked any stories matching this filter.</p>
           <Link to="/stories" className="bg-amber-500 text-slate-900 px-6 py-3 rounded-full font-bold">

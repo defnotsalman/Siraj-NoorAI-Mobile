@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { History, Loader2, BookOpen, Target, EyeOff } from 'lucide-react';
+import { History, BookOpen, Target, EyeOff } from 'lucide-react';
 import useAuth from '../hooks/useAuth';
 import { getRecitationAttempts, getMistakeStats } from '../services/recitationHistory';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger, SkeletonCard } from '../components/motion';
 
 function StatBars({ items, labelKey, barClass }) {
   if (!items || items.length === 0) return null;
@@ -54,8 +56,9 @@ export default function RecitationHistory() {
 
   if (loading) {
     return (
-      <div className="flex h-[60vh] items-center justify-center">
-        <Loader2 className="animate-spin text-amber-500" size={40} />
+      <div className="max-w-4xl mx-auto px-4 py-8 space-y-4">
+        <NoorMascot state="listening" size={92} className="mx-auto block" />
+        <SkeletonCard /><SkeletonCard />
       </div>
     );
   }
@@ -64,6 +67,7 @@ export default function RecitationHistory() {
     <div className="max-w-4xl mx-auto px-4 py-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
+          <NoorMascot state="listening" size={60} className="shrink-0" />
           <History className="text-amber-500" />
           Recitation History
         </h1>
@@ -72,7 +76,7 @@ export default function RecitationHistory() {
 
       {attempts.length === 0 ? (
         <div className="bg-[#141824] rounded-2xl p-8 border border-white/5 text-center">
-          <BookOpen className="text-slate-500 mx-auto mb-4" size={40} />
+          <NoorMascot state="idle" size={112} className="mx-auto mb-4" />
           <h2 className="text-white font-semibold mb-2">No practice attempts yet</h2>
           <p className="text-slate-400 text-sm mb-6">
             Open a Surah, press the microphone in Practice Recitation, and your graded attempts will appear here.
@@ -116,7 +120,7 @@ export default function RecitationHistory() {
           {/* Attempts list */}
           <div className="bg-[#141824] rounded-2xl p-6 border border-white/5">
             <h2 className="text-white font-semibold mb-4">Past Attempts</h2>
-            <div className="divide-y divide-white/5">
+            <Stagger className="divide-y divide-white/5">
               {attempts.map((a) => (
                 <div key={a.id} className="py-3.5 flex items-center justify-between gap-4">
                   <div className="text-left">
@@ -143,7 +147,7 @@ export default function RecitationHistory() {
                   </div>
                 </div>
               ))}
-            </div>
+            </Stagger>
           </div>
         </div>
       )}

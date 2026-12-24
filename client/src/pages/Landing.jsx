@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import API_BASE from '../services/api';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform, animate, useInView } from 'framer-motion';
+import NoorMascot from '../components/NoorMascot';
 import { BookOpen, Sparkles, Bot, Trophy, ArrowRight, ShieldCheck, Heart, Star, MessageSquare, HelpCircle, ChevronDown, X, Users, Shield, Compass, BookMarked, Mail, CheckCircle2, Hash, Camera, MessageCircle } from 'lucide-react';
 
 const fadeUpVariant = {
@@ -256,6 +257,7 @@ export default function Landing() {
             <Sparkles size={14} className="sm:w-4 sm:h-4" /> A New Way to Learn
           </motion.div>
           
+          <NoorMascot state="happy" size={168} className="mb-2" />
           <motion.h1 
             initial="hidden"
             animate="visible"

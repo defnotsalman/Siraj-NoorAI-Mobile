@@ -1,6 +1,7 @@
 import RegisterForm from "../components/Auth/RegisterForm";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
+import NoorMascot from "../components/NoorMascot";
 
 function Register() {
   return (
@@ -30,7 +31,8 @@ function Register() {
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent opacity-60 group-hover/card:opacity-100 transition-opacity duration-700"></div>
 
         <div className="flex flex-col items-center mb-8 relative z-10">
-          <div className="mb-5 group-hover/card:scale-110 group-hover/card:rotate-[2deg] transition-transform duration-500">
+          <div className="mb-5 flex items-end gap-3 group-hover/card:scale-110 group-hover/card:rotate-[2deg] transition-transform duration-500">
+            <NoorMascot state="idle" size={88} />
             <img
               src="/logo.png"
               alt="SIRAAJ Logo"

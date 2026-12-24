@@ -3,6 +3,7 @@ import API_BASE from '../../services/api';
 import ChatBubble from "./ChatBubble";
 import MessageInput from "./MessageInput";
 import { Sparkles } from 'lucide-react';
+import NoorMascot from "../NoorMascot";
 
 function AIChat({ storyId, storyTitle }) {
   const [messages, setMessages] = useState([
@@ -104,9 +105,7 @@ function AIChat({ storyId, storyTitle }) {
         
         {messages.length === 1 && !isTyping ? (
           <div className="flex flex-col items-center justify-center h-full animate-in fade-in zoom-in duration-700 pb-10">
-             <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-palm-500 via-palm-500 to-pink-500 flex items-center justify-center shadow-[0_10px_40px_rgba(168,85,247,0.4)] mb-6 border border-white/20">
-               <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
-             </div>
+             <NoorMascot state="listening" size={112} className="mb-6" />
              
              <h2 className="text-3xl md:text-4xl font-black text-white mb-3 tracking-tight drop-shadow-md">SIRAAJ AI</h2>
              <p className="text-slate-300 text-center max-w-lg mb-10 text-sm md:text-base leading-relaxed">
@@ -151,9 +150,7 @@ function AIChat({ storyId, storyTitle }) {
             ))}
             {isTyping && (
               <div className="flex gap-3 mb-6 justify-start">
-                <div className="w-10 h-10 rounded-full bg-palm-500 flex items-center justify-center text-white shrink-0 shadow-lg border border-palm-400">
-                  <span className="text-xl leading-none -mt-1 font-serif">*</span>
-                </div>
+                <NoorMascot state="thinking" size={44} className="shrink-0" />
                 <div className="bg-white/10 text-slate-100 rounded-3xl rounded-tl-sm px-6 py-4 backdrop-blur-md border border-white/10 shadow-lg flex items-center gap-1">
                   <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></span>
                   <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></span>

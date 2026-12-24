@@ -11,6 +11,8 @@ import {
   togglePrayer,
   encouragementFor,
 } from '../services/prayerLog';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger, CountUp, ProgressRing, celebrateStars } from '../components/motion';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Prayers — kids' Namaz tracker (Phase 8). Five big tappable cards for
@@ -69,6 +71,7 @@ export default function Prayers() {
   const handleToggle = (prayerId) => {
     const { done, firstTime } = togglePrayer(prayerId, dateKey());
     if (done && firstTime) awardXp();
+    if (done && todayDone.length === 4) celebrateStars();
   };
 
   const count = todayDone.length;
@@ -77,6 +80,7 @@ export default function Prayers() {
     <div className="max-w-7xl mx-auto px-4 pt-8 md:pt-12 pb-16">
       {/* Header */}
       <div className="text-center mb-8">
+        <NoorMascot state={count === 5 ? 'celebrate' : 'happy'} size={104} className="mx-auto mb-3" />
         <span className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-gold-700 dark:text-gold-300 bg-gold-400/15 border border-gold-400/40 px-3 py-1 rounded-full mb-3">
           <MoonStar size={14} /> Namaz Tracker
         </span>
@@ -96,8 +100,9 @@ export default function Prayers() {
             Aaj ki Namazain
           </h2>
           <span className="text-sm font-black bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 px-4 py-1.5 rounded-full border border-palm-600/20 dark:border-palm-400/30">
-            {count} of 5
+            <CountUp value={count} /> of 5
           </span>
+          <ProgressRing value={count} max={5} size={60} />
         </div>
 
         <div className="w-full bg-palm-600/10 dark:bg-white/10 h-4 rounded-full overflow-hidden mb-5">
@@ -117,7 +122,7 @@ export default function Prayers() {
           </p>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <Stagger itemClassName="h-full" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {PRAYERS.map((prayer) => {
             const Icon = PRAYER_ICONS[prayer.id];
             const done = todayDone.includes(prayer.id);
@@ -157,7 +162,7 @@ export default function Prayers() {
               </button>
             );
           })}
-        </div>
+        </Stagger>
       </div>
 
       {/* Weekly view */}

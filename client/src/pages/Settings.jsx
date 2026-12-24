@@ -4,6 +4,7 @@ import { ArrowRight, Clock3, LockKeyhole, MoonStar, RefreshCw, Settings as Setti
 import { BUNDLE_VERSION } from '../version';
 import { checkForOtaUpdate, getOtaStatus } from '../services/otaUpdate';
 import ParentGate from '../components/ParentGate';
+import NoorMascot from '../components/NoorMascot';
 import {
   getQaidaAutoplay,
   getTimeLimitMin,
@@ -79,6 +80,7 @@ function SettingsInner() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
       <h1 className="text-3xl font-black text-palm-950 dark:text-white mb-2 flex items-center gap-3">
+        <NoorMascot state="idle" size={60} className="shrink-0" />
         <SettingsIcon className="text-gold-500" /> Settings
       </h1>
       <p className="text-slate-600 dark:text-slate-300 mb-6">Walidain ke controls — sab kuch isi phone par save hota hai.</p>

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { X, BookOpen, Volume2, Square } from 'lucide-react';
+import NoorMascot from '../NoorMascot';
+import { BottomSheet } from '../motion';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // WordMeaningSheet — friendly bottom sheet shown when a child taps a word in
@@ -34,8 +36,7 @@ export default function WordMeaningSheet({ selection, onClose }) {
 
   useEffect(() => stopAudio, []);
 
-  if (!selection) return null;
-  const { word, info } = selection;
+  const { word, info } = selection || {};
 
   const togglePlay = () => {
     if (!info?.audioUrl) return;
@@ -59,15 +60,8 @@ export default function WordMeaningSheet({ selection, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-end justify-center" role="dialog" aria-modal="true">
-      {/* Backdrop */}
-      <button
-        aria-label="Close word meaning"
-        onClick={handleClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-[2px] cursor-pointer"
-      />
-      {/* Sheet */}
-      <div className="relative w-full max-w-3xl max-h-[85dvh] overflow-y-auto bg-gradient-to-b from-[#0a4a30] to-[#053624] border-t-2 border-x border-amber-400/50 rounded-t-3xl px-6 pt-5 pb-[max(2rem,env(safe-area-inset-bottom))] shadow-[0_-10px_40px_rgba(0,0,0,0.5)] animate-fade-in-up">
+    <BottomSheet open={Boolean(selection)} onClose={handleClose} title="Word Explorer">
+      <div className="relative max-h-[75dvh] overflow-y-auto bg-gradient-to-b from-[#0a4a30] to-[#053624] border border-amber-400/50 rounded-3xl px-6 pt-5 pb-8">
         <button
           onClick={handleClose}
           aria-label="Close"
@@ -78,6 +72,7 @@ export default function WordMeaningSheet({ selection, onClose }) {
 
         <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider mb-3">
           <BookOpen size={14} /> Word Explorer
+          <NoorMascot state="listening" size={44} className="ml-auto" />
         </div>
 
         <div className="text-center">
@@ -121,6 +116,6 @@ export default function WordMeaningSheet({ selection, onClose }) {
           )}
         </div>
       </div>
-    </div>
+    </BottomSheet>
   );
 }

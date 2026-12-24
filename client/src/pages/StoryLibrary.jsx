@@ -3,7 +3,8 @@ import API_BASE from '../services/api';
 import { fetchJsonCached } from '../services/offlineCache';
 import { Link } from "react-router-dom";
 import StoryCard from "../components/StoryCard";
-import { Sparkles, ArrowRight, Loader2 } from "lucide-react";
+import { Sparkles, ArrowRight } from "lucide-react";
+import { Stagger, SkeletonCard } from "../components/motion";
 
 function StoryLibrary() {
   const [stories, setStories] = useState([]);
@@ -68,15 +69,15 @@ function StoryLibrary() {
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-20 text-gold-500">
-          <Loader2 size={48} className="animate-spin" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <SkeletonCard /><SkeletonCard /><SkeletonCard />
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <Stagger itemClassName="h-full" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {stories.map((story) => (
             <StoryCard key={story.id} story={story} />
           ))}
-        </div>
+        </Stagger>
       )}
 
       <div className="mt-10 flex justify-center md:hidden">

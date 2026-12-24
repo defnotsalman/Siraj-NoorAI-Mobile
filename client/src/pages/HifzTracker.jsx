@@ -4,6 +4,8 @@ import { BookMarked, BookOpen, Check, RotateCcw, Sprout, Star } from 'lucide-rea
 import { AuthContext } from '../context/AuthContext';
 import { updateUserProfile } from '../services/profile';
 import { HIFZ_SURAHS, HIFZ_TOTAL } from '../data/hifzSurahs';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger, CountUp, ProgressRing } from '../components/motion';
 import {
   HIFZ_LOG_EVENT,
   STATUS_LEARNING,
@@ -98,6 +100,7 @@ export default function HifzTracker() {
     <div className="max-w-7xl mx-auto px-4 pt-8 md:pt-12 pb-16">
       {/* Header */}
       <div className="text-center mb-8">
+        <NoorMascot state="happy" size={104} className="mx-auto mb-3" />
         <span className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-gold-700 dark:text-gold-300 bg-gold-400/15 border border-gold-400/40 px-3 py-1 rounded-full mb-3">
           <BookMarked size={14} /> Hifz Tracker
         </span>
@@ -118,8 +121,9 @@ export default function HifzTracker() {
             Kitni suratein yaad hain?
           </h2>
           <span className="text-sm font-black bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 px-4 py-1.5 rounded-full border border-palm-600/20 dark:border-palm-400/30">
-            {counts.memorized} of {HIFZ_TOTAL} yaad
+            <CountUp value={counts.memorized} /> of {HIFZ_TOTAL} yaad
           </span>
+          <ProgressRing value={counts.memorized} max={HIFZ_TOTAL} size={68} />
         </div>
         <div className="w-full bg-palm-600/10 dark:bg-white/10 h-4 rounded-full overflow-hidden mb-5">
           <div
@@ -204,7 +208,7 @@ export default function HifzTracker() {
           Is list mein abhi koi surah nahi — &quot;Saari&quot; dabao aur ek surah chuno 🌱
         </p>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <Stagger itemClassName="h-full" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {visible.map((surah) => {
             const status = statusOf(log, surah.number);
             const entry = log[String(surah.number)];
@@ -287,7 +291,7 @@ export default function HifzTracker() {
               </div>
             );
           })}
-        </div>
+        </Stagger>
       )}
     </div>
   );

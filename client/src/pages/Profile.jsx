@@ -6,6 +6,8 @@ import RewardShop, { SHOP_ITEMS } from '../components/Profile/RewardShop';
 import Achievements from '../components/Achievements';
 import { User, LogOut, Edit3, Loader2, AlertCircle, Save, Trophy, ShoppingBag, Flame, Star, Sparkles, ShieldCheck, History, MoonStar, Palette } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import NoorMascot from '../components/NoorMascot';
+import { CountUp, ProgressRing } from '../components/motion';
 
 const AVATARS = ["👦", "👧", "🦁", "🐢", "🐦", "🌙", "⭐", "🚀", "👑", "🦸", "🥷", "🐉", "🧙"];
 
@@ -25,7 +27,7 @@ export default function Profile() {
   if (!profile) {
     return (
       <div className="pt-32 px-4 pb-32 min-h-screen text-center flex flex-col items-center justify-center">
-        <Loader2 size={64} className="text-amber-400 animate-spin mb-6 drop-shadow-[0_0_15px_rgba(251,191,36,0.5)]" />
+        <NoorMascot state="thinking" size={104} className="mb-6" />
         <h2 className="text-3xl font-black text-gradient-brand animate-pulse">Loading Hero Hub...</h2>
       </div>
     );
@@ -95,6 +97,7 @@ export default function Profile() {
               </div>
             </div>
 
+            <NoorMascot state="happy" size={88} className="shrink-0 hidden sm:block" />
             <div>
               {profile.equippedTitle && (
                 <span className="inline-block text-xs font-black text-gold-300 bg-gold-400/15 border border-gold-400/40 px-3 py-1 rounded-full mb-2 shadow-sm">
@@ -117,27 +120,29 @@ export default function Profile() {
             <div className="bg-white/10 border border-white/15 p-4 rounded-3xl text-center min-w-[90px] md:min-w-[110px] hover:border-gold-400/50 transition-colors">
               <Star className="w-5 h-5 text-amber-400 fill-amber-400 mx-auto mb-1" />
               <span className="text-[10px] text-palm-100/80 font-bold uppercase tracking-wider block">Total XP</span>
-              <span className="text-xl md:text-2xl font-black text-amber-400">{totalXp}</span>
+              <span className="text-xl md:text-2xl font-black text-amber-400"><CountUp value={totalXp} /></span>
             </div>
 
             {/* Streak Box */}
             <div className="bg-white/10 border border-white/15 p-4 rounded-3xl text-center min-w-[90px] md:min-w-[110px] hover:border-orange-400/50 transition-colors">
               <Flame className="w-5 h-5 text-orange-500 fill-orange-500 mx-auto mb-1 animate-pulse" />
               <span className="text-[10px] text-palm-100/80 font-bold uppercase tracking-wider block">Streak</span>
-              <span className="text-xl md:text-2xl font-black text-orange-400">{streakCount}d</span>
+              <span className="text-xl md:text-2xl font-black text-orange-400"><CountUp value={streakCount} />d</span>
             </div>
 
             {/* Stories Read Box */}
             <div className="bg-white/10 border border-white/15 p-4 rounded-3xl text-center min-w-[90px] md:min-w-[110px] hover:border-emerald-300/50 transition-colors">
               <ShieldCheck className="w-5 h-5 text-emerald-400 mx-auto mb-1" />
               <span className="text-[10px] text-palm-100/80 font-bold uppercase tracking-wider block">Stories</span>
-              <span className="text-xl md:text-2xl font-black text-emerald-400">{profile.storiesRead || 0}</span>
+              <span className="text-xl md:text-2xl font-black text-emerald-400"><CountUp value={profile.storiesRead || 0} /></span>
             </div>
           </div>
         </div>
 
         {/* Level XP Progress Bar */}
-        <div className="mt-6 pt-6 border-t border-white/15 relative z-10">
+        <div className="mt-6 pt-6 border-t border-white/15 relative z-10 flex items-center gap-4">
+          <ProgressRing value={xpInCurrentLevel} max={100} size={64} className="shrink-0 bg-white/90 rounded-full" />
+          <div className="flex-1">
           <div className="flex justify-between items-center text-xs font-bold mb-2">
             <span className="text-palm-50">Level {currentLevel} Scholar Progress</span>
             <span className="text-amber-400">{xpInCurrentLevel} / 100 XP to Lvl {currentLevel + 1}</span>
@@ -147,6 +152,7 @@ export default function Profile() {
               className="bg-gradient-to-r from-amber-400 to-amber-500 h-full rounded-full transition-all duration-500 shadow-[0_0_15px_rgba(245,158,11,0.5)]" 
               style={{ width: `${xpInCurrentLevel}%` }}
             />
+          </div>
           </div>
         </div>
       </div>

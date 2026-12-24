@@ -3,6 +3,8 @@ import { BookOpenCheck, Check, ChevronLeft, ChevronRight, Volume2, X } from 'luc
 import { AuthContext } from '../context/AuthContext';
 import { updateUserProfile } from '../services/profile';
 import MouthDiagram from '../components/qaida/MouthDiagram';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger, ProgressRing, celebrateStars } from '../components/motion';
 import { playQaidaAudio, playQaidaClip } from '../services/qaidaAudio';
 import { getQaidaAutoplay } from '../services/trustPack';
 import {
@@ -115,11 +117,13 @@ export default function NooraniQaida() {
 
   const learnSelected = () => {
     if (!selected) return;
+    if (!log.letters[selected.letter]) celebrateStars();
     awardXp(markLetterLearned(selected.letter));
     setLog(getQaidaLog());
   };
 
   const completeLesson = () => {
+    if (!log.lessons[lessonId]) celebrateStars();
     awardXp(markLessonDone(lessonId));
     setLog(getQaidaLog());
   };
@@ -132,6 +136,10 @@ export default function NooraniQaida() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-6 pb-28">
       <header className="mb-5">
+        <div className="flex items-start justify-between gap-4">
+          <NoorMascot state="wave" size={92} className="shrink-0" />
+          <ProgressRing value={counts.learned} max={QAIDA_TOTAL} size={72} />
+        </div>
         <div className="flex items-center gap-2 text-palm-700 dark:text-gold-300 font-black uppercase tracking-wider text-sm">
           <span className="w-9 h-9 rounded-full bg-gold-400/20 border border-gold-400/40 flex items-center justify-center">
             <BookOpenCheck size={18} className="text-gold-600 dark:text-gold-400" />
@@ -193,7 +201,7 @@ export default function NooraniQaida() {
         <p className="text-slate-600 dark:text-slate-300 mb-4">{lesson.subtitle}</p>
 
         {lessonId === 'letters' && (
-          <div dir="rtl" className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+          <div dir="rtl"><Stagger itemClassName="h-full" className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
             {QAIDA_LETTERS.map((l) => (
               <button key={l.letter} onClick={() => openLetter(l)} className={tileClass} aria-label={`${l.name} seekho`}>
                 {log.letters[l.letter] && (
@@ -205,7 +213,7 @@ export default function NooraniQaida() {
                 <span dir="ltr" className="text-sm font-bold text-slate-600 dark:text-slate-300">{l.name}</span>
               </button>
             ))}
-          </div>
+          </Stagger></div>
         )}
 
         {lessonId === 'joined' && (

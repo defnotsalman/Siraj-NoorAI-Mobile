@@ -6,11 +6,12 @@ import AIChat from "../components/AI/AIChat";
 import ProgressBar from "../components/ProgressBar";
 import AudioPlayer from "../components/AudioPlayer";
 import EnglishAudioPlayer from "../components/EnglishAudioPlayer";
-import { Volume2, VolumeX, Bot, ClipboardList, Bookmark, ArrowLeft, Loader2, Sparkles, Play, Film, X } from "lucide-react";
+import { Volume2, VolumeX, Bot, ClipboardList, Bookmark, ArrowLeft, Sparkles, Play, Film, X } from "lucide-react";
 import useAuth from '../hooks/useAuth';
 import { updateUserProfile } from '../services/profile';
 import { markStoryAsRead } from '../services/progress';
-import confetti from 'canvas-confetti';
+import NoorMascot from '../components/NoorMascot';
+import { celebrateStars } from '../components/motion';
 import { getStoryTimingUrl } from '../services/speech';
 import { getStoryVideoUrl } from '../utils/storyVideos';
 import { safeParseArray } from '../utils/safeStorage.js';
@@ -157,13 +158,7 @@ function StoryDetails() {
 
       if (refreshProfile) refreshProfile();
 
-      confetti({
-        particleCount: 150,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#f59e0b', '#10b981', '#3b82f6', '#239668', '#ec4899'],
-        zIndex: 9999
-      });
+      celebrateStars();
 
       let unlocked = null;
       if (newReadCount === 1) unlocked = "First Story";
@@ -219,7 +214,7 @@ function StoryDetails() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[70vh]">
-        <Loader2 size={64} className="text-amber-400 animate-spin mb-6" />
+        <NoorMascot state="thinking" size={104} className="mb-6" />
         <h2 className="text-2xl font-bold text-amber-300">Loading your story...</h2>
       </div>
     );

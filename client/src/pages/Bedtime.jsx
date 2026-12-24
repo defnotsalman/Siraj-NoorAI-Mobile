@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Loader2, MoonStar, Pause, Play } from 'lucide-react';
+import { Loader2, Pause, Play } from 'lucide-react';
 import API_BASE from '../services/api';
 import { fetchJsonCached } from '../services/offlineCache';
 import { getStoryAudioUrl } from '../services/speech';
 import { getDailyDua } from '../data/dailyDuas';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger } from '../components/motion';
 
 // Bedtime audio mode (Phase 14 trust pack): dim screen, existing story
 // narration audio only (stories with hasAudio), sleep timer that stops
@@ -62,7 +64,7 @@ export default function Bedtime() {
     <div className="min-h-screen bg-palm-950 text-palm-50 px-4 py-10">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8">
-          <MoonStar size={44} className="mx-auto text-gold-400 mb-3" />
+          <NoorMascot state="sleeping" size={118} className="mx-auto mb-3" />
           <h1 className="text-3xl font-black mb-2">Sonay se pehle ki kahani</h1>
           <p className="text-palm-200/80 text-sm">Screen andheri hai, bas kahani suno aur so jao.</p>
         </div>
@@ -91,7 +93,7 @@ export default function Bedtime() {
         {stories === null ? (
           <div className="flex justify-center py-10"><Loader2 className="animate-spin text-gold-400" size={36} /></div>
         ) : (
-          <ul className="space-y-3">
+          <Stagger as="ul" className="space-y-3">
             {stories.map((story) => (
               <li key={story.id}>
                 <button type="button" onClick={() => toggle(story)}
@@ -108,7 +110,7 @@ export default function Bedtime() {
                 </button>
               </li>
             ))}
-          </ul>
+          </Stagger>
         )}
       </div>
     </div>

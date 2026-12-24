@@ -1,6 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import confetti from 'canvas-confetti';
+import NoorMascot from './NoorMascot';
+import { CountUp, celebrateStars } from './motion';
 import { BookOpenCheck, Check, Flame, HeartHandshake, MoonStar, Snowflake, Sparkles, Trophy } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import { updateUserProfile } from '../services/profile';
@@ -67,7 +68,7 @@ export default function DailyMission() {
     if (!celebratedRef.current) {
       celebratedRef.current = true;
       if (xp > 0) {
-        confetti({ particleCount: 90, spread: 75, origin: { y: 0.7 }, colors: ['#10b981', '#f59e0b', '#fbbf24', '#ffffff'] });
+        celebrateStars();
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -92,6 +93,7 @@ export default function DailyMission() {
               <span className="w-9 h-9 rounded-full bg-gold-400/20 border border-gold-400/40 flex items-center justify-center">
                 <Sparkles size={18} className="text-gold-600 dark:text-gold-400" />
               </span>
+              <NoorMascot state={mission.complete ? 'celebrate' : 'idle'} size={48} className="shrink-0" />
               Aaj ke 5 Minute
               <span className="text-[10px] bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 px-2.5 py-0.5 rounded-full border border-palm-600/20 dark:border-palm-400/30 normal-case tracking-normal font-bold">
                 Roz ka mission
@@ -100,7 +102,7 @@ export default function DailyMission() {
             <div className="flex items-center gap-2 flex-wrap">
               {streak > 0 && (
                 <span className="inline-flex items-center gap-1.5 text-sm font-black bg-gold-400/15 text-gold-700 dark:text-gold-300 px-3.5 py-1.5 rounded-full border border-gold-400/40">
-                  <Flame size={15} /> {streak} din ki streak
+                  <Flame size={15} /> <CountUp value={streak} /> din ki streak
                 </span>
               )}
               <span

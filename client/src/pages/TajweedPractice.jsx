@@ -1,11 +1,13 @@
 import { useContext, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, Gamepad2, Loader2, Palette, RotateCcw, Star, Trophy } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Gamepad2, Palette, RotateCcw, Star, Trophy } from 'lucide-react';
 import API_BASE from '../services/api';
 import { AuthContext } from '../context/AuthContext';
 import { updateUserProfile } from '../services/profile';
 import { DRILL_AYAHS, DRILL_POOL_SIZE } from '../data/drillAyahs';
 import { colorizeTajweed } from '../utils/tajweedColors';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger, celebrateStars } from '../components/motion';
 import {
   DRILL_RULES,
   ROUNDS_PER_SESSION,
@@ -151,6 +153,7 @@ export default function TajweedPractice() {
       setScore((s) => s + 1);
       setXpEarned((x) => x + result.xpAwarded);
       awardXp(result.xpAwarded);
+      celebrateStars();
       setFeedback({ kind: 'correct', text: `MashAllah! Sahi jawab! ⭐ +${result.xpAwarded} XP` });
     } else if (!result.alreadyAnswered) {
       setFeedback({ kind: 'retry', text: 'Dobara koshish karo — tum kar sakte ho.' });
@@ -175,6 +178,7 @@ export default function TajweedPractice() {
     <div className="max-w-7xl mx-auto px-4 pt-8 md:pt-12 pb-16">
       {/* Header */}
       <div className="text-center mb-8">
+        <NoorMascot state="thinking" size={100} className="mx-auto mb-3" />
         <span className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-gold-700 dark:text-gold-300 bg-gold-400/15 border border-gold-400/40 px-3 py-1 rounded-full mb-3">
           <Palette size={14} /> Tajweed Practice
         </span>
@@ -209,7 +213,7 @@ export default function TajweedPractice() {
 
       {mode === 'learn' && (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6">
+          <Stagger itemClassName="h-full" className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-6">
             {DRILL_RULES.map((rule) => (
               <div
                 key={rule.id}
@@ -256,7 +260,7 @@ export default function TajweedPractice() {
                 </div>
               </div>
             ))}
-          </div>
+          </Stagger>
 
           <div className="text-center">
             <button
@@ -278,7 +282,7 @@ export default function TajweedPractice() {
         <>
           {loadingAyahs && (
             <div className="min-h-[40vh] flex flex-col justify-center items-center text-center">
-              <Loader2 size={56} className="text-gold-500 animate-spin mb-4" />
+              <NoorMascot state="thinking" size={96} className="mb-4" />
               <p className="text-lg font-bold text-palm-950 dark:text-white">Ayahs tayyar ho rahi hain… 🌙</p>
             </div>
           )}

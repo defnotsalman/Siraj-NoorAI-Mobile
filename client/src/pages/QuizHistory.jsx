@@ -3,6 +3,8 @@ import API_BASE from '../services/api';
 import { Link } from 'react-router-dom';
 import { Brain, Trophy, Calendar, ChevronRight, BookOpen, Clock, Sparkles, Star } from 'lucide-react';
 import { safeParseArray } from '../utils/safeStorage.js';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger } from '../components/motion';
 
 export default function QuizHistory() {
   const [records, setRecords] = useState([]);
@@ -54,6 +56,7 @@ export default function QuizHistory() {
     <div className="max-w-4xl mx-auto px-4 py-8 relative">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
+          <NoorMascot state="happy" size={60} className="shrink-0" />
           <Brain className="text-amber-500" />
           Quiz Records
         </h1>
@@ -90,7 +93,7 @@ export default function QuizHistory() {
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse border border-amber-200"></span>
             Action Required: Pending Quizzes
           </h2>
-          <div className="grid gap-3">
+          <Stagger className="grid gap-3">
             {pendingStories.map(story => (
               <div key={story.id} className="glass-panel p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-amber-500/30 bg-gradient-to-r from-amber-500/10 to-orange-500/5 shadow-[0_0_15px_rgba(245,158,11,0.1)]">
                 <div>
@@ -105,7 +108,7 @@ export default function QuizHistory() {
                 </Link>
               </div>
             ))}
-          </div>
+          </Stagger>
         </div>
       )}
 
@@ -113,9 +116,7 @@ export default function QuizHistory() {
         <>
           {records.length === 0 && pendingStories.length === 0 ? (
             <div className="glass-panel rounded-[2rem] p-12 text-center flex flex-col items-center border border-white/5">
-              <div className="w-20 h-20 rounded-full bg-amber-500/10 flex items-center justify-center mb-6">
-                <Trophy className="w-10 h-10 text-amber-500 opacity-50" />
-              </div>
+              <NoorMascot state="idle" size={112} className="mb-6" />
               <h2 className="text-2xl font-bold text-white mb-2">No Quizzes Taken Yet</h2>
               <p className="text-slate-400 mb-8 max-w-md">
                 Read a story and take the quiz at the end to earn XP and see your scores here!

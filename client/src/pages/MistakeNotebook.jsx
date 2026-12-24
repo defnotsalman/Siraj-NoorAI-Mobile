@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpenCheck, Loader2, NotebookPen } from 'lucide-react';
+import { ArrowRight, NotebookPen } from 'lucide-react';
 import useAuth from '../hooks/useAuth';
 import { getMistakeRows } from '../services/recitationHistory';
 import { getLocalMistakes, groupMistakes } from '../services/mistakeNotebook';
+import NoorMascot from '../components/NoorMascot';
+import { Stagger, SkeletonCard } from '../components/motion';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MistakeNotebook — "Galtiyon ki Copy" (Phase 14). Recitation mistakes
@@ -37,8 +39,9 @@ export default function MistakeNotebook() {
 
   if (groups === null) {
     return (
-      <div className="flex h-[60vh] items-center justify-center">
-        <Loader2 className="animate-spin text-gold-500" size={40} />
+      <div className="max-w-4xl mx-auto px-4 py-8 space-y-4">
+        <NoorMascot state="thinking" size={88} className="mx-auto" />
+        <SkeletonCard /><SkeletonCard />
       </div>
     );
   }
@@ -65,7 +68,7 @@ export default function MistakeNotebook() {
 
       {total === 0 ? (
         <div className="card-surface rounded-[2rem] p-8 text-center">
-          <BookOpenCheck className="text-palm-600 dark:text-gold-400 mx-auto mb-4" size={40} />
+          <NoorMascot state="happy" size={116} className="mx-auto mb-4" />
           <h2 className="text-palm-900 dark:text-white font-bold text-lg mb-2">Abhi koi galti save nahi hui</h2>
           <p className="text-slate-600 dark:text-slate-300 text-sm mb-6">
             Koi Surah kholo, mic daba kar tilawat karo — jo alfaaz galat honge wo yahan qaiday ke saath nazar ayenge.
@@ -78,7 +81,7 @@ export default function MistakeNotebook() {
           </Link>
         </div>
       ) : (
-        <div className="space-y-4">
+        <Stagger className="space-y-4">
           {groups.map((g) => (
             <section key={g.rule} className="card-surface rounded-[2rem] p-6 relative overflow-hidden">
               <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
@@ -117,7 +120,7 @@ export default function MistakeNotebook() {
             Note: tumhari awaaz ki recording app mein save nahi hoti, is liye yahan apni awaaz dobara sunna mumkin nahi.
             Alfaaz aur qaida dekh kar mashq karna hi behtareen tareeqa hai.
           </p>
-        </div>
+        </Stagger>
       )}
     </div>
   );

@@ -5,8 +5,10 @@ import { getQuiz, submitQuiz } from "../services/quiz";
 import { AuthContext } from "../context/AuthContext";
 import { updateUserProfile } from "../services/profile";
 import { checkAndUpdateStreak } from "../utils/streak";
-import { Loader2, AlertCircle, ArrowLeft, Trophy, BookOpen, CheckCircle2, XCircle } from "lucide-react";
+import { AlertCircle, ArrowLeft, Trophy, BookOpen, CheckCircle2, XCircle } from "lucide-react";
 import { safeParseArray } from '../utils/safeStorage.js';
+import NoorMascot from "../components/NoorMascot";
+import { CountUp, celebrateStars } from "../components/motion";
 
 function Quiz() {
   const { storyId } = useParams();
@@ -94,6 +96,7 @@ function Quiz() {
       const response = await submitQuiz(storyId, [{ questionId, selectedIndex: index }], lang);
       const result = response.results[0];
       setFeedback(result);
+      if (result.correct) celebrateStars();
       setAllResults(prev => [...prev, result]);
     } catch (err) {
       console.error("Failed to check answer", err);
@@ -108,6 +111,7 @@ function Quiz() {
       setSelectedOption(null);
       setFeedback(null);
     } else {
+      celebrateStars();
       setIsFinished(true);
     }
   };
@@ -209,7 +213,7 @@ function Quiz() {
   if (loading) {
     return (
       <div className="min-h-[70vh] flex flex-col justify-center items-center text-white">
-        <Loader2 size={64} className="text-amber-400 animate-spin mb-6" />
+        <NoorMascot state="thinking" size={104} className="mb-6" />
         <h2 className="text-2xl font-bold text-amber-300">Getting your quiz ready...</h2>
       </div>
     );
@@ -247,11 +251,12 @@ function Quiz() {
     return (
       <div className="max-w-2xl mx-auto p-4 md:p-10 mt-10">
         <div className="glass-panel rounded-[3rem] p-10 text-center text-white">
-          <div className="w-32 h-32 mx-auto bg-amber-400/20 rounded-full flex items-center justify-center mb-8 border border-amber-400/30 shadow-[0_0_50px_rgba(251,191,36,0.3)]">
-            <Trophy size={64} className="text-amber-400" />
+          <NoorMascot state="celebrate" size={140} className="mx-auto mb-4" />
+          <div className="w-20 h-20 mx-auto bg-amber-400/20 rounded-full flex items-center justify-center mb-6 border border-amber-400/30 shadow-[0_0_50px_rgba(251,191,36,0.3)]">
+            <Trophy size={40} className="text-amber-400" />
           </div>
           <h1 className="text-4xl font-bold text-amber-300 mb-2">Quiz Complete!</h1>
-          <h2 className="text-6xl font-black text-white mb-6 drop-shadow-md">{score} / {total}</h2>
+          <h2 className="text-6xl font-black text-white mb-6 drop-shadow-md"><CountUp value={score} /> / {total}</h2>
           <p className="text-xl mb-12 text-slate-300 font-medium">{message}</p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -299,6 +304,7 @@ function Quiz() {
       {/* Header */}
       <div className="mb-4 text-white">
         <h1 className="text-xl md:text-2xl font-bold text-amber-400 mb-2 flex items-center gap-2">
+          <NoorMascot state={feedback ? (feedback.correct ? 'happy' : 'thinking') : 'idle'} size={52} className="shrink-0" />
           <BookOpen className="text-amber-400" size={20} /> {story ? story.title : "Quiz"}
         </h1>
         <div className="flex justify-between items-center text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">
@@ -371,7 +377,8 @@ function Quiz() {
                 key={index}
                 onClick={() => handleOptionSelect(index)}
                 disabled={feedback !== null || isSubmitting}
-                className={`relative w-full text-start px-5 py-3 rounded-xl border-2 transition-all flex items-center justify-between ${btnClass} ${lang === 'ur' ? 'font-urdu text-[1.1rem] md:text-[1.25rem] leading-[1.6rem] md:leading-[2rem]' : 'font-sans text-sm font-medium'}`}
+                style={feedback && index === selectedOption && !feedback.correct ? { transform: 'rotate(-1deg) scale(0.99)' } : undefined}
+                className={`relative w-full text-start px-5 py-3 rounded-xl border-2 transition-all duration-300 flex items-center justify-between ${btnClass} ${lang === 'ur' ? 'font-urdu text-[1.1rem] md:text-[1.25rem] leading-[1.6rem] md:leading-[2rem]' : 'font-sans text-sm font-medium'}`}
                 dir={lang === 'ur' ? 'rtl' : 'ltr'}
               >
                 <span>{opt}</span>
