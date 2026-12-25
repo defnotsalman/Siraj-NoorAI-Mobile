@@ -9,10 +9,81 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Nunito:wght@400;600;700;800;900&family=Scheherazade+New:wght@400;700&family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      /* SIRAAJ splash — inline so it paints before the JS bundle.
+         Hybrid identity: night garden + paper. Shows ~1.2s, fades out,
+         never blocks longer than 2s, initial load only. */
+      #siraaj-splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#10332F;color:#FFF6E0;font-family:"Baloo 2",system-ui,sans-serif;text-align:center;padding:24px;transition:opacity .35s ease}
+      #siraaj-splash.splash-hide{opacity:0;pointer-events:none}
+      #siraaj-splash .splash-logo{width:104px;height:104px;object-fit:contain;border-radius:50%;background:#146C4E;padding:10px;box-sizing:border-box}
+      #siraaj-splash .splash-lantern{position:relative;width:118px;height:118px;margin-top:2px}
+      #siraaj-splash .splash-glow{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.38) 0%,rgba(245,166,35,.12) 55%,rgba(245,166,35,0) 72%);animation:splash-glow 1.6s ease-in-out infinite}
+      #siraaj-splash .splash-flame{transform-box:fill-box;transform-origin:50% 92%;animation:splash-flame 1.4s ease-in-out infinite}
+      #siraaj-splash .splash-bob{animation:splash-bob 2.2s ease-in-out infinite}
+      #siraaj-splash h1{margin:0;font-size:40px;line-height:1;font-weight:800;letter-spacing:.14em}
+      #siraaj-splash .splash-urdu{margin:0;font-size:26px;line-height:1.4;color:#F5C86B}
+      #siraaj-splash .splash-tag{margin:0;font-size:16px;font-weight:700;color:#E8D3A2}
+      #siraaj-splash .splash-track{width:min(220px,60vw);height:8px;border-radius:999px;background:rgba(255,246,224,.22);overflow:hidden;margin-top:6px}
+      #siraaj-splash .splash-bar{height:100%;width:0;border-radius:999px;background:#F5A623;animation:splash-progress 1.25s ease-out forwards}
+      @keyframes splash-progress{to{width:100%}}
+      @keyframes splash-flame{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.07) rotate(2deg)}}
+      @keyframes splash-glow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+      @keyframes splash-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+      @media (prefers-reduced-motion:reduce){
+        #siraaj-splash{transition:opacity .15s ease}
+        #siraaj-splash .splash-glow,#siraaj-splash .splash-flame,#siraaj-splash .splash-bob,#siraaj-splash .splash-bar{animation:none}
+        #siraaj-splash .splash-bar{width:100%}
+      }
+    </style>
     <title>SIRAAJ | سراج — AI-Powered Islamic Learning for Children</title>
   </head>
   <body>
+    <div id="siraaj-splash" role="status" aria-label="SIRAAJ loading">
+      <img class="splash-logo" src="/logo.png" alt="" />
+      <div class="splash-lantern" aria-hidden="true">
+        <div class="splash-glow"></div>
+        <svg class="splash-bob" viewBox="0 0 120 120" width="118" height="118" focusable="false">
+          <path d="M38 72 Q25 78 26 90" fill="none" stroke="#8A5A33" stroke-width="7" stroke-linecap="round"/>
+          <path d="M82 70 Q98 62 101 44" fill="none" stroke="#8A5A33" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="26" cy="92" r="5.5" fill="#FFC531" stroke="#10332F" stroke-width="2.5"/>
+          <circle cx="101" cy="42" r="5.5" fill="#FFC531" stroke="#10332F" stroke-width="2.5"/>
+          <circle cx="60" cy="12" r="7" fill="none" stroke="#FFF6E0" stroke-width="4.5"/>
+          <rect x="57" y="17" width="6" height="9" rx="3" fill="#F5A623"/>
+          <path d="M38 42 Q60 16 82 42 L88 50 H32 Z" fill="#22604B" stroke="#FFF6E0" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="27" y="48" width="66" height="8" rx="4" fill="#F5A623" stroke="#10332F" stroke-width="2.5"/>
+          <path d="M36 56 H84 L82 63 H38 Z" fill="#B5442C"/>
+          <path d="M35 56 H85 L81 92 Q60 101 39 92 Z" fill="#FFF6E0" stroke="#10332F" stroke-width="4" stroke-linejoin="round"/>
+          <g class="splash-flame">
+            <path d="M60 62 Q71 76 66 88 Q60 95 54 88 Q49 76 60 62 Z" fill="#F5A623"/>
+            <path d="M60 74 Q66 82 63 89 Q60 92 57 89 Q54 82 60 74 Z" fill="#FFF3C4"/>
+          </g>
+          <rect x="37" y="95" width="46" height="9" rx="4.5" fill="#22604B" stroke="#10332F" stroke-width="2.5"/>
+          <ellipse cx="48" cy="108" rx="8" ry="4" fill="#B5442C"/>
+          <ellipse cx="72" cy="108" rx="8" ry="4" fill="#B5442C"/>
+        </svg>
+      </div>
+      <h1>SIRAAJ</h1>
+      <p class="splash-urdu">سراج</p>
+      <p class="splash-tag">Bachon ke liye Quran aur kahaniyan</p>
+      <div class="splash-track" aria-hidden="true"><div class="splash-bar"></div></div>
+    </div>
     <div id="root"></div>
+    <script>
+      // Splash timing: ~1.25s visible + 0.35s fade (under 2s total),
+      // much shorter with reduced motion / in-app calm mode. Runs
+      // independently of the app bundle so it can never get stuck.
+      (function () {
+        var el = document.getElementById('siraaj-splash');
+        if (!el) return;
+        var calm = false;
+        try { calm = localStorage.getItem('siraaj_calm_motion') === '1'; } catch (e) {}
+        var reduced = calm || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        setTimeout(function () {
+          el.classList.add('splash-hide');
+          setTimeout(function () { el.remove(); }, reduced ? 200 : 420);
+        }, reduced ? 300 : 1250);
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
