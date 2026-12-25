@@ -144,3 +144,32 @@ export function setQaidaAutoplay(on) {
   try { localStorage.setItem(AUTOPLAY_KEY, on ? 'on' : 'off'); } catch { /* ignore */ }
   emit();
 }
+
+// ── Voice consent / deletion flags (parent-controlled) ──────────────────
+// consent: '1' parent said yes, '0' parent said no, null = not asked yet.
+// Recording is blocked only on an explicit '0' so existing families are
+// not locked out before a parent has seen the toggle in Settings.
+const VOICE_CONSENT_KEY = 'siraaj_voice_consent';
+const VOICE_DELETE_KEY = 'siraaj_voice_delete_requested_at';
+export function getVoiceConsent() {
+  try { const v = localStorage.getItem(VOICE_CONSENT_KEY); return v === null ? null : v === '1'; }
+  catch { return null; }
+}
+export function setVoiceConsent(on) {
+  try { localStorage.setItem(VOICE_CONSENT_KEY, on ? '1' : '0'); } catch { /* ignore */ }
+  emit();
+}
+export function requestVoiceDeletion() {
+  // Clears every on-device voice/recitation trace we control and stamps
+  // the request so a future server delete can honour it.
+  try {
+    Object.keys(localStorage)
+      .filter((k) => /recitation|mistake|masteredAyahs/i.test(k))
+      .forEach((k) => localStorage.removeItem(k));
+    localStorage.setItem(VOICE_DELETE_KEY, new Date().toISOString());
+  } catch { /* ignore */ }
+  emit();
+}
+export function getVoiceDeleteRequestedAt() {
+  try { return localStorage.getItem(VOICE_DELETE_KEY); } catch { return null; }
+}

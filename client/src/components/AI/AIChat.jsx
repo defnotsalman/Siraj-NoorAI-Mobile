@@ -1,17 +1,17 @@
 import { useState, useRef, useEffect } from "react";
-import API_BASE from '../../services/api';
 import ChatBubble from "./ChatBubble";
 import MessageInput from "./MessageInput";
-import { Sparkles } from 'lucide-react';
+import { Sparkles, X, Bot, BookOpen, User, Heart, Clock, Target } from 'lucide-react';
+import API_BASE from '../../services/api';
 import NoorMascot from "../NoorMascot";
 
-function AIChat({ storyId, storyTitle }) {
+function AIChat({ storyId, storyTitle, onClose }) {
   const [messages, setMessages] = useState([
     {
       sender: "ai",
       message: storyTitle 
-        ? `Assalamu Alaikum! I am SIRAAJ AI. What would you like to know about "${storyTitle}"?`
-        : "Assalamu Alaikum! I am SIRAAJ AI. Ask me anything about Islamic stories."
+        ? `Assalamu alaikum! Main Noor hoon. "${storyTitle}" ke baare mein kya poochhna hai?`
+        : "Assalamu alaikum! Main Noor hoon. Kahani ke baare mein kuch bhi poochho."
     }
   ]);
   const [isTyping, setIsTyping] = useState(false);
@@ -75,68 +75,87 @@ function AIChat({ storyId, storyTitle }) {
     }
   };
 
-  return (
-    <div className="flex flex-col flex-1 min-h-0 relative z-10 w-full h-full bg-transparent">
+  const chatContent = (
+    <div className="flex flex-col flex-1 min-h-0 relative z-10 w-full h-full bg-[var(--paper)] text-[var(--ink)] overflow-hidden">
       
-      {/* WhatsApp style Doodle Pattern Background */}
-      <div 
-        className="absolute inset-0 z-0 opacity-[0.08] pointer-events-none"
-        style={{ 
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627 0l1.43 4.294 4.512 1.42-4.51 1.422-1.432 4.29-1.43-4.29-4.513-1.42 4.513-1.422L54.627 0zm-27 21l1.43 4.294 4.512 1.42-4.51 1.422-1.432 4.29-1.43-4.29-4.513-1.42 4.513-1.422L27.627 21zM9.54 36.31l1.196 3.585 3.77 1.187-3.77 1.187-1.196 3.586-1.196-3.586-3.77-1.187 3.77-1.187 1.196-3.585zm38.168-1.5l1.196 3.585 3.77 1.187-3.77 1.187-1.196 3.586-1.196-3.586-3.77-1.187 3.77-1.187 1.196-3.585zM38.125 45l1.43 4.294 4.512 1.42-4.51 1.422-1.432 4.29-1.43-4.29-4.513-1.42 4.513-1.422L38.125 45zM22.84 0l1.196 3.585 3.77 1.187-3.77 1.187-1.196 3.586-1.196-3.586-3.77-1.187 3.77-1.187 1.196-3.585zM8.33 13.91l1.43 4.294 4.512 1.42-4.51 1.422-1.432 4.29-1.43-4.29-4.513-1.42 4.513-1.422L8.33 13.91z' fill='%23ffffff' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E")`,
-          backgroundSize: '120px 120px',
-          backgroundRepeat: 'repeat'
-        }}
-      ></div>
 
-      {/* Language Selector */}
-      <div className="absolute top-4 right-4 z-[60]">
-        <select 
-          value={language} 
-          onChange={(e) => setLanguage(e.target.value)}
-          className="bg-slate-800/80 border border-white/20 text-slate-200 text-xs px-3 py-1.5 rounded-full outline-none focus:border-palm-400 backdrop-blur-md cursor-pointer"
-        >
-          <option value="Urdu">Urdu (اردو)</option>
-          <option value="Roman Urdu">Roman Urdu</option>
-          <option value="English">English</option>
-        </select>
+      {/* POPUP HEADER */}
+      <div className="flex items-center justify-between px-4 md:px-6 py-4 bg-[var(--night)] border-b-2 border-[var(--border)] relative z-20">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-[var(--green)] flex items-center justify-center text-white border-2 border-[var(--border)]">
+            <Bot size={22} />
+          </div>
+          <div>
+            <h3 className="font-black text-base md:text-lg text-[var(--cream)] tracking-tight flex items-center gap-2 whitespace-nowrap">
+              Noor se poochho <Sparkles size={14} className="text-[var(--gold)]" />
+            </h3>
+            {storyTitle && (
+              <p className="text-xs text-[#D8C9A8] font-medium line-clamp-1">
+                Kahani: <span className="text-[var(--gold)] font-bold">{storyTitle}</span>
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3">
+          {/* Language Selector */}
+          <select 
+            value={language} 
+            onChange={(e) => setLanguage(e.target.value)}
+            className="bg-[var(--card)] border-2 border-[var(--border)] text-[var(--ink)] text-xs px-2.5 md:px-3.5 py-1.5 max-w-[7.5rem] md:max-w-none rounded-full outline-none focus:border-[var(--green)] cursor-pointer font-bold"
+          >
+            <option value="Urdu">Urdu (اردو)</option>
+            <option value="Roman Urdu">Roman Urdu</option>
+            <option value="English">English</option>
+          </select>
+
+          {onClose && (
+            <button 
+              onClick={onClose}
+              className="w-9 h-9 rounded-full bg-[var(--cream)] hover:bg-[var(--gold)] text-[var(--night)] flex items-center justify-center transition-colors border-2 border-[var(--border)]"
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-6 py-6 md:px-10 md:py-8 custom-scrollbar space-y-4 relative z-10">
+      {/* MESSAGES BODY */}
+      <div className="flex-1 overflow-y-auto px-6 py-6 md:px-8 md:py-8 custom-scrollbar space-y-4 relative z-10">
         
         {messages.length === 1 && !isTyping ? (
-          <div className="flex flex-col items-center justify-center h-full animate-in fade-in zoom-in duration-700 pb-10">
-             <NoorMascot state="listening" size={112} className="mb-6" />
+          <div className="flex flex-col items-center justify-center min-h-full animate-in fade-in zoom-in duration-500 py-2">
+             <div className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[var(--card)] flex items-center justify-center mb-4 border-2 border-[var(--border)] overflow-visible shrink-0">
+               <NoorMascot state="listening" size={70} />
+             </div>
              
-             <h2 className="text-3xl md:text-4xl font-black text-white mb-3 tracking-tight drop-shadow-md">SIRAAJ AI</h2>
-             <p className="text-slate-300 text-center max-w-lg mb-10 text-sm md:text-base leading-relaxed">
-               Your intelligent assistant for exploring Islamic stories, answering questions, and learning more about your beautiful faith.
-             </p>
+             <h2 className="text-2xl md:text-3xl font-black text-[var(--ink)] mb-2 tracking-tight text-center">Noor se poochho</h2>
+             <p className="text-[var(--ink-2)] text-center max-w-md mb-6 text-xs md:text-sm leading-relaxed font-medium">
+               Kahani samajh na aye to Noor se poochho — chhota sa sawal, asaan jawab.</p>
 
-             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 w-full max-w-3xl mx-auto">
+             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 w-full max-w-2xl mx-auto">
                {[
-                 { title: "Story Summary", query: "Can you summarize this story for me?", icon: "BookOpen", color: "from-palm-600 to-blue-600", border: "border-palm-500/30", bg: "bg-palm-950/40" },
-                 { title: "Main Characters", query: "Who are the main characters in this story?", icon: "User", color: "from-rose-600 to-pink-600", border: "border-pink-500/30", bg: "bg-rose-950/40" },
-                 { title: "Moral Lesson", query: "What is the main moral lesson of this story?", icon: "Heart", color: "from-emerald-600 to-teal-600", border: "border-emerald-500/30", bg: "bg-emerald-950/40" },
-                 { title: "Important Events", query: "What are the most important events that happened?", icon: "Clock", color: "from-amber-600 to-orange-600", border: "border-amber-500/30", bg: "bg-amber-950/40" },
-                 { title: "Why it matters", query: "Why is this story important for us to learn?", icon: "Sparkles", color: "from-palm-600 to-gold-600", border: "border-palm-500/30", bg: "bg-palm-950/40" },
-                 { title: "Test Me", query: "Ask me a simple question to test my knowledge on this story.", icon: "Target", color: "from-cyan-600 to-blue-600", border: "border-cyan-500/30", bg: "bg-cyan-950/40" }
-               ].map((s, i) => (
-                 <button 
-                   key={i} 
-                   onClick={() => sendMessage(s.query)}
-                   className={`flex flex-col items-center justify-center p-5 rounded-2xl ${s.bg} hover:bg-slate-800/60 border ${s.border} backdrop-blur-sm transition-all hover:-translate-y-1 group cursor-pointer shadow-lg`}
-                 >
-                   <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center mb-3 shadow-md group-hover:shadow-lg transition-all`}>
-                     {s.icon === "BookOpen" && <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>}
-                     {s.icon === "Sparkles" && <Sparkles className="text-white" size={24} />}
-                     {s.icon === "Clock" && <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>}
-                     {s.icon === "Heart" && <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>}
-                     {s.icon === "Target" && <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>}
-                     {s.icon === "User" && <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>}
-                   </div>
-                   <span className="text-slate-200 font-bold text-sm tracking-wide text-center">{s.title}</span>
-                 </button>
-               ))}
+                 { title: "Kahani ka khulasa", query: "Is kahani ka khulasa batao", icon: BookOpen, chip: "bg-[var(--green)]", border: "border-[var(--border)]", bg: "bg-[var(--card)]" },
+                 { title: "Kirdar kaun hain?", query: "Is kahani ke kirdar kaun hain?", icon: User, chip: "bg-[var(--madder)]", border: "border-[var(--border)]", bg: "bg-[var(--card)]" },
+                 { title: "Moral Lesson", query: "What is the main moral lesson of this story?", icon: Heart, chip: "bg-[var(--green)]", border: "border-[var(--border)]", bg: "bg-[var(--card)]" },
+                 { title: "Important Events", query: "What are the most important events that happened?", icon: Clock, chip: "bg-[var(--lapis)]", border: "border-[var(--border)]", bg: "bg-[var(--card)]" },
+                 { title: "Why it matters", query: "Why is this story important for us to learn?", icon: Sparkles, chip: "bg-[var(--madder)]", border: "border-[var(--border)]", bg: "bg-[var(--card)]" },
+                 { title: "Test Me", query: "Ask me a simple question to test my knowledge on this story.", icon: Target, chip: "bg-[var(--lapis)]", border: "border-[var(--border)]", bg: "bg-[var(--card)]" }
+               ].map((s, i) => {
+                 const IconComponent = s.icon;
+                 return (
+                   <button 
+                     key={i} 
+                     onClick={() => sendMessage(s.query)}
+                     className={`flex flex-col items-center justify-center p-4 rounded-2xl ${s.bg} border-2 ${s.border} transition-all hover:-translate-y-1 group cursor-pointer shadow-[0_3px_0_rgb(46_33_24/.14)]`}
+                   >
+                     <div className={`w-10 h-10 rounded-xl ${s.chip} flex items-center justify-center mb-2 shadow-md group-hover:scale-110 transition-all`}>
+                       <IconComponent className="text-white" size={20} />
+                     </div>
+                     <span className="text-[var(--ink)] font-bold text-xs tracking-wide text-center">{s.title}</span>
+                   </button>
+                 );
+               })}
              </div>
           </div>
         ) : (
@@ -151,10 +170,10 @@ function AIChat({ storyId, storyTitle }) {
             {isTyping && (
               <div className="flex gap-3 mb-6 justify-start">
                 <NoorMascot state="thinking" size={44} className="shrink-0" />
-                <div className="bg-white/10 text-slate-100 rounded-3xl rounded-tl-sm px-6 py-4 backdrop-blur-md border border-white/10 shadow-lg flex items-center gap-1">
-                  <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></span>
-                  <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "0.2s" }}></span>
-                  <span className="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: "0.4s" }}></span>
+                <div className="bg-[var(--card)] text-[var(--ink)] rounded-3xl rounded-tl-sm px-6 py-4 border-2 border-[var(--border)] flex items-center gap-1.5">
+                  <span className="w-2 h-2 bg-[var(--green)] rounded-full "></span>
+                  <span className="w-2 h-2 bg-[var(--green)] rounded-full " style={{ animationDelay: "0.2s" }}></span>
+                  <span className="w-2 h-2 bg-[var(--green)] rounded-full " style={{ animationDelay: "0.4s" }}></span>
                 </div>
               </div>
             )}
@@ -166,9 +185,23 @@ function AIChat({ storyId, storyTitle }) {
       <MessageInput onSend={sendMessage} />
 
     </div>
-
   );
 
+  if (onClose) {
+    return (
+      <div className="fixed inset-0 z-[9999] bg-[rgb(18_51_45/.72)]  flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-300">
+        <div className="relative w-full max-w-4xl h-[85vh] max-h-[750px] bg-[var(--paper)] rounded-3xl border-2 border-[var(--border)] overflow-hidden  flex flex-col">
+          {chatContent}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full h-full flex flex-col bg-[var(--paper)] rounded-3xl border-2 border-[var(--border)] overflow-hidden">
+      {chatContent}
+    </div>
+  );
 }
 
 export default AIChat;

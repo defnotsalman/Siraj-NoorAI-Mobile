@@ -212,9 +212,9 @@ function Quiz() {
 
   if (loading) {
     return (
-      <div className="min-h-[70vh] flex flex-col justify-center items-center text-white">
+      <div className="surface-paper min-h-[70vh] flex flex-col justify-center items-center text-center px-6 rounded-[1.1rem]">
         <NoorMascot state="thinking" size={104} className="mb-6" />
-        <h2 className="text-2xl font-bold text-amber-300">Getting your quiz ready...</h2>
+        <h2 className="text-2xl font-bold text-[var(--ink)]">Getting your quiz ready...</h2>
       </div>
     );
   }
@@ -222,13 +222,13 @@ function Quiz() {
   if (error) {
     return (
       <div className="min-h-[70vh] flex flex-col justify-center items-center text-white text-center px-4">
-        <AlertCircle size={80} className="text-red-400 mb-6" />
-        <h2 className="text-3xl font-bold text-amber-300 mb-8">{error}</h2>
+        <AlertCircle size={56} className="text-[#B5442C] mb-6" />
+        <h2 className="font-paper text-[30px] font-black text-[#2E2118] mb-8">{error}</h2>
         <button 
           onClick={() => navigate(`/story/${storyId}`)}
-          className="flex items-center gap-2 bg-white/10 border border-white/20 px-8 py-4 rounded-full hover:bg-white/20 font-bold transition-all"
+          className="btn-press big-thumb flex items-center gap-2 bg-[#F5A623] text-[#10332F] px-8"
         >
-          <ArrowLeft size={20} /> Back to Story
+          <ArrowLeft size={20} /> Kahani par wapas
         </button>
       </div>
     );
@@ -250,27 +250,27 @@ function Quiz() {
 
     return (
       <div className="max-w-2xl mx-auto p-4 md:p-10 mt-10">
-        <div className="glass-panel rounded-[3rem] p-10 text-center text-white">
+        <div className="surface-paper rounded-[1.1rem] p-10 text-center text-[#2E2118]">
           <NoorMascot state="celebrate" size={140} className="mx-auto mb-4" />
-          <div className="w-20 h-20 mx-auto bg-amber-400/20 rounded-full flex items-center justify-center mb-6 border border-amber-400/30 shadow-[0_0_50px_rgba(251,191,36,0.3)]">
-            <Trophy size={40} className="text-amber-400" />
+          <div className="w-20 h-20 mx-auto bg-amber-400/20 rounded-full flex items-center justify-center mb-6 border border-amber-400/30 ">
+            <Trophy size={40} className="text-[#8A5A00]" />
           </div>
-          <h1 className="text-4xl font-bold text-amber-300 mb-2">Quiz Complete!</h1>
-          <h2 className="text-6xl font-black text-white mb-6 drop-shadow-md"><CountUp value={score} /> / {total}</h2>
-          <p className="text-xl mb-12 text-slate-300 font-medium">{message}</p>
+          <h1 className="text-4xl font-bold text-[#8A5A00] mb-2">Quiz Complete!</h1>
+          <h2 className="text-6xl font-black text-[#10332F] mb-6 drop-shadow-md"><CountUp value={score} /> / {total}</h2>
+          <p className="text-xl mb-12 text-[#5B4A38] font-medium">{message}</p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button 
               onClick={handleTryAgain}
-              className="flex-1 flex items-center justify-center gap-2 bg-white/10 border border-white/20 px-8 py-4 rounded-full text-lg font-bold hover:bg-white/20 transition-all"
+              className="flex-1 flex items-center justify-center gap-2 bg-[#FFFDF4] border-2 border-[#B5442C]/40 text-[#10332F] px-8 py-4 rounded-full text-lg font-bold transition-all"
             >
               Try Again
             </button>
             <button 
               onClick={() => navigate(`/story/${storyId}`)}
-              className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 px-8 py-4 rounded-full text-lg font-bold hover:scale-105 transition-all shadow-lg"
+              className="flex-1 flex items-center justify-center gap-2 bg-amber-400 text-slate-900 px-8 py-4 rounded-full text-lg font-bold hover:scale-105 transition-all shadow-lg"
             >
-              <BookOpen size={20} /> Back to Story
+              <BookOpen size={20} /> Kahani par wapas
             </button>
           </div>
         </div>
@@ -283,14 +283,14 @@ function Quiz() {
   
   if (!quizData || !currentQuestion) {
     return (
-      <div className="min-h-[70vh] flex flex-col justify-center items-center text-white">
-        <AlertCircle size={80} className="text-red-400 mb-6" />
-        <h2 className="text-3xl font-bold text-amber-300 mb-8">No questions found in this quiz!</h2>
+      <div className="surface-paper min-h-[70vh] flex flex-col justify-center items-center text-center px-6 rounded-[1.1rem]">
+        <AlertCircle size={56} className="text-[#B5442C] mb-6" />
+        <h2 className="font-paper text-[30px] font-black text-[#2E2118] mb-8">Is kahani ka quiz abhi tayyar nahi.</h2>
         <button 
           onClick={() => navigate(`/story/${storyId}`)}
-          className="flex items-center gap-2 bg-white/10 border border-white/20 px-8 py-4 rounded-full hover:bg-white/20 font-bold transition-all"
+          className="btn-press big-thumb flex items-center gap-2 bg-[#F5A623] text-[#10332F] px-8"
         >
-          <ArrowLeft size={20} /> Back to Story
+          <ArrowLeft size={20} /> Kahani par wapas
         </button>
       </div>
     );
@@ -302,16 +302,16 @@ function Quiz() {
     <div className="max-w-3xl mx-auto p-4 md:px-6 md:py-4 mt-2 md:mt-4">
       
       {/* Header */}
-      <div className="mb-4 text-white">
-        <h1 className="text-xl md:text-2xl font-bold text-amber-400 mb-2 flex items-center gap-2">
+      <div className="mb-4">
+        <h1 className="text-xl md:text-2xl font-bold text-[var(--ink)] dark:text-[var(--cream)] mb-2 flex items-center gap-2">
           <NoorMascot state={feedback ? (feedback.correct ? 'happy' : 'thinking') : 'idle'} size={52} className="shrink-0" />
-          <BookOpen className="text-amber-400" size={20} /> {story ? story.title : "Quiz"}
+          <BookOpen className="text-[var(--green)] dark:text-palm-300" size={20} /> {story ? story.title : "Quiz"}
         </h1>
-        <div className="flex justify-between items-center text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">
+        <div className="flex justify-between items-center text-xs font-bold text-[var(--ink-2)] dark:text-[#D8C9A8] mb-2 uppercase tracking-wider">
           <span>Question {currentQuestionIndex + 1} of {quizData.questions.length}</span>
           
           {/* Language Toggle */}
-          <div className="flex bg-white/10 rounded-lg p-1 border border-white/5 shadow-inner scale-90 origin-right">
+          <div className="flex bg-[var(--card)] dark:bg-[#16403A] rounded-lg p-1 border border-[var(--border)] dark:border-white/10 shadow-inner scale-90 origin-right">
             <button
               onClick={() => {
                 if (lang !== 'ur') {
@@ -320,7 +320,7 @@ function Quiz() {
                   setSelectedOption(null);
                 }
               }}
-              className={`px-3 py-1 rounded-md transition-all text-xs font-bold ${lang === 'ur' ? 'bg-amber-500 text-slate-900 shadow-sm' : 'text-slate-400 hover:text-white'}`}
+              className={`px-3 py-1 rounded-md transition-all text-xs font-bold ${lang === 'ur' ? 'bg-[var(--gold)] text-[var(--ink)] shadow-sm' : 'text-[var(--ink-2)] dark:text-[#D8C9A8]'}`}
             >
               اردو
             </button>
@@ -332,44 +332,44 @@ function Quiz() {
                   setSelectedOption(null);
                 }
               }}
-              className={`px-3 py-1 rounded-md transition-all text-xs font-bold ${lang === 'en' ? 'bg-palm-500 text-white shadow-sm' : 'text-slate-400 hover:text-white'}`}
+              className={`px-3 py-1 rounded-md transition-all text-xs font-bold ${lang === 'en' ? 'bg-[var(--green)] text-white shadow-sm' : 'text-[var(--ink-2)] dark:text-[#D8C9A8]'}`}
             >
               EN
             </button>
           </div>
         </div>
-        <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden border border-white/5">
+        <div className="w-full h-1.5 bg-[var(--border)] dark:bg-white/15 rounded-full overflow-hidden">
           <div 
-            className="h-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-500 ease-out"
+            className="h-full bg-amber-500 transition-all duration-500 ease-out"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
       </div>
 
       {/* Question Card */}
-      <div className="bg-slate-900/95 border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.3)] backdrop-blur-none rounded-[2rem] p-5 md:p-8 text-white" dir={lang === 'ur' ? 'rtl' : 'ltr'}>
-        <h2 className={`mb-6 text-slate-100 text-start ${lang === 'ur' ? 'font-urdu text-[1.4rem] md:text-[1.8rem] leading-[2.2rem] md:leading-[3rem]' : 'text-xl md:text-2xl font-bold leading-snug font-sans'}`}>
+      <div className="surface-paper rounded-[1.1rem] p-5 md:p-8 text-[#2E2118]" dir={lang === 'ur' ? 'rtl' : 'ltr'}>
+        <h2 className={`mb-6 text-[#2E2118] text-start ${lang === 'ur' ? 'font-urdu text-[1.4rem] md:text-[1.8rem] leading-[2.2rem] md:leading-[3rem]' : 'text-xl md:text-2xl font-bold leading-snug font-sans'}`}>
           {currentQuestion.question}
         </h2>
 
         <div className="flex flex-col gap-3 mb-4">
           {currentQuestion.options.map((opt, index) => {
             
-            let btnClass = "bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 text-slate-200";
+            let btnClass = "bg-[#FFFDF4] border-[#B5442C]/35 hover:border-[#1F6B4A] text-[#2E2118]";
             let Icon = null;
             
             if (feedback) {
               if (index === feedback.correctIndex) {
-                btnClass = "bg-emerald-500/20 border-emerald-500/50 text-emerald-300"; 
+                btnClass = "bg-emerald-100 border-emerald-700 text-emerald-900"; 
                 Icon = CheckCircle2;
               } else if (index === selectedOption && !feedback.correct) {
-                btnClass = "bg-rose-500/20 border-rose-500/50 text-rose-300";
+                btnClass = "bg-[#F9E2D8] border-[#B5442C] text-[#7A2E1D]";
                 Icon = XCircle;
               } else {
-                btnClass = "bg-white/5 opacity-40 border-transparent text-slate-400"; 
+                btnClass = "bg-[#F3E5C8] border-transparent text-[var(--ink-2)]"; 
               }
             } else if (selectedOption === index) {
-              btnClass = "bg-amber-500/20 border-amber-500/50 text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.2)] scale-[1.01]";
+              btnClass = "bg-[#FDEBC8] border-[#D9A441] text-[#7A4D00]  scale-[1.01]";
             }
 
             return (
@@ -390,22 +390,22 @@ function Quiz() {
 
         {/* Feedback Section */}
         {feedback && (
-          <div className={`mt-4 p-4 rounded-xl border-2 animate-in fade-in slide-in-from-bottom-2 ${
+          <div className={`mt-4 p-4 rounded-xl border-2 animate-in fade-in slide-in- ${
               feedback.correct 
                 ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-100' 
                 : 'bg-red-500/10 border-red-500/20 text-red-100'
             }`}>
               <div className="flex items-start gap-3">
-                <div className={`mt-0.5 shrink-0 ${feedback.correct ? 'text-emerald-400' : 'text-red-400'}`}>
+                <div className={`mt-0.5 shrink-0 ${feedback.correct ? 'text-[#047857]' : 'text-[var(--red)]'}`}>
                   {feedback.correct ? <CheckCircle2 size={20} /> : <XCircle size={20} />}
                 </div>
                 <div>
-                  <h3 className={`font-bold mb-1 ${feedback.correct ? 'text-emerald-400' : 'text-red-400'} ${lang === 'ur' ? 'font-urdu text-[1.4rem] md:text-[1.6rem]' : 'text-base'}`}>
+                  <h3 className={`font-bold mb-1 ${feedback.correct ? 'text-[#047857]' : 'text-[var(--red)]'} ${lang === 'ur' ? 'font-urdu text-[1.4rem] md:text-[1.6rem]' : 'text-base'}`}>
                     {feedback.correct 
                       ? (lang === 'ur' ? 'بہت خوب! صحیح جواب!' : 'Awesome! Correct Answer!') 
                       : (lang === 'ur' ? 'غلط جواب!' : 'Incorrect!')}
                   </h3>
-                  <p className={`text-slate-300 leading-snug ${lang === 'ur' ? 'font-urdu text-[1.2rem] md:text-[1.4rem] leading-relaxed' : 'font-sans text-sm'}`}>
+                  <p className={`text-[#5B4A38] leading-snug ${lang === 'ur' ? 'font-urdu text-[1.2rem] md:text-[1.4rem] leading-relaxed' : 'font-sans text-sm'}`}>
                     {feedback.explanation}
                   </p>
                 </div>
@@ -418,7 +418,7 @@ function Quiz() {
           {feedback && (
             <button
               onClick={handleNextQuestion}
-              className="bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 px-6 py-2.5 rounded-full text-base font-bold hover:scale-105 transition-all shadow-md flex items-center gap-2"
+              className="bg-amber-400 text-slate-900 px-6 py-2.5 rounded-full text-base font-bold hover:scale-105 transition-all shadow-md flex items-center gap-2"
             >
               {currentQuestionIndex < quizData.questions.length - 1 ? "Next Question" : "See Results"}
             </button>

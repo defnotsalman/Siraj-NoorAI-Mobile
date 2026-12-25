@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpenCheck, Check, ChevronLeft, ChevronRight, Volume2, X } from 'lucide-react';
 import { AuthContext } from '../context/AuthContext';
 import { updateUserProfile } from '../services/profile';
@@ -128,89 +128,114 @@ export default function NooraniQaida() {
     setLog(getQaidaLog());
   };
 
+  const tabsRef = useRef(null);
+  const scrollTabs = () => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+    el.scrollBy({ left: atEnd ? -el.scrollWidth : 320, behavior: 'smooth' });
+  };
+  // w-full: the Stagger wrapper is the grid item, so without it each card
+  // shrank to its glyph width and the row looked uneven.
   const tileClass =
-    'card-surface rounded-3xl min-h-[104px] flex flex-col items-center justify-center gap-1 p-3 btn-press relative';
-  const arabicClass = 'text-5xl leading-tight text-palm-800 dark:text-amber-50 font-bold';
+    'w-full rounded-[1rem] h-[116px] sm:h-[124px] flex flex-col items-center justify-center gap-0.5 px-2 py-2 btn-press relative bg-[var(--card)] border-2 border-[var(--border)] shadow-[0_3px_0_var(--border)]';
+  const arabicClass = 'font-quran text-[50px] sm:text-[54px] leading-[1.35] text-[var(--ink)] font-bold';
   const lessonDone = Boolean(log.lessons[lessonId]);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-6 pb-28">
-      <header className="mb-5">
-        <div className="flex items-start justify-between gap-4">
-          <NoorMascot state="wave" size={92} className="shrink-0" />
-          <ProgressRing value={counts.learned} max={QAIDA_TOTAL} size={72} />
-        </div>
-        <div className="flex items-center gap-2 text-palm-700 dark:text-gold-300 font-black uppercase tracking-wider text-sm">
-          <span className="w-9 h-9 rounded-full bg-gold-400/20 border border-gold-400/40 flex items-center justify-center">
-            <BookOpenCheck size={18} className="text-gold-600 dark:text-gold-400" />
-          </span>
-          Noorani Qaida
-        </div>
-        <h1 className="text-2xl md:text-3xl font-black mt-2 text-slate-800 dark:text-white">
-          Ek ek harf seekho, sahi awaaz ke saath
-        </h1>
-        <p className="text-slate-600 dark:text-slate-300 mt-1">
-          Harf par tap karo — awaaz suno aur dekho ke zuban aur hont kahan rakhne hain.
-        </p>
-        <div className="mt-4">
-          <div className="flex justify-between text-sm font-bold text-palm-700 dark:text-palm-200 mb-1">
-            <span>{counts.learned} of {QAIDA_TOTAL} haroof seekh liye</span>
-            <span>{counts.lessonsDone} of {QAIDA_LESSONS.length} sabq mukammal</span>
+    <div className="surface-paper-plain min-h-screen px-4 py-3 sm:py-4 pb-28 sm:pb-10"><div className="mx-auto max-w-5xl">
+      <header className="mb-3">
+        {/* Lantern beside the title, speaking from a bubble — not floating above it. */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <NoorMascot state="wave" size={62} className="shrink-0" />
+          <div className="relative flex-1 min-w-0 rounded-2xl bg-[var(--card)] border-2 border-[var(--border)] px-3.5 py-2 sm:px-4">
+            <span aria-hidden="true" className="absolute -left-[9px] top-1/2 -translate-y-1/2 rotate-45 w-4 h-4 bg-[var(--card)] border-l-2 border-b-2 border-[var(--border)]" />
+            <p className="font-hand text-[19px] leading-none text-[var(--red)]">qaida ka safha ~</p>
+            <h1 className="font-paper text-[20px] sm:text-[27px] font-black leading-tight text-[var(--ink)]">
+              Noorani Qaida — <span className="text-[var(--green)]">ek ek harf</span>
+            </h1>
+            <p className="text-[13px] sm:text-[15px] font-bold leading-snug text-[var(--ink-2)]">
+              Harf par tap karo — awaaz suno aur dekho ke zuban aur hont kahan rakhne hain.
+            </p>
           </div>
-          <div className="w-full bg-palm-600/10 dark:bg-white/10 h-4 rounded-full overflow-hidden">
+        </div>
+        <div className="mt-3">
+          <div className="flex justify-between gap-3 text-[13px] sm:text-sm font-extrabold text-[var(--ink)] mb-1">
+            <span>{counts.learned}/{QAIDA_TOTAL} haroof seekh liye</span>
+            <span>{counts.lessonsDone}/{QAIDA_LESSONS.length} sabq mukammal</span>
+          </div>
+          <div
+            className="w-full h-3.5 rounded-full overflow-hidden bg-[var(--border)] border border-[var(--border)]"
+            role="progressbar"
+            aria-valuenow={counts.learned}
+            aria-valuemin={0}
+            aria-valuemax={QAIDA_TOTAL}
+            aria-label="Haroof seekhne ki progress"
+          >
             <div
-              className="bg-gradient-to-r from-palm-500 to-palm-600 h-full rounded-full transition-all duration-500"
+              className="bg-[var(--green)] h-full rounded-full transition-all duration-500"
               style={{ width: `${(counts.learned / QAIDA_TOTAL) * 100}%` }}
             />
           </div>
         </div>
         {justAwarded > 0 && (
-          <p className="mt-3 inline-block bg-gold-100 dark:bg-gold-400/15 text-gold-700 dark:text-gold-300 font-black px-4 py-1.5 rounded-full border border-gold-400/40">
+          <p className="mt-2.5 inline-block bg-[var(--gold)] text-[var(--ink)] font-black px-4 py-1.5 rounded-full border-2 border-[var(--border)]">
             +{justAwarded} XP mil gaye
           </p>
         )}
       </header>
 
-      <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
-        Misaal alfaaz asal qari ki tilawat hain (Quran.com). Haroof ke naam asal insani awaaz hain
-        (Lingua Libre / Wikimedia Commons — AlNatiq, Zinou2go, Rashed Aljahdali; CC0/CC BY/CC BY-SA).
-        Zabar, zer, pesh aur tanween ki awaaz Telkom University ke Marked Hijaiyah dataset se hai (CC0).
-      </p>
 
-      {/* Lesson tabs */}
-      <nav aria-label="Qaida sabq" className="flex gap-2 overflow-x-auto pb-2 mb-4 -mx-4 px-4">
-        {QAIDA_LESSONS.map((l) => (
-          <button
-            key={l.id}
-            onClick={() => setLessonId(l.id)}
-            aria-pressed={lessonId === l.id}
-            className={`shrink-0 min-h-[48px] px-4 py-2 rounded-full font-bold text-sm border btn-press ${
-              lessonId === l.id
-                ? 'bg-gradient-to-r from-palm-600 to-palm-500 text-white border-transparent shadow-palm-glow'
-                : 'bg-white/70 dark:bg-white/5 text-palm-800 dark:text-palm-100 border-palm-600/20 dark:border-palm-400/30'
-            }`}
-          >
-            {l.number}. {l.title}
-            {log.lessons[l.id] ? ' ✓' : ''}
-          </button>
-        ))}
-      </nav>
+      {/* Lesson tabs: scrollbar hidden, next tab peeks in, arrow scrolls on desktop */}
+      <div className="flex items-center mb-3">
+        <nav
+          ref={tabsRef}
+          aria-label="Qaida sabq"
+          className="flex flex-1 min-w-0 gap-2 overflow-x-auto hide-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0 py-1"
+        >
+          {QAIDA_LESSONS.map((l) => (
+            <button
+              key={l.id}
+              onClick={() => setLessonId(l.id)}
+              aria-pressed={lessonId === l.id}
+              className={`shrink-0 min-h-[44px] px-3.5 py-2 rounded-full font-extrabold text-sm border-2 btn-press ${
+                lessonId === l.id
+                  ? 'bg-[var(--green)] text-white border-[var(--green)]'
+                  : 'bg-[var(--cream)] text-[var(--ink)] border-[var(--border)]'
+              }`}
+            >
+              {l.number}. {l.title}
+              {log.lessons[l.id] ? ' ✓' : ''}
+            </button>
+          ))}
+        </nav>
+        <button
+          type="button"
+          onClick={scrollTabs}
+          aria-label="Aur sabq dekho"
+          className="hidden sm:flex shrink-0 ml-2 w-10 h-10 rounded-full bg-[var(--gold)] text-[var(--ink)] border-2 border-[var(--border)] items-center justify-center btn-press"
+        >
+          <ChevronRight size={20} />
+        </button>
+      </div>
 
       <section aria-label={lesson.title}>
-        <h2 className="text-lg font-black text-slate-800 dark:text-white">{lesson.title}</h2>
-        <p className="text-slate-600 dark:text-slate-300 mb-4">{lesson.subtitle}</p>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 mb-2.5">
+          <h2 className="text-base sm:text-lg font-black text-[var(--ink)]">{lesson.title}</h2>
+          <p className="text-sm font-semibold text-[var(--ink-2)]">{lesson.subtitle}</p>
+        </div>
 
         {lessonId === 'letters' && (
-          <div dir="rtl"><Stagger itemClassName="h-full" className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+          <div dir="rtl"><Stagger itemClassName="h-full" className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3">
             {QAIDA_LETTERS.map((l) => (
               <button key={l.letter} onClick={() => openLetter(l)} className={tileClass} aria-label={`${l.name} seekho`}>
                 {log.letters[l.letter] && (
-                  <span className="absolute top-2 left-2 w-6 h-6 rounded-full bg-palm-600 text-white flex items-center justify-center">
+                  <span className="absolute top-2 left-2 w-6 h-6 rounded-full bg-[var(--green)] text-white flex items-center justify-center">
                     <Check size={14} />
                   </span>
                 )}
                 <span className={arabicClass} lang="ar">{l.letter}</span>
-                <span dir="ltr" className="text-sm font-bold text-slate-600 dark:text-slate-300">{l.name}</span>
+                <span dir="ltr" className="text-base sm:text-lg font-extrabold leading-tight text-[var(--ink)]">{l.name}</span>
               </button>
             ))}
           </Stagger></div>
@@ -218,17 +243,17 @@ export default function NooraniQaida() {
 
         {lessonId === 'joined' && (
           <div className="space-y-3">
-            <p className="text-slate-600 dark:text-slate-300">
+            <p className="text-[var(--ink-2)]">
               Harf lafz ke shuru, darmiyaan aur aakhir mein alag shakl leta hai. Har shakl par tap kar ke naam suno.
             </p>
             <div dir="rtl" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {QAIDA_LETTERS.map((l) => {
                 const forms = joinedForms(l.letter);
                 return (
-                  <div key={l.letter} className="card-surface rounded-3xl p-4">
+                  <div key={l.letter} className="rounded-3xl p-4 bg-[var(--card)] border-2 border-[var(--border)]">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-3xl font-bold text-palm-800 dark:text-amber-50" lang="ar">{l.letter}</span>
-                      <span dir="ltr" className="text-sm font-bold text-slate-600 dark:text-slate-300">{l.name}</span>
+                      <span className="text-3xl font-bold text-[var(--ink)]" lang="ar">{l.letter}</span>
+                      <span dir="ltr" className="text-base font-extrabold text-[var(--ink)]">{l.name}</span>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-center">
                       {[
@@ -239,11 +264,11 @@ export default function NooraniQaida() {
                         <button
                           key={label}
                           onClick={() => speakArabic(l.letter)}
-                          className="rounded-2xl bg-palm-600/5 dark:bg-white/5 border border-palm-600/10 dark:border-palm-400/20 py-2 btn-press"
+                          className="rounded-2xl bg-[var(--cream)] border-2 border-[var(--border)] py-2 btn-press"
                           aria-label={`${l.name} ki ${label} wali shakl`}
                         >
-                          <span className="block text-3xl text-palm-800 dark:text-amber-50" lang="ar">{form}</span>
-                          <span dir="ltr" className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-1">{label}</span>
+                          <span className="block text-3xl text-[var(--ink)]" lang="ar">{form}</span>
+                          <span dir="ltr" className="block text-xs font-bold text-[var(--ink-2)] mt-1">{label}</span>
                         </button>
                       ))}
                     </div>
@@ -258,8 +283,8 @@ export default function NooraniQaida() {
           <div className="space-y-5">
             {(lessonId === 'harakat' ? HARAKAT : TANWEEN).map((mark) => (
               <div key={mark.id}>
-                <h3 className="font-black text-palm-800 dark:text-palm-100">{mark.name}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300 mb-2">{mark.note}</p>
+                <h3 className="font-black text-[var(--ink)]">{mark.name}</h3>
+                <p className="text-sm text-[var(--ink-2)] mb-2">{mark.note}</p>
                 <div dir="rtl" className="grid grid-cols-4 sm:grid-cols-8 gap-2">
                   {PRACTICE_LETTERS.map((letter) => {
                     const form = letter + mark.mark;
@@ -267,10 +292,10 @@ export default function NooraniQaida() {
                       <button
                         key={form}
                         onClick={() => speakArabic(form)}
-                        className="card-surface rounded-2xl min-h-[76px] flex items-center justify-center btn-press"
+                        className="rounded-2xl min-h-[76px] flex items-center justify-center btn-press bg-[var(--card)] border-2 border-[var(--border)]"
                         aria-label={`${form} suno`}
                       >
-                        <span className="text-4xl text-palm-800 dark:text-amber-50 font-bold" lang="ar">{form}</span>
+                        <span className="text-4xl text-[var(--ink)] font-bold" lang="ar">{form}</span>
                       </button>
                     );
                   })}
@@ -284,17 +309,17 @@ export default function NooraniQaida() {
           <div className="space-y-5">
             {MADD_SETS.map((set) => (
               <div key={set.id}>
-                <h3 className="font-black text-palm-800 dark:text-palm-100">{set.title}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300 mb-2">{set.note}</p>
+                <h3 className="font-black text-[var(--ink)]">{set.title}</h3>
+                <p className="text-sm text-[var(--ink-2)] mb-2">{set.note}</p>
                 <div dir="rtl" className="grid grid-cols-4 gap-2">
                   {set.forms.map((form) => (
                     <button
                       key={form}
                       onClick={() => speakArabic(form)}
-                      className="card-surface rounded-2xl min-h-[76px] flex items-center justify-center btn-press"
+                      className="rounded-2xl min-h-[76px] flex items-center justify-center btn-press bg-[var(--card)] border-2 border-[var(--border)]"
                       aria-label={`${form} suno`}
                     >
-                      <span className="text-4xl text-palm-800 dark:text-amber-50 font-bold" lang="ar">{form}</span>
+                      <span className="text-4xl text-[var(--ink)] font-bold" lang="ar">{form}</span>
                     </button>
                   ))}
                 </div>
@@ -305,7 +330,7 @@ export default function NooraniQaida() {
 
         {(lessonId === 'sukoon' || lessonId === 'shadda') && (
           <div>
-            <p className="text-slate-600 dark:text-slate-300 mb-3">
+            <p className="text-[var(--ink-2)] mb-3">
               {lessonId === 'sukoon'
                 ? 'Sukoon wala harf ruk kar pehle harf se jurr jata hai — ek hi awaaz: "ab", "am", "an".'
                 : 'Shadda wala harf do dafa parha jata hai — pehle ruka hua, phir awaaz ke saath. Noon aur Meem par ghunna bhi hota hai.'}
@@ -315,10 +340,10 @@ export default function NooraniQaida() {
                 <button
                   key={form}
                   onClick={() => speakArabic(form)}
-                  className="card-surface rounded-2xl min-h-[84px] flex items-center justify-center btn-press"
+                  className="rounded-2xl min-h-[84px] flex items-center justify-center btn-press bg-[var(--card)] border-2 border-[var(--border)]"
                   aria-label={`${form} suno`}
                 >
-                  <span className="text-4xl text-palm-800 dark:text-amber-50 font-bold" lang="ar">{form}</span>
+                  <span className="text-4xl text-[var(--ink)] font-bold" lang="ar">{form}</span>
                 </button>
               ))}
             </div>
@@ -331,8 +356,8 @@ export default function NooraniQaida() {
             disabled={lessonDone}
             className={`mt-6 inline-flex items-center gap-2 min-h-[48px] px-6 py-2.5 rounded-full font-bold text-sm btn-press ${
               lessonDone
-                ? 'bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 border border-palm-600/20'
-                : 'bg-gradient-to-r from-palm-600 to-palm-500 text-white shadow-palm-glow'
+                ? 'bg-[var(--cream)] text-[var(--ink)] border-2 border-[var(--border)]'
+                : 'bg-[var(--green)] text-white border-2 border-[var(--green)]'
             }`}
           >
             <Check size={16} /> {lessonDone ? 'Ye sabq mukammal hai' : 'Sabq mukammal kar liya'}
@@ -350,53 +375,53 @@ export default function NooraniQaida() {
           onClick={() => setSelected(null)}
         >
           <div
-            className="card-surface rounded-[2rem] w-full max-w-md max-h-[92vh] overflow-y-auto p-5 relative"
+            className="bg-[var(--card)] border-2 border-[var(--border)] rounded-[2rem] w-full max-w-md max-h-[92vh] overflow-y-auto p-5 relative text-[var(--ink)]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelected(null)}
               aria-label="Band karo"
-              className="absolute top-4 right-4 w-11 h-11 rounded-full bg-palm-600/10 dark:bg-white/10 flex items-center justify-center btn-press"
+              className="absolute top-4 right-4 w-11 h-11 rounded-full bg-[var(--cream)] text-[var(--ink)] border-2 border-[var(--border)] flex items-center justify-center btn-press"
             >
               <X size={20} />
             </button>
 
             <div className="text-center">
-              <span className="text-7xl leading-tight text-palm-800 dark:text-amber-50 font-bold" lang="ar">
+              <span className="text-7xl leading-tight text-[var(--ink)] font-bold" lang="ar">
                 {selected.letter}
               </span>
-              <p className="font-black text-lg text-slate-800 dark:text-white mt-1">
-                {selected.name} <span className="text-slate-500 dark:text-slate-400 font-bold">({selected.translit})</span>
+              <p className="font-black text-lg text-[var(--ink)] mt-1">
+                {selected.name} <span className="text-[var(--ink-2)] font-bold">({selected.translit})</span>
               </p>
-              <p className="text-sm font-bold text-gold-700 dark:text-gold-300">
+              <p className="text-sm font-extrabold text-[var(--red)]">
                 {MAKHRAJ_GROUPS[selected.makhraj].label}
               </p>
             </div>
 
-            <div className="mt-3 rounded-3xl bg-amber-50 dark:bg-emerald-950/60 border border-gold-400/30 p-2">
+            <div className="mt-3 rounded-3xl bg-[var(--cream)] border-2 border-[var(--border)] p-2">
               <MouthDiagram makhraj={selected.makhraj} letter={selected.letter} />
             </div>
-            <p className="text-center text-xs font-bold text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-center text-xs font-bold text-[var(--ink-2)] mt-1">
               Sunehri nishaan wali jagah se awaaz nikalti hai — {MAKHRAJ_GROUPS[selected.makhraj].zone}
             </p>
 
-            <p className="mt-3 text-base font-medium text-slate-700 dark:text-slate-200 bg-palm-600/5 dark:bg-white/5 border border-palm-600/10 dark:border-palm-400/20 rounded-2xl px-4 py-3">
+            <p className="mt-3 text-base font-medium text-[var(--ink)] bg-[var(--cream)] border-2 border-[var(--border)] rounded-2xl px-4 py-3">
               {selected.instruction || MAKHRAJ_GROUPS[selected.makhraj].instruction}
             </p>
 
-            <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-palm-600/10 dark:border-palm-400/20 px-4 py-3">
+            <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-[var(--cream)] border-2 border-[var(--border)] px-4 py-3">
               <div>
-                <p className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Misaal</p>
-                <p className="font-bold text-slate-700 dark:text-slate-200">
+                <p className="text-xs font-black uppercase tracking-wider text-[var(--ink-2)]">Misaal</p>
+                <p className="font-bold text-[var(--ink)]">
                   {selected.exampleTranslit} — {selected.exampleMeaning}
                 </p>
               </div>
-              <span className="text-4xl text-palm-800 dark:text-amber-50 font-bold" lang="ar">{selected.example}</span>
+              <span className="text-4xl text-[var(--ink)] font-bold" lang="ar">{selected.example}</span>
             </div>
 
             {/* Har tarah se parho — zabar/zer/pesh/tanween/madd/sukoon/shadda */}
             <div className="mt-4">
-              <p className="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              <p className="text-xs font-black uppercase tracking-wider text-[var(--ink-2)] mb-2">
                 Har tarah se parho — har shakl par tap karo
               </p>
               <div dir="rtl" className="grid grid-cols-3 gap-2">
@@ -408,14 +433,14 @@ export default function NooraniQaida() {
                     aria-pressed={playingForm === form.id}
                     className={`rounded-2xl min-h-[84px] flex flex-col items-center justify-center gap-0.5 px-1 py-2 btn-press border ${
                       playingForm === form.id
-                        ? 'bg-gold-400/25 border-gold-400 ring-2 ring-gold-400'
-                        : 'bg-palm-600/5 dark:bg-white/5 border-palm-600/10 dark:border-palm-400/20'
+                        ? 'bg-[var(--gold)] text-[var(--ink)] border-[var(--gold)] ring-2 ring-[var(--border)]'
+                        : 'bg-[var(--cream)] border-[var(--border)]'
                     }`}
                   >
-                    <span className={`text-4xl leading-tight text-palm-800 dark:text-amber-50 font-bold ${playingForm === form.id ? 'animate-pulse' : ''}`} lang="ar">
+                    <span className={`text-4xl leading-tight text-[var(--ink)] font-bold ${playingForm === form.id ? '' : ''}`} lang="ar">
                       {form.glyph}
                     </span>
-                    <span dir="ltr" className="text-[11px] font-bold text-slate-600 dark:text-slate-300 text-center leading-tight">
+                    <span dir="ltr" className="text-[11px] font-bold text-[var(--ink-2)] text-center leading-tight">
                       {form.label.replace(/^\S+ /, '')} · {form.sound}
                     </span>
                   </button>
@@ -426,17 +451,17 @@ export default function NooraniQaida() {
             <div className="mt-4 grid grid-cols-2 gap-2">
               <button
                 onClick={() => speakArabic(`${selected.letter} ${selected.example}`)}
-                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-4 rounded-full bg-gold-400 text-emerald-950 font-black btn-press"
+                className="inline-flex items-center justify-center gap-2 min-h-[52px] px-4 rounded-full bg-[var(--gold)] text-[var(--ink)] border-2 border-[var(--gold)] font-black btn-press"
               >
-                <Volume2 size={18} className={audioStatus === 'playing' ? 'animate-pulse' : ''} /> {audioStatus === 'playing' ? 'Sun rahe ho…' : 'Awaaz suno'}
+                <Volume2 size={18} className={audioStatus === 'playing' ? '' : ''} /> {audioStatus === 'playing' ? 'Sun rahe ho…' : 'Awaaz suno'}
               </button>
               <button
                 onClick={learnSelected}
                 disabled={Boolean(log.letters[selected.letter])}
                 className={`inline-flex items-center justify-center gap-2 min-h-[52px] px-4 rounded-full font-black btn-press ${
                   log.letters[selected.letter]
-                    ? 'bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 border border-palm-600/20'
-                    : 'bg-gradient-to-r from-palm-600 to-palm-500 text-white shadow-palm-glow'
+                    ? 'bg-[var(--cream)] text-[var(--ink)] border-2 border-[var(--border)]'
+                    : 'bg-[var(--green)] text-white border-2 border-[var(--green)]'
                 }`}
               >
                 <Check size={18} /> {log.letters[selected.letter] ? 'Seekh liya' : 'Seekh liya!'}
@@ -444,21 +469,27 @@ export default function NooraniQaida() {
             </div>
 
             {audioStatus === 'error' && (
-              <p role="alert" className="mt-3 text-center text-sm font-bold text-red-600 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-2xl px-4 py-2">
+              <p role="alert" className="mt-3 text-center text-sm font-bold text-[var(--red)] bg-[var(--cream)] border-2 border-[var(--red)] rounded-2xl px-4 py-2">
                 Awaaz nahi chal saki — phone ki awaaz (volume) check karo aur dobara tap karo.{audioError ? ` (${audioError})` : ''}
               </p>
             )}
             <div className="mt-3 flex items-center justify-between">
-              <button onClick={() => stepLetter(-1)} className="inline-flex items-center gap-1 min-h-[48px] px-4 rounded-full font-bold text-palm-700 dark:text-palm-200 btn-press" aria-label="Pichla harf">
+              <button onClick={() => stepLetter(-1)} className="inline-flex items-center gap-1 min-h-[48px] px-4 rounded-full font-extrabold text-[var(--green)] btn-press" aria-label="Pichla harf">
                 <ChevronLeft size={18} /> Pichla
               </button>
-              <button onClick={() => stepLetter(1)} className="inline-flex items-center gap-1 min-h-[48px] px-4 rounded-full font-bold text-palm-700 dark:text-palm-200 btn-press" aria-label="Agla harf">
+              <button onClick={() => stepLetter(1)} className="inline-flex items-center gap-1 min-h-[48px] px-4 rounded-full font-extrabold text-[var(--green)] btn-press" aria-label="Agla harf">
                 Agla <ChevronRight size={18} />
               </button>
             </div>
           </div>
         </div>
       )}
+      <p className="mt-8 border-t-2 border-dotted border-[var(--border)] pt-3 text-[13px] font-semibold text-[var(--ink-2)]">
+        Misaal alfaaz asal qari ki tilawat hain (Quran.com). Haroof ke naam asal insani awaaz hain
+        (Lingua Libre / Wikimedia Commons — AlNatiq, Zinou2go, Rashed Aljahdali; CC0/CC BY/CC BY-SA).
+        Zabar, zer, pesh aur tanween ki awaaz Telkom University ke Marked Hijaiyah dataset se hai (CC0).
+      </p>
+     </div>
     </div>
   );
 }

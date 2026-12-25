@@ -219,11 +219,11 @@ export function firstArabicLetter(text) {
 
 // Kid-friendly legend — colours match the .tajweed classes in global.css.
 export const TAJWEED_KID_LEGEND = [
-  { className: 'qalaqah', color: '#f59e0b', name: 'Qalqalah', kidText: 'Bounce! The letter echoes a little 🔊' },
-  { className: 'ghunnah', color: '#22c55e', name: 'Ghunnah', kidText: 'Hum through your nose for 2 beats 🎵' },
-  { className: 'ikhafa', color: '#3b82f6', name: 'Ikhfa', kidText: 'Hide the noon — say it softly 🤫' },
-  { className: 'idgham_ghunnah', color: '#10b981', name: 'Idgham', kidText: 'Melt the two letters together 🤝' },
-  { className: 'iqlab', color: '#06b6d4', name: 'Iqlab', kidText: 'Flip! The noon turns into a meem 🔄' },
-  { className: 'izhar', color: '#a78bfa', name: 'Izhar', kidText: 'Say the noon loud and clear 📣' },
-  { className: 'madd', color: '#ef4444', name: 'Madd', kidText: 'Stretch the sound — make it loooong 🐍' },
+  { className: 'qalaqah', color: '#92400E', name: 'Qalqalah', kidText: 'Bounce! The letter echoes a little ' },
+  { className: 'ghunnah', color: '#15803D', name: 'Ghunnah', kidText: 'Hum through your nose for 2 beats ' },
+  { className: 'ikhafa', color: '#1D4ED8', name: 'Ikhfa', kidText: 'Hide the noon — say it softly ' },
+  { className: 'idgham_ghunnah', color: '#047857', name: 'Idgham', kidText: 'Melt the two letters together ' },
+  { className: 'iqlab', color: '#0E7490', name: 'Iqlab', kidText: 'Flip! The noon turns into a meem ' },
+  { className: 'izhar', color: '#6D28D9', name: 'Izhar', kidText: 'Say the noon loud and clear ' },
+  { className: 'madd', color: '#A83E28', name: 'Madd', kidText: 'Stretch the sound — make it loooong ' },
 ];

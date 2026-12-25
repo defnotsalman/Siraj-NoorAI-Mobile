@@ -1,11 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
 import API_BASE from '../../services/api';
-import { Mic, Square, Loader2, AlertCircle, Volume2, Pause, Star, Sparkles, Eye, EyeOff } from 'lucide-react';
+import { Mic, Square, Loader2, AlertCircle, Volume2, Pause, Sparkles, Eye, EyeOff } from 'lucide-react';
 import useAuth from '../../hooks/useAuth';
 import { updateUserProfile } from '../../services/profile';
 import { saveRecitationAttempt } from '../../services/recitationHistory';
 import { advanceReveal, splitWords } from '../../utils/revealMatch';
 import { safeParseArray } from '../../utils/safeStorage.js';
+import NoorMascot from '../NoorMascot';
+import { feedback } from '../../utils/feedback';
+import { getVoiceConsent } from '../../services/trustPack';
 
 export default function PracticeRecitation({ surahNumber, ayahNumber, targetText, hideMode = false, onToggleHideMode, onPeek, revealMode = false, onToggleRevealMode, onRevealProgress }) {
   const { user, profile, refreshProfile } = useAuth();
@@ -222,7 +225,13 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
       }
       setIsRecording(false);
     } else {
+      if (getVoiceConsent() === false) {
+        setError('Walidain ne awaaz ki ijazat band ki hui hai. Settings mein walidain se on karwao.');
+        feedback.retry();
+        return;
+      }
       // Start recording
+      feedback.listen();
       setError(null);
       setResult(null);
       setRevealFailed(false);
@@ -345,6 +354,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
             }
             
             setResult(data);
+            if (data.overall_pass || data.score === 100) feedback.correct(); else feedback.retry();
 
             // Recite & Reveal honesty: if every live chunk check failed,
             // say so gently — the final score above is still the real one.
@@ -435,11 +445,7 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
             for (let i = 0; i < bufferLength; i++) {
               barHeight = (dataArray[i] / 255) * height * 0.95;
               
-              const gradient = ctx.createLinearGradient(0, height, 0, 0);
-              gradient.addColorStop(0, 'rgba(245, 158, 11, 0.15)');
-              gradient.addColorStop(1, 'rgba(245, 158, 11, 0.95)');
-              
-              ctx.fillStyle = gradient;
+              ctx.fillStyle = '#F5A623';
               ctx.fillRect(x, height - barHeight, barWidth - 3, barHeight);
               x += barWidth;
             }
@@ -480,235 +486,151 @@ export default function PracticeRecitation({ surahNumber, ayahNumber, targetText
         }
       } catch (err) {
         console.error("Mic access denied or error:", err);
-        setError("Could not access microphone. Please check system permissions and connections.");
+        setError("Mic nahi khula. Phone ki settings mein mic ki ijazat check karo.");
         cleanupAudio();
       }
     }
   };
 
+  const passed = result && (result.overall_pass || result.score === 100);
   return (
-    <div className="card-surface rounded-3xl p-4 mt-4">
-      <div className="flex items-center justify-between mb-4">
-        <div>
-          <h4 className="font-semibold text-palm-950 dark:text-white">Practice Recitation</h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Read the Ayah out loud to check your accuracy.</p>
-        </div>
-        <button 
-          onClick={toggleRecording}
-          disabled={isGrading}
-          className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${
-            isRecording 
-              ? 'bg-rose-500 hover:bg-rose-600 text-white shadow-[0_0_15px_rgba(243,24,96,0.4)] animate-pulse' 
-              : 'bg-amber-500 hover:bg-amber-600 text-slate-900 shadow-[0_0_15px_rgba(245,158,11,0.2)]'
-          }`}
-        >
-          {isGrading ? <Loader2 className="animate-spin" size={20} /> : isRecording ? <Square size={20} fill="currentColor" /> : <Mic size={20} fill="currentColor" />}
-        </button>
-      </div>
-
-      {/* Practice mode — segmented control: Normal / Hide & Recite / Recite & Reveal */}
-      <div className="segmented mb-4" role="group" aria-label="Practice mode">
-        <button
-          onClick={() => switchMode('normal')}
-          disabled={isRecording || isGrading}
-          aria-pressed={mode === 'normal'}
-          className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-full text-xs font-bold transition-all disabled:opacity-50 ${mode === 'normal' ? 'segmented-btn-active' : 'text-slate-500 dark:text-slate-400'}`}
-        >
-          <Eye size={14} />
-          <span>Normal</span>
-        </button>
-        <button
-          onClick={() => switchMode('hide')}
-          disabled={isRecording || isGrading}
-          aria-pressed={mode === 'hide'}
-          className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-full text-xs font-bold transition-all disabled:opacity-50 ${mode === 'hide' ? 'segmented-btn-active' : 'text-slate-500 dark:text-slate-400'}`}
-        >
-          <EyeOff size={14} />
-          <span>Hide &amp; Recite</span>
-        </button>
-        <button
-          onClick={() => switchMode('reveal')}
-          disabled={isRecording || isGrading}
-          aria-pressed={mode === 'reveal'}
-          className={`flex-1 flex items-center justify-center gap-1.5 min-h-[44px] px-2 rounded-full text-xs font-bold transition-all disabled:opacity-50 ${mode === 'reveal' ? 'segmented-btn-active-gold' : 'text-slate-500 dark:text-slate-400'}`}
-        >
-          <Sparkles size={14} />
-          <span>Recite &amp; Reveal</span>
-        </button>
-      </div>
-
-      {/* Hide & Recite: peek at the hidden ayah (flags the saved attempt) */}
-      {mode === 'hide' && (
-        <div className="flex items-center gap-2 mb-4 flex-wrap">
-          <button
-            onClick={() => { peekedRef.current = true; onPeek?.(); }}
-            className="flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border bg-gold-400/15 text-gold-700 dark:text-gold-300 border-gold-500/40 hover:bg-gold-400/25 transition-all"
-          >
-            <Eye size={14} />
-            <span>Peek</span>
+    <div className="mt-5">
+      {/* Mode: three clear states, Roman Urdu, one line each */}
+      <div className="segmented flex w-full flex-nowrap" role="group" aria-label="Practice ka tareeqa">
+        {[
+          ['normal', Eye, 'Ayah dekho'],
+          ['hide', EyeOff, 'Chhupa kar'],
+          ['reveal', Sparkles, 'Lafz khulen'],
+        ].map(([m, Icon, label]) => (
+          <button key={m} type="button" onClick={() => { feedback.tap(); switchMode(m); }}
+            disabled={isRecording || isGrading} aria-pressed={mode === m}
+            className={`segmented-btn flex-1 justify-center disabled:opacity-50 ${mode === m ? (m === 'reveal' ? 'segmented-btn-active-gold' : 'segmented-btn-active') : 'text-[var(--ink-2)] dark:text-[#E8D3A2]'}`}>
+            <Icon size={17} /> <span>{label}</span>
           </button>
-          <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Ayah hidden — recite from memory!</span>
+        ))}
+      </div>
+
+      {mode === 'hide' && (
+        <div className="mt-3 flex items-center gap-3">
+          <button type="button" onClick={() => { peekedRef.current = true; onPeek?.(); }}
+            className="btn-press inline-flex min-h-[48px] items-center gap-2 rounded-full border-2 border-[#C8A86B] bg-[#FFF6E0] px-4 font-extrabold text-[#10332F]">
+            <Eye size={17} /> Jhanko
+          </button>
+          <span className="text-[15px] font-bold text-[#E8D3A2]">Ayah chhupi hai — yaad se parho.</span>
         </div>
       )}
-
-      {/* Recite & Reveal: live progress while the words unlock */}
       {mode === 'reveal' && (
-        <div className="mb-4">
-          <div className="flex items-center justify-between gap-2 mb-1.5">
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-              {isRecording ? 'Bolte jao — lafz khud khul rahe hain…' : 'Ayah chhupi hai — parhna shuru karo, sahi lafz khud khulte jayenge.'}
-            </span>
-            <span className="text-[11px] font-bold text-palm-700 dark:text-palm-300 whitespace-nowrap">
-              {revealedCount} of {totalWords} words revealed
-            </span>
-          </div>
-          <div className="h-2.5 rounded-full bg-palm-900/10 dark:bg-white/10 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-palm-500 to-teal-500 transition-all duration-500"
-              style={{ width: `${totalWords ? Math.round((revealedCount / totalWords) * 100) : 0}%` }}
-            />
+        <div className="mt-3">
+          <p className="text-[15px] font-bold text-[#E8D3A2]">
+            {isRecording ? 'Bolte jao — lafz khud khul rahe hain…' : 'Parhna shuru karo, sahi lafz khud khulte jayenge.'}
+            {' '}<span className="text-[#FFC531]">{revealedCount}/{totalWords}</span>
+          </p>
+          <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/15">
+            <div className="h-full bg-[#F5A623] transition-[width] duration-500"
+              style={{ width: `${totalWords ? Math.round((revealedCount / totalWords) * 100) : 0}%` }} />
           </div>
         </div>
       )}
 
-      {/* Real-time Visualizer */}
-      {isRecording && (
-        <div className="bg-cream-100 dark:bg-[#0A0D14] rounded-2xl p-3 mb-4 border border-palm-900/10 dark:border-white/5 flex flex-col items-center justify-center gap-2">
-          <canvas 
-            ref={canvasRef} 
-            width={300} 
-            height={60} 
-            className="w-full max-w-md h-[60px]"
-          />
-          <span className="text-[10px] text-amber-500 font-mono tracking-wider animate-pulse">
-            Recording ho rahi hai — bolo
+      {/* Noor + the one big thumb action */}
+      <div className="mt-4 flex items-end justify-between gap-3">
+        <div className="flex items-end gap-2">
+          <NoorMascot quiet={!isRecording}
+            state={isGrading ? 'thinking' : isRecording ? 'listening' : passed ? 'celebrate' : result ? 'retry' : 'idle'}
+            size={76} label="" />
+          <p className="signpost mb-3 min-w-[118px] px-3 py-2 text-[15px] font-extrabold" aria-live="polite">
+            {isGrading ? 'Sun liya… check kar raha hoon.'
+              : isRecording ? 'Main sun raha hoon… tumhari baari!'
+              : passed ? 'Bohat khoob!'
+              : result ? 'Ek dafa aur, aaram se.'
+              : 'Pehle suno, phir mic dabao.'}
+          </p>
+        </div>
+        <div className="flex flex-col items-center gap-1.5">
+          <button type="button" onClick={toggleRecording} disabled={isGrading}
+            aria-label={isRecording ? 'Recording roko' : 'Mic dabao, parho'}
+            className={`btn-press flex h-[104px] w-[104px] items-center justify-center rounded-full border-4 border-[#10332F] ${
+              isRecording ? 'bg-[#B5442C] text-[#FFF6E0]' : 'bg-[#F5A623] text-[#10332F]'} disabled:opacity-60`}>
+            {isGrading ? <Loader2 className="animate-spin" size={40} />
+              : isRecording ? <Square size={38} fill="currentColor" />
+              : <Mic size={44} />}
+          </button>
+          <span className="whitespace-nowrap rounded-full bg-[#0B2823] px-3 py-1 text-[13px] font-extrabold text-[#FFF6E0]">
+            {isGrading ? 'Check ho raha hai' : isRecording ? 'Rokne ke liye dabao' : 'Mic dabao, parho'}
           </span>
+        </div>
+      </div>
+
+      {isRecording && (
+        <div className="mt-3 rounded-[1rem] bg-[#0B2823] p-3">
+          <canvas ref={canvasRef} width={300} height={52} className="h-[52px] w-full" aria-hidden="true" />
+          <p className="text-center text-[14px] font-extrabold text-[#FFC531]">Recording ho rahi hai — bolo</p>
         </div>
       )}
 
       {error && (
-        <div className="bg-rose-500/10 border border-rose-500/20 rounded-xl p-4 mt-4 flex items-center gap-3">
-          <AlertCircle className="text-rose-400" />
-          <p className="text-sm text-rose-600 dark:text-rose-300 font-medium">{error}</p>
+        <div className="mt-4 flex items-start gap-3 rounded-[1rem] border-2 border-[#B5442C]/60 bg-[#F9EFDA] p-4 text-[#7A2E1D]">
+          <AlertCircle className="mt-0.5 shrink-0" />
+          <p className="text-[15px] font-bold">{error}</p>
         </div>
       )}
 
       {result && (
-        <div className="bg-cream-50 dark:bg-[#0A0D14] rounded-2xl p-5 mt-4 border border-palm-900/10 dark:border-white/5 space-y-6 animate-in fade-in slide-in-from-top-2 duration-300">
-          
-          {/* Header & Score */}
-          <div className="flex items-start justify-between border-b border-palm-900/10 dark:border-white/5 pb-4">
-            <div className="space-y-3">
-              <div>
-                <h5 className="text-palm-950 dark:text-white font-medium flex items-center gap-2 mb-1">
-                  {(result.overall_pass || result.score === 100) ? 'Bohat khoob! Perfect recitation' : 'Ek dafa aur koshish karo'} 
-                  <span className="text-xs text-slate-500 font-normal">(Attempt #{attemptCount})</span>
-                </h5>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
-                  {(result.overall_pass || result.score === 100)
-                    ? "SubhanAllah! Your pronunciation is 100% accurate!" 
-                    : "Some words were pronounced incorrectly. Focus on the highlighted words and try again for 100% accuracy to earn +10 XP!"}
-                </p>
-              </div>
-
-              {/* XP Award Pill */}
-              {(result.overall_pass || result.score === 100) ? (
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/40 text-amber-400 text-xs font-black shadow-[0_0_15px_rgba(245,158,11,0.3)] animate-bounce">
-                  <Star size={14} className="fill-amber-400" />
-                  <span>⭐ +10 XP Earned!</span>
-                </div>
-              ) : (
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-white/5 border border-palm-900/10 dark:border-white/10 text-slate-500 dark:text-slate-400 text-xs font-semibold">
-                  <Sparkles size={12} className="text-amber-400" />
-                  <span>⭐ Achieve 100% accuracy to earn +10 XP</span>
-                </div>
-              )}
-              
-              {/* Play Last Attempt Button */}
-              {lastAttemptAudioUrl && (
-                <button
-                  onClick={playAttemptAudio}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
-                    isPlayingAttempt 
-                      ? 'bg-rose-500/20 text-rose-300 border-rose-500/30 hover:bg-rose-500/30' 
-                      : 'bg-palm-500/15 text-palm-700 dark:text-palm-300 border-palm-500/30 hover:bg-palm-500/25'
-                  }`}
-                >
-                  {isPlayingAttempt ? <Pause size={12} fill="currentColor" /> : <Volume2 size={12} />}
-                  <span>{isPlayingAttempt ? "Stop Playing Your Recitation" : "Listen to Your Last Attempt"}</span>
-                </button>
-              )}
-            </div>
-            <div className="flex flex-col items-end">
-              <span className="text-xs text-slate-500 mb-1">Accuracy Score</span>
-              <span className={`text-2xl font-bold ${(result.overall_pass || result.score === 100) ? 'text-emerald-400' : 'text-amber-500'}`}>
-                {result.score}%
-              </span>
-            </div>
-          </div>
-
-          {/* Word Matching Visualization */}
-          {result.words && result.words.length > 0 && (
-            <div className="bg-white dark:bg-white/[0.02] border border-palm-900/5 dark:border-transparent p-4 rounded-2xl">
-              <div className="flex flex-wrap gap-2 text-2xl font-nastaliq justify-end leading-loose" dir="rtl">
-                {result.words.map((w, i) => {
-                  const isCorrect = w.matched !== undefined ? w.matched : w.correct;
-                  return (
-                    <span key={i} className={isCorrect ? 'text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.3)]' : 'text-rose-400 border-b-2 border-rose-500/50 px-1'}>
-                      {w.word}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Pronunciation error details */}
-          {result.words && result.words.length > 0 && result.words.some(w => w.correct === false) && (
-            <div className="bg-rose-500/10 border border-rose-500/20 rounded-lg p-4 space-y-2 text-left" dir="ltr">
-              <h6 className="text-rose-600 dark:text-rose-300 font-semibold text-xs uppercase tracking-wider">Pronunciation feedback:</h6>
-              {result.words.filter(w => w.correct === false).map((w, idx) => (
-                <div key={idx} className="text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2">
-                  <span className="text-rose-400">⚠️</span>
-                  <div>
-                    <span className="font-bold text-palm-950 dark:text-white font-nastaliq text-sm ml-1" dir="rtl">"{w.word}"</span>: 
-                    <span className="text-slate-500 dark:text-slate-400"> {w.note || 'Incorrect pronunciation'}</span>
-                    {w.letter && <span className="text-amber-400 ml-1">({w.issue} on letter "{w.letter}")</span>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Tips Section */}
-          <div className="bg-palm-500/10 border border-palm-500/20 rounded-lg p-4 text-left">
-            <h6 className="text-palm-600 dark:text-palm-300 font-medium text-sm flex items-center gap-2 mb-3">
-              Tips:
-            </h6>
-            <ul className="text-sm text-slate-600 dark:text-slate-300 space-y-2 list-disc pl-5">
-              <li>Listen to the reference pronunciation</li>
-              <li>Speak clearly into the microphone</li>
-              <li>Match the rhythm and tone</li>
-              <li>Practice makes perfect!</li>
-            </ul>
-          </div>
-
-          {/* Recite & Reveal: honest note when the live reveal never got through */}
-          {revealFailed && (
-            <div className="bg-gold-400/10 border border-gold-500/30 rounded-lg p-3 text-center">
-              <p className="text-xs font-semibold text-gold-700 dark:text-gold-300">
-                Live reveal is dafa kaam nahi kar saka, lekin score tayyar hai
+        <div className="mt-4 rounded-[1.1rem] bg-[#FFF6E0] p-5 text-[#10332F]" aria-live="polite">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h5 className="font-display text-[22px] font-extrabold">
+                {passed ? 'Bohat khoob! Saaf parha.' : 'Qareeb ho — ek dafa aur.'}
+              </h5>
+              <p className="text-[15px] font-bold text-[var(--ink-2)]">
+                {passed ? '+10 XP mil gaye. Agli ayah par chalo.'
+                  : 'Neeche laal lafz phir suno, phir aaram se parho.'}
+                {' '}({attemptCount}. koshish)
               </p>
             </div>
-          )}
-
-          {/* Demo Footnote */}
-          <div className="pt-2 border-t border-palm-900/10 dark:border-white/5 flex justify-center">
-            <span className="text-[10px] text-slate-400 dark:text-slate-600 font-mono tracking-wider">
-              Analyzed using obadx/quran-muaalem (CTC Phoneme Alignment)
+            <span className={`font-display text-[30px] font-extrabold ${passed ? 'text-[var(--green)]' : 'text-[var(--red)]'}`}>
+              {result.score}%
             </span>
           </div>
 
+          {result.words?.length > 0 && (
+            <div className="mt-4 flex flex-wrap justify-end gap-x-3 gap-y-1" dir="rtl">
+              {result.words.map((w, i) => {
+                const ok = w.matched !== undefined ? w.matched : w.correct;
+                return (
+                  <span key={i} className={`font-quran text-[40px] leading-[1.9] font-bold ${
+                    ok ? 'text-[var(--green)]' : 'text-[var(--red)] underline decoration-[#D9A441] decoration-[3px] underline-offset-8'}`}>
+                    {w.word}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+
+          {result.words?.some((w) => w.correct === false) && (
+            <ul className="mt-3 space-y-2" dir="ltr">
+              {result.words.filter((w) => w.correct === false).map((w, idx) => (
+                <li key={idx} className="text-[15px] font-bold text-[var(--ink-2)]">
+                  <span className="font-quran text-[22px] text-[#10332F]" dir="rtl">{w.word}</span>
+                  {' — '}{w.note || 'ye lafz phir suno'}
+                  {w.letter && <span className="text-[var(--red)]"> ({w.issue}: {w.letter})</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {lastAttemptAudioUrl && (
+            <button type="button" onClick={playAttemptAudio}
+              className="btn-press mt-4 inline-flex min-h-[52px] items-center gap-2 rounded-full border-[3px] border-[#10332F] bg-white px-5 font-extrabold">
+              {isPlayingAttempt ? <Pause size={18} fill="currentColor" /> : <Volume2 size={18} />}
+              {isPlayingAttempt ? 'Ruko' : 'Apni awaaz suno'}
+            </button>
+          )}
+          {revealFailed && (
+            <p className="mt-3 text-[14px] font-bold text-[#8A5A00]">
+              Live reveal is dafa kaam nahi kar saka, lekin score tayyar hai.
+            </p>
+          )}
         </div>
       )}
     </div>

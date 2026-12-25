@@ -149,7 +149,7 @@ const AdminStories = () => {
 
   if (loading) {
     return (
-      <div className="space-y-6 animate-pulse p-4 md:p-8 h-full">
+      <div className="space-y-6  p-4 md:p-8 h-full">
         <div className="flex justify-between">
           <div className="h-10 w-48 bg-[var(--admin-surface)] rounded-lg"></div>
           <div className="h-10 w-32 bg-[var(--admin-surface)] rounded-lg"></div>
@@ -240,14 +240,14 @@ const AdminStories = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-center">
                       {story.hasQuiz 
-                        ? <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20"><CheckCircle size={14} /> Yes</span>
-                        : <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20"><XCircle size={14} /> No</span>
+                        ? <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-[#047857] dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20"><CheckCircle size={14} /> Yes</span>
+                        : <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-50 text-[#BE123C] dark:bg-rose-500/10 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20"><XCircle size={14} /> No</span>
                       }
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-center">
                       {story.hasAudio 
-                        ? <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20"><CheckCircle size={14} /> Yes</span>
-                        : <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20"><XCircle size={14} /> No</span>
+                        ? <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-[#047857] dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20"><CheckCircle size={14} /> Yes</span>
+                        : <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-50 text-[#BE123C] dark:bg-rose-500/10 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20"><XCircle size={14} /> No</span>
                       }
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
@@ -268,31 +268,31 @@ const AdminStories = () => {
 
       {/* Upload Wizard Modal */}
       {showUploadModal && createPortal(
-        <div className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 ${isDark ? 'bg-[#020617]/80' : 'bg-slate-900/40'} backdrop-blur-md animate-in fade-in duration-300`}>
+        <div className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 ${isDark ? 'bg-[#020617]/80' : 'bg-slate-900/40'}  animate-in fade-in duration-300`}>
           <div className="absolute inset-0 transition-opacity" onClick={uploadStep !== 3 ? resetUploadModal : null}></div>
 
-          <div className={`${isDark ? 'bg-[#0b1021] border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.6)]' : 'bg-white border-slate-200 shadow-2xl'} rounded-[2rem] border w-full max-w-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-300 relative group/modal`}>
+          <div className={`${isDark ? 'bg-[#0b1021] border-white/10 ' : 'bg-white border-slate-200 shadow-2xl'} rounded-[2rem] border w-full max-w-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-300 relative group/modal`}>
             
             {/* Glowing top accent */}
-            <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-palm-500 to-transparent ${isDark ? 'opacity-50' : 'opacity-100'}`}></div>
+            <div className={`absolute top-0 left-0 right-0 h-1 bg-transparent ${isDark ? 'opacity-50' : 'opacity-100'}`}></div>
 
             {/* Modal Header */}
             <div className={`px-6 py-5 border-b ${isDark ? 'border-white/5' : 'border-slate-100'} flex justify-between items-center relative z-10`}>
               <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br from-palm-500/20 to-cyan-400/20 flex items-center justify-center border ${isDark ? 'border-palm-500/30' : 'border-palm-200'}`}>
+                <div className={`w-10 h-10 rounded-xl bg-palm-500/20 flex items-center justify-center border ${isDark ? 'border-palm-500/30' : 'border-palm-200'}`}>
                   <UploadCloud size={20} className="text-palm-500" />
                 </div>
                 <div>
                   <h2 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-900'} tracking-tight`}>
                     {uploadStep === 1 ? 'Upload Story' : uploadStep === 2 ? 'Review & Confirm' : 'Processing AI'}
                   </h2>
-                  <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Automated Story Ingestion</p>
+                  <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>Automated Story Ingestion</p>
                 </div>
               </div>
               {uploadStep !== 3 && (
                 <button 
                   onClick={resetUploadModal} 
-                  className={`p-2 rounded-xl transition-all duration-200 border ${isDark ? 'text-slate-400 hover:text-white hover:bg-white/10 bg-white/5 border-transparent hover:border-white/10' : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100 bg-slate-50 border-transparent hover:border-slate-200'}`}
+                  className={`p-2 rounded-xl transition-all duration-200 border ${isDark ? 'text-slate-300 hover:text-white hover:bg-white/10 bg-white/5 border-transparent hover:border-white/10' : 'text-slate-600 hover:text-slate-700 hover:bg-slate-100 bg-slate-50 border-transparent hover:border-slate-200'}`}
                 >
                   <X size={18} />
                 </button>
@@ -306,15 +306,15 @@ const AdminStories = () => {
                 
                 {[1, 2, 3].map(step => (
                   <div key={step} className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all duration-300 ${
-                    uploadStep > step ? 'bg-palm-500 border-palm-500 text-white shadow-[0_0_15px_rgba(99,102,241,0.5)]' :
-                    uploadStep === step ? `${isDark ? 'bg-[#0b1021]' : 'bg-white'} border-palm-500 text-palm-500 shadow-[0_0_15px_rgba(99,102,241,0.3)]` :
-                    `${isDark ? 'bg-[#151a2d] border-white/10 text-slate-500' : 'bg-slate-50 border-slate-200 text-slate-400'}`
+                    uploadStep > step ? 'bg-palm-500 border-palm-500 text-white ' :
+                    uploadStep === step ? `${isDark ? 'bg-[#0b1021]' : 'bg-white'} border-palm-500 text-palm-500 ` :
+                    `${isDark ? 'bg-[#151a2d] border-white/10 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-600'}`
                   }`}>
                     {uploadStep > step ? <CheckCircle size={16} /> : step}
                   </div>
                 ))}
               </div>
-              <div className={`flex justify-between text-xs font-bold mt-3 px-1 uppercase tracking-wider ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
+              <div className={`flex justify-between text-xs font-bold mt-3 px-1 uppercase tracking-wider ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
                 <span className={uploadStep >= 1 ? 'text-palm-400' : ''}>Upload</span>
                 <span className={uploadStep >= 2 ? 'text-palm-400' : ''}>Review</span>
                 <span className={uploadStep === 3 ? 'text-palm-400' : ''}>Process</span>
@@ -337,7 +337,7 @@ const AdminStories = () => {
                       className="hidden" 
                     />
                     <div className={`w-16 h-16 mx-auto rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform ${uploadFile ? 'bg-palm-500 shadow-lg shadow-palm-500/30' : (isDark ? 'bg-white/5 border border-white/10' : 'bg-white border border-slate-200 shadow-sm')}`}>
-                      <FileText className={`${uploadFile ? 'text-white' : (isDark ? 'text-slate-400 group-hover:text-white' : 'text-slate-400 group-hover:text-palm-500')}`} size={28} />
+                      <FileText className={`${uploadFile ? 'text-white' : (isDark ? 'text-slate-300 group-hover:text-white' : 'text-slate-600 group-hover:text-palm-500')}`} size={28} />
                     </div>
                     {uploadFile ? (
                       <div>
@@ -347,7 +347,7 @@ const AdminStories = () => {
                     ) : (
                       <div>
                         <p className={`text-lg font-bold mb-1 ${isDark ? 'text-white' : 'text-slate-900'}`}>Click or drag `.docx` file here</p>
-                        <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Microsoft Word document containing the story</p>
+                        <p className={`text-sm ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>Microsoft Word document containing the story</p>
                       </div>
                     )}
                   </div>
@@ -357,23 +357,23 @@ const AdminStories = () => {
               {uploadStep === 2 && previewMetadata && (
                 <div className="animate-in fade-in zoom-in-95 duration-300 space-y-5">
                   <div className={`rounded-xl p-4 border shadow-inner ${isDark ? 'bg-[#151a2d] border-white/10' : 'bg-slate-50 border-slate-200'}`}>
-                    <label className={`block text-[11px] font-bold uppercase tracking-wider mb-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Extracted Title</label>
+                    <label className={`block text-[11px] font-bold uppercase tracking-wider mb-1 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>Extracted Title</label>
                     <div className={`font-medium text-lg ${isDark ? 'text-white' : 'text-slate-900'}`}>{previewMetadata.title}</div>
                   </div>
                   
                   <div className="flex flex-col sm:flex-row gap-4">
                     <div className={`rounded-xl p-4 border shadow-inner flex-1 ${isDark ? 'bg-[#151a2d] border-white/10' : 'bg-slate-50 border-slate-200'}`}>
-                      <label className={`block text-[11px] font-bold uppercase tracking-wider mb-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Word Count</label>
+                      <label className={`block text-[11px] font-bold uppercase tracking-wider mb-1 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>Word Count</label>
                       <div className="text-emerald-500 font-bold text-xl">{previewMetadata.wordCount}</div>
                     </div>
                     <div className={`rounded-xl p-4 border shadow-inner flex-1 ${isDark ? 'bg-[#151a2d] border-white/10' : 'bg-slate-50 border-slate-200'}`}>
-                      <label className={`block text-[11px] font-bold uppercase tracking-wider mb-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Format</label>
-                      <div className="text-cyan-500 font-bold text-xl flex items-center gap-2"><FileText size={20}/> .docx</div>
+                      <label className={`block text-[11px] font-bold uppercase tracking-wider mb-1 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>Format</label>
+                      <div className="text-[#24506B] font-bold text-xl flex items-center gap-2"><FileText size={20}/> .docx</div>
                     </div>
                   </div>
 
                   <div className={`rounded-xl p-4 border shadow-inner ${isDark ? 'bg-[#151a2d] border-white/10' : 'bg-slate-50 border-slate-200'}`}>
-                    <label className={`block text-[11px] font-bold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Preview Text Extract</label>
+                    <label className={`block text-[11px] font-bold uppercase tracking-wider mb-2 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>Preview Text Extract</label>
                     <div className={`text-sm leading-relaxed max-h-32 overflow-y-auto pr-2 custom-scrollbar italic border-l-2 border-palm-500 pl-4 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
                       "{previewMetadata.previewText}"
                     </div>
@@ -381,7 +381,7 @@ const AdminStories = () => {
 
                   <div className={`border p-4 rounded-xl flex items-start gap-3 ${isDark ? 'bg-palm-500/10 border-palm-500/20' : 'bg-palm-50 border-palm-200'}`}>
                     <Activity className="text-palm-500 mt-0.5 shrink-0" size={18} />
-                    <p className={`text-sm ${isDark ? 'text-palm-100/80' : 'text-palm-900/80'}`}>
+                    <p className={`text-sm ${isDark ? 'text-palm-100' : 'text-palm-900'}`}>
                       Confirming will immediately trigger the AI to generate a custom quiz and natural voice narration. This usually takes 1-2 minutes.
                     </p>
                   </div>
@@ -394,17 +394,17 @@ const AdminStories = () => {
                     <div className="relative">
                       <div className={`w-20 h-20 border-4 rounded-full animate-spin ${isDark ? 'border-palm-500/20 border-t-palm-500' : 'border-palm-100 border-t-palm-500'}`}></div>
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <Activity className="text-palm-500 animate-pulse" size={28} />
+                        <Activity className="text-palm-500 " size={28} />
                       </div>
                     </div>
                     <h3 className={`font-bold text-lg mt-5 ${isDark ? 'text-white' : 'text-slate-900'}`}>AI is Processing...</h3>
-                    <p className={`text-sm mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Please do not close this window</p>
+                    <p className={`text-sm mt-1 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>Please do not close this window</p>
                   </div>
 
                   <div className={`border font-mono text-[13px] p-5 rounded-2xl h-56 overflow-y-auto custom-scrollbar shadow-inner ${isDark ? 'bg-[#020617] border-white/5' : 'bg-slate-100 border-slate-200'}`}>
                     {processingStatus.map((s, i) => (
-                      <div key={i} className={`mb-2.5 flex gap-3 ${s.type === 'error' ? 'text-rose-500' : s.type === 'success' ? 'text-emerald-600' : (isDark ? 'text-slate-300' : 'text-slate-700')}`}>
-                        <span className={`shrink-0 ${isDark ? 'text-slate-600' : 'text-slate-400'}`}>[{new Date().toLocaleTimeString()}]</span>
+                      <div key={i} className={`mb-2.5 flex gap-3 ${s.type === 'error' ? 'text-rose-500' : s.type === 'success' ? 'text-[#047857]' : (isDark ? 'text-slate-300' : 'text-slate-700')}`}>
+                        <span className={`shrink-0 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>[{new Date().toLocaleTimeString()}]</span>
                         <span className="flex-1">
                           {s.type === 'info' && <span className="text-palm-500 mr-2">➜</span>}
                           {s.type === 'success' && <span className="text-emerald-500 mr-2">✔</span>}
@@ -424,13 +424,13 @@ const AdminStories = () => {
                 <>
                   <button
                     onClick={resetUploadModal}
-                    className={`px-6 py-3 rounded-xl font-medium transition-all ${isDark ? 'text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 border-transparent hover:border-white/10 border' : 'text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200'}`}
+                    className={`px-6 py-3 rounded-xl font-medium transition-all ${isDark ? 'text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border-transparent hover:border-white/10 border' : 'text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200'}`}
                   >
                     Cancel
                   </button>
                   <button
                     disabled={!uploadFile || uploading}
-                    className="flex items-center justify-center gap-2 px-8 py-3 bg-gradient-to-r from-palm-500 to-palm-600 hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] text-white rounded-xl font-bold transition-all disabled:opacity-50 border border-palm-400/30"
+                    className="flex items-center justify-center gap-2 px-8 py-3 bg-[var(--green)] text-white rounded-xl font-bold transition-all disabled:opacity-50 border border-palm-400/30"
                     onClick={handleUploadSubmit}
                   >
                     {uploading ? <Loader2 className="animate-spin" size={18} /> : 'Parse Document'} 
@@ -443,13 +443,13 @@ const AdminStories = () => {
                 <>
                   <button
                     onClick={resetUploadModal}
-                    className={`px-6 py-3 rounded-xl font-medium transition-all ${isDark ? 'text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 border-transparent hover:border-white/10 border' : 'text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200'}`}
+                    className={`px-6 py-3 rounded-xl font-medium transition-all ${isDark ? 'text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border-transparent hover:border-white/10 border' : 'text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200'}`}
                   >
                     Cancel
                   </button>
                   <button
                     onClick={handleProcessSubmit}
-                    className="flex items-center justify-center gap-2 px-8 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] text-white rounded-xl font-bold transition-all border border-emerald-400/30"
+                    className="flex items-center justify-center gap-2 px-8 py-3 bg-[#047857] text-white rounded-xl font-bold transition-all border border-emerald-400/30"
                   >
                     <Activity size={18} /> Confirm & Run AI
                   </button>
@@ -459,7 +459,7 @@ const AdminStories = () => {
               {uploadStep === 3 && processingStatus.some(s => s.type === 'success' || s.type === 'error') && (
                 <button
                   onClick={resetUploadModal}
-                  className="w-full sm:w-auto px-10 py-3 bg-gradient-to-r from-palm-500 to-palm-600 hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] text-white rounded-xl font-bold transition-all border border-palm-400/30"
+                  className="w-full sm:w-auto px-10 py-3 bg-[var(--green)] text-white rounded-xl font-bold transition-all border border-palm-400/30"
                 >
                   Done
                 </button>

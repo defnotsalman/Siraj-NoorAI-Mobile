@@ -39,20 +39,20 @@ export default function OfflineCard() {
   return (
     <div className="h-full">
       <div className="card-surface rounded-[1.75rem] p-6 relative overflow-hidden h-full flex flex-col">
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-transparent" />
         <div className="absolute -top-6 -right-6 w-44 h-44 pattern-islamic opacity-70 pointer-events-none" />
         <div className="relative z-10 flex flex-col flex-1">
           <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
             <div className="flex items-center gap-2 text-palm-700 dark:text-gold-300 font-black uppercase tracking-wider text-sm">
               <span className="w-9 h-9 rounded-full bg-gold-400/20 border border-gold-400/40 flex items-center justify-center">
-                <CloudDownload size={18} className="text-gold-600 dark:text-gold-400" />
+                <CloudDownload size={18} className="text-[#8A5A00] dark:text-gold-400" />
               </span>
               Offline Pack
             </div>
             <span className={`inline-flex items-center gap-1.5 text-sm font-black px-3.5 py-1.5 rounded-full border ${
               status.online
                 ? 'bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 border-palm-600/20 dark:border-palm-400/30'
-                : 'bg-gold-400/15 text-gold-700 dark:text-gold-300 border-gold-400/40'
+                : 'bg-gold-400/15 text-[#8A5A00] dark:text-gold-300 border-gold-400/40'
             }`}>
               {status.online ? <Wifi size={15} /> : <WifiOff size={15} />}
               {status.online ? 'Internet hai' : 'Offline ho'}
@@ -63,7 +63,7 @@ export default function OfflineCard() {
               ? `Pack save hai: ${status.details} kahaniyan is phone par hain (${new Date(status.packAt).toLocaleDateString()}).`
               : 'Kahaniyon ka text aur quiz phone par save kar lo, phir baghair internet ke parho.'}
           </p>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">
+          <p className="text-sm text-[var(--ink-2)] dark:text-[#D8C9A8] mb-5">
             Offline chalega: kahani parhna, quiz kholna, Qaida, Namaz/Hifz, roz ka mission.
             Internet chahiye: story videos, tilawat check, Ask Noor, quiz submit.
           </p>
@@ -72,7 +72,7 @@ export default function OfflineCard() {
             type="button"
             onClick={download}
             disabled={busy || !status.online}
-            className="inline-flex items-center gap-2 min-h-[48px] mt-auto self-start px-6 py-2.5 rounded-full bg-gradient-to-r from-palm-600 to-palm-500 text-white font-bold text-sm shadow-palm-glow btn-press disabled:opacity-50"
+            className="inline-flex items-center gap-2 min-h-[48px] mt-auto self-start px-6 py-2.5 rounded-full bg-[var(--green)] text-white font-bold text-sm  btn-press disabled:opacity-50"
           >
             <CloudDownload size={16} />
             {busy

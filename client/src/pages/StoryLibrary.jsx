@@ -52,10 +52,10 @@ function StoryLibrary() {
 
       <div className="flex flex-col md:flex-row items-center justify-between mb-6 gap-6">
         <div>
-          <h2 className="text-xl md:text-2xl font-black text-gradient-brand mb-1 tracking-tight flex items-center gap-3">
-            <Sparkles className="text-gold-500" /> Featured Stories
+          <h2 className="text-xl md:text-2xl font-black text-palm-800 dark:text-gold-300 mb-1 tracking-tight flex items-center gap-3">
+            <Sparkles className="text-[#8A5A00] dark:text-[#FFC531]" /> Featured Stories
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">
+          <p className="text-sm text-[var(--ink-2)] dark:text-[#D8C9A8] font-medium">
             Begin your beautiful Islamic adventure today.
           </p>
         </div>
@@ -83,7 +83,7 @@ function StoryLibrary() {
       <div className="mt-10 flex justify-center md:hidden">
         <Link
           to="/stories"
-          className="flex items-center gap-2 bg-gradient-to-r from-gold-400 to-gold-500 text-palm-950 px-8 py-4 rounded-full font-black shadow-gold-glow btn-press"
+          className="flex items-center gap-2 bg-gold-400 text-palm-950 px-8 py-4 rounded-full font-black  btn-press"
         >
           View All Stories <ArrowRight size={18} />
         </Link>

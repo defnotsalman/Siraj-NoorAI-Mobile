@@ -101,21 +101,21 @@ export default function HifzTracker() {
       {/* Header */}
       <div className="text-center mb-8">
         <NoorMascot state="happy" size={104} className="mx-auto mb-3" />
-        <span className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-gold-700 dark:text-gold-300 bg-gold-400/15 border border-gold-400/40 px-3 py-1 rounded-full mb-3">
-          <BookMarked size={14} /> Hifz Tracker
+        <span className="font-hand text-[22px] font-bold text-[var(--red)] dark:text-[#FFC531] block mb-1">
+          <BookMarked size={14} /> hifz ka safha ~
         </span>
         <h1 className="text-4xl md:text-5xl font-black font-display text-palm-950 dark:text-white mb-2">
           Mera Hifz
         </h1>
         <p className="text-slate-600 dark:text-slate-300 text-base md:text-lg font-medium">
           Surah yaad ho jaye to &quot;Yaad ho gayi&quot; dabao — har surah par{' '}
-          <Star size={15} className="inline text-gold-500 -mt-0.5" /> {XP_PER_SURAH_MEMORIZED} XP!
+          <Star size={15} className="inline text-[#8A5A00] dark:text-[#FFC531] -mt-0.5" /> {XP_PER_SURAH_MEMORIZED} XP!
         </p>
       </div>
 
       {/* Progress */}
       <div className="card-surface rounded-[2rem] p-6 md:p-8 relative overflow-hidden mb-6">
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-transparent" />
         <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
           <h2 className="text-xl md:text-2xl font-black font-display text-palm-950 dark:text-white">
             Kitni suratein yaad hain?
@@ -127,17 +127,17 @@ export default function HifzTracker() {
         </div>
         <div className="w-full bg-palm-600/10 dark:bg-white/10 h-4 rounded-full overflow-hidden mb-5">
           <div
-            className="bg-gradient-to-r from-palm-500 to-palm-600 h-full rounded-full transition-all duration-500"
+            className="bg-[var(--green)] h-full rounded-full transition-all duration-500"
             style={{ width: `${(counts.memorized / HIFZ_TOTAL) * 100}%` }}
           />
         </div>
-        <p className="text-gold-700 dark:text-gold-300 font-semibold text-base md:text-lg bg-gold-100/70 dark:bg-gold-400/10 border border-gold-400/30 rounded-2xl px-4 py-3">
+        <p className="text-[#8A5A00] dark:text-gold-300 font-semibold text-base md:text-lg bg-gold-100/70 dark:bg-gold-400/10 border border-gold-400/30 rounded-2xl px-4 py-3">
           {hifzEncouragement(counts.memorized, HIFZ_TOTAL)}
           {counts.learning > 0 && ` Abhi ${counts.learning} surah seekh rahe ho — shabash!`}
         </p>
         {justAwarded && (
           <p className="text-center text-palm-700 dark:text-palm-300 font-black text-sm mt-4 animate-fade-in-up">
-            ⭐ +{XP_PER_SURAH_MEMORIZED} XP milay! MashAllah, surah yaad ho gayi!
+             +{XP_PER_SURAH_MEMORIZED} XP milay! MashAllah, surah yaad ho gayi!
           </p>
         )}
       </div>
@@ -146,9 +146,9 @@ export default function HifzTracker() {
       {dueSurahs.length > 0 && (
         <div className="card-surface rounded-[2rem] p-6 md:p-8 relative overflow-hidden mb-6 border-2 border-gold-400/60">
           <h2 className="text-xl md:text-2xl font-black font-display text-palm-950 dark:text-white mb-1 flex items-center gap-2">
-            <RotateCcw size={22} className="text-gold-600 dark:text-gold-400" /> Aaj dohrana hai 🔁
+            <RotateCcw size={22} className="text-[#8A5A00] dark:text-gold-400" /> Aaj dohrana hai 
           </h2>
-          <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-5">
+          <p className="text-[var(--ink-2)] dark:text-[#D8C9A8] text-sm font-medium mb-5">
             Yeh suratein aaj dohra lo taake yaad pakki rahe. Dohrane ke baad &quot;Dohra liya&quot; dabao —
             phir 7 din baad dobara yaad dilayenge.
           </p>
@@ -174,7 +174,7 @@ export default function HifzTracker() {
                 </span>
                 <button
                   onClick={() => markRevisionDone(surah.number)}
-                  className="shrink-0 min-h-[48px] px-4 py-2 rounded-full bg-gradient-to-r from-palm-600 to-palm-500 text-white font-bold text-sm shadow-palm-glow btn-press cursor-pointer"
+                  className="shrink-0 min-h-[48px] px-4 py-2 rounded-full bg-[var(--green)] text-white font-bold text-sm  btn-press cursor-pointer"
                 >
                   Dohra liya ✓
                 </button>
@@ -193,7 +193,7 @@ export default function HifzTracker() {
             aria-pressed={filter === f.id}
             className={`min-h-[48px] px-5 py-2 rounded-full text-sm font-black border-2 transition-all btn-press cursor-pointer ${
               filter === f.id
-                ? 'bg-gradient-to-r from-palm-600 to-palm-500 text-white border-gold-400/60 shadow-palm-glow'
+                ? 'bg-[var(--green)] text-white border-gold-400/60 '
                 : 'bg-cream-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 border-palm-600/15 dark:border-white/10 hover:border-palm-500/50'
             }`}
           >
@@ -204,8 +204,8 @@ export default function HifzTracker() {
 
       {/* Surah list */}
       {visible.length === 0 ? (
-        <p className="text-center text-slate-500 dark:text-slate-400 font-medium py-10">
-          Is list mein abhi koi surah nahi — &quot;Saari&quot; dabao aur ek surah chuno 🌱
+        <p className="text-center text-[var(--ink-2)] dark:text-[#D8C9A8] font-medium py-10">
+          Is list mein abhi koi surah nahi — &quot;Saari&quot; dabao aur ek surah chuno 
         </p>
       ) : (
         <Stagger itemClassName="h-full" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -218,7 +218,7 @@ export default function HifzTracker() {
                 key={surah.number}
                 className={`rounded-[1.75rem] p-5 border-2 transition-all ${
                   status === STATUS_MEMORIZED
-                    ? 'bg-gradient-to-br from-palm-600 to-palm-500 border-gold-400/70 text-white shadow-palm-glow'
+                    ? 'bg-[var(--green)] border-gold-400/70 text-white '
                     : 'card-surface border-palm-600/10 dark:border-white/10'
                 }`}
               >
@@ -226,7 +226,7 @@ export default function HifzTracker() {
                   <span
                     className={`w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center font-black text-lg ${
                       status === STATUS_MEMORIZED
-                        ? 'bg-white/15 text-gold-300'
+                        ? 'bg-white/15 text-white'
                         : 'bg-palm-600/10 dark:bg-white/10 text-palm-700 dark:text-gold-300'
                     }`}
                   >
@@ -239,11 +239,11 @@ export default function HifzTracker() {
                       }`}
                     >
                       {surah.name}
-                      {isDue && <span className="ml-2 text-sm align-middle">🔁 aaj dohrana hai</span>}
+                      {isDue && <span className="ml-2 text-sm align-middle"> aaj dohrana hai</span>}
                     </span>
                     <span
                       className={`block text-sm font-medium ${
-                        status === STATUS_MEMORIZED ? 'text-palm-50/85' : 'text-slate-500 dark:text-slate-400'
+                        status === STATUS_MEMORIZED ? 'text-palm-50' : 'text-[var(--ink-2)] dark:text-[#D8C9A8]'
                       }`}
                     >
                       {surah.ayahs} ayahs
@@ -276,7 +276,7 @@ export default function HifzTracker() {
                           active
                             ? id === STATUS_MEMORIZED
                               ? 'bg-gold-400 border-gold-300 text-palm-950'
-                              : 'bg-gradient-to-r from-palm-600 to-palm-500 border-gold-400/60 text-white shadow-palm-glow'
+                              : 'bg-[var(--green)] border-gold-400/60 text-white '
                             : status === STATUS_MEMORIZED
                               ? 'bg-white/10 border-white/25 text-white hover:border-gold-300/70'
                               : 'bg-cream-100 dark:bg-white/5 border-palm-600/15 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-palm-500/50'

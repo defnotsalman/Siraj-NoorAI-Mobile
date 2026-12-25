@@ -57,7 +57,7 @@ function encouragementFor(score, total) {
   if (score === total) return 'SubhanAllah! Saare jawab sahi — tum Tajweed Star ho.';
   if (score >= Math.ceil(total * 0.6)) return 'MashAllah! Bohat khoob — bas thora sa aur.';
   if (score >= 1) return 'Bohat achha! Seekho wale cards dobara parho aur phir khelo.';
-  return 'Koi baat nahi! Seekho wale cards parho — har koshish ek seekh hai 🌱';
+  return 'Koi baat nahi! Seekho wale cards parho — har koshish ek seekh hai ';
 }
 
 export default function TajweedPractice() {
@@ -99,7 +99,7 @@ export default function TajweedPractice() {
       setAyahs(loaded);
       return loaded;
     } catch {
-      setLoadError('Ayahs load nahi hui — internet check karo aur dobara koshish karo 🌙');
+      setLoadError('Ayahs load nahi hui — internet check karo aur dobara koshish karo ');
       return null;
     } finally {
       setLoadingAyahs(false);
@@ -109,7 +109,7 @@ export default function TajweedPractice() {
   const startSession = (loadedAyahs) => {
     const built = buildDrillRounds(loadedAyahs, ROUNDS_PER_SESSION);
     if (built.length === 0) {
-      setLoadError('Is waqt koi drill nahi ban saki — dobara koshish karo 🌙');
+      setLoadError('Is waqt koi drill nahi ban saki — dobara koshish karo ');
       return;
     }
     setRounds(built);
@@ -154,7 +154,7 @@ export default function TajweedPractice() {
       setXpEarned((x) => x + result.xpAwarded);
       awardXp(result.xpAwarded);
       celebrateStars();
-      setFeedback({ kind: 'correct', text: `MashAllah! Sahi jawab! ⭐ +${result.xpAwarded} XP` });
+      setFeedback({ kind: 'correct', text: `MashAllah! Sahi jawab!  +${result.xpAwarded} XP` });
     } else if (!result.alreadyAnswered) {
       setFeedback({ kind: 'retry', text: 'Dobara koshish karo — tum kar sakte ho.' });
     }
@@ -179,15 +179,15 @@ export default function TajweedPractice() {
       {/* Header */}
       <div className="text-center mb-8">
         <NoorMascot state="thinking" size={100} className="mx-auto mb-3" />
-        <span className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-gold-700 dark:text-gold-300 bg-gold-400/15 border border-gold-400/40 px-3 py-1 rounded-full mb-3">
-          <Palette size={14} /> Tajweed Practice
+        <span className="font-hand text-[22px] font-bold text-[var(--red)] dark:text-[#FFC531] block mb-1">
+          <Palette size={14} /> tajweed ka safha ~
         </span>
         <h1 className="text-4xl md:text-5xl font-black font-display text-palm-950 dark:text-white mb-2">
-          Seekho aur Khelo! 🎨
+          Seekho aur Khelo! 
         </h1>
         <p className="text-slate-600 dark:text-slate-300 text-base md:text-lg font-medium">
           Pehle har rang seekho, phir ayah mein woh lafz dhoondo — har sahi jawab par{' '}
-          <Star size={15} className="inline text-gold-500 -mt-0.5" /> {XP_PER_CORRECT} XP!
+          <Star size={15} className="inline text-[#8A5A00] dark:text-[#FFC531] -mt-0.5" /> {XP_PER_CORRECT} XP!
         </p>
       </div>
 
@@ -239,7 +239,7 @@ export default function TajweedPractice() {
                     {rule.subRules.map((sub) => (
                       <span
                         key={sub.name}
-                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-bold border"
+                        className="tajweed-chip inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-bold border"
                         style={{ color: sub.color, borderColor: `${sub.color}55`, backgroundColor: `${sub.color}14` }}
                         title={sub.kidText}
                       >
@@ -251,7 +251,7 @@ export default function TajweedPractice() {
                 )}
 
                 <div className="bg-cream-100 dark:bg-white/5 border border-palm-900/10 dark:border-white/10 rounded-2xl px-4 py-3">
-                  <p className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                  <p className="text-[11px] font-black uppercase tracking-wider text-[var(--ink-2)] dark:text-[#D8C9A8] mb-1">
                     Misaal • {rule.example.source}
                   </p>
                   <p className="text-3xl md:text-4xl text-palm-950 dark:text-white leading-[1.9] text-right">
@@ -266,11 +266,11 @@ export default function TajweedPractice() {
             <button
               type="button"
               onClick={startPlaying}
-              className="inline-flex items-center gap-2 min-h-[52px] px-8 py-3 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-palm-950 font-black text-base shadow-gold-glow btn-press"
+              className="inline-flex items-center gap-2 min-h-[52px] px-8 py-3 rounded-full bg-gold-400 text-palm-950 font-black text-base  btn-press"
             >
               <Gamepad2 size={20} /> Ab khelo — 5 rounds!
             </button>
-            <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mt-3">
+            <p className="text-[var(--ink-2)] dark:text-[#D8C9A8] text-sm font-medium mt-3">
               Har round mein ek chhoti si ayah aayegi — sahi lafz par tap karo! {DRILL_POOL_SIZE} ayahs ka pool
               hai, to har dafa naye rounds milenge.
             </p>
@@ -283,7 +283,7 @@ export default function TajweedPractice() {
           {loadingAyahs && (
             <div className="min-h-[40vh] flex flex-col justify-center items-center text-center">
               <NoorMascot state="thinking" size={96} className="mb-4" />
-              <p className="text-lg font-bold text-palm-950 dark:text-white">Ayahs tayyar ho rahi hain… 🌙</p>
+              <p className="text-lg font-bold text-palm-950 dark:text-white">Ayahs tayyar ho rahi hain… </p>
             </div>
           )}
 
@@ -296,7 +296,7 @@ export default function TajweedPractice() {
                   const loaded = await loadAyahs();
                   if (loaded) startSession(loaded);
                 }}
-                className="inline-flex items-center gap-2 min-h-[52px] px-8 py-3 rounded-full bg-gradient-to-r from-palm-600 to-palm-500 text-white font-bold text-base shadow-palm-glow btn-press"
+                className="inline-flex items-center gap-2 min-h-[52px] px-8 py-3 rounded-full bg-[var(--green)] text-white font-bold text-base  btn-press"
               >
                 <RotateCcw size={18} /> Dobara koshish karo
               </button>
@@ -305,18 +305,18 @@ export default function TajweedPractice() {
 
           {!loadingAyahs && !loadError && finished && (
             <div className="card-surface rounded-[2rem] p-8 md:p-10 text-center max-w-2xl mx-auto relative overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-transparent" />
               <div className="w-24 h-24 mx-auto bg-gold-400/15 border border-gold-400/40 rounded-full flex items-center justify-center mb-5">
-                <Trophy size={48} className="text-gold-500" />
+                <Trophy size={48} className="text-[#8A5A00] dark:text-[#FFC531]" />
               </div>
               <h2 className="text-3xl md:text-4xl font-black font-display text-palm-950 dark:text-white mb-2">
-                Drill mukammal! 🎉
+                Drill mukammal! 
               </h2>
-              <p className="text-6xl font-black font-display text-gradient-brand mb-3">
+              <p className="text-6xl font-black font-display text-palm-800 dark:text-gold-300 mb-3">
                 {score} / {rounds.length}
               </p>
-              <p className="text-gold-700 dark:text-gold-300 font-bold text-base md:text-lg mb-2">
-                ⭐ +{xpEarned} XP milay!
+              <p className="text-[#8A5A00] dark:text-gold-300 font-bold text-base md:text-lg mb-2">
+                 +{xpEarned} XP milay!
               </p>
               <p className="text-slate-600 dark:text-slate-300 text-base font-medium mb-8">
                 {encouragementFor(score, rounds.length)}
@@ -325,7 +325,7 @@ export default function TajweedPractice() {
                 <button
                   type="button"
                   onClick={() => startSession(ayahs)}
-                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-8 py-3 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-palm-950 font-black text-base shadow-gold-glow btn-press"
+                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-8 py-3 rounded-full bg-gold-400 text-palm-950 font-black text-base  btn-press"
                 >
                   <RotateCcw size={18} /> Dobara khelo
                 </button>
@@ -343,17 +343,17 @@ export default function TajweedPractice() {
           {!loadingAyahs && !loadError && !finished && currentRound && currentRule && (
             <div className="max-w-3xl mx-auto">
               {/* Progress */}
-              <div className="flex justify-between items-center text-xs font-bold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wider">
+              <div className="flex justify-between items-center text-xs font-bold text-[var(--ink-2)] dark:text-[#D8C9A8] mb-2 uppercase tracking-wider">
                 <span>
                   Round {roundIndex + 1} of {rounds.length}
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <Star size={13} className="text-gold-500 fill-gold-500" /> {score} sahi • +{xpEarned} XP
+                  <Star size={13} className="text-[#8A5A00] dark:text-[#FFC531] fill-gold-500" /> {score} sahi • +{xpEarned} XP
                 </span>
               </div>
               <div className="w-full h-2.5 bg-palm-600/10 dark:bg-white/10 rounded-full overflow-hidden mb-6">
                 <div
-                  className="h-full bg-gradient-to-r from-gold-400 to-gold-500 rounded-full transition-all duration-500"
+                  className="h-full bg-gold-400 rounded-full transition-all duration-500"
                   style={{ width: `${(roundIndex / rounds.length) * 100}%` }}
                 />
               </div>
@@ -390,9 +390,9 @@ export default function TajweedPractice() {
                         disabled={roundState?.answered || isTried}
                         className={`font-quran text-3xl md:text-4xl leading-[1.9] min-h-[64px] px-4 py-2 rounded-2xl border-2 transition-all btn-press ${
                           isCorrect
-                            ? 'bg-emerald-500/15 border-emerald-500 text-emerald-600 dark:text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.25)]'
+                            ? 'bg-emerald-500/15 border-emerald-500 text-[#047857] dark:text-emerald-300 '
                             : isTried
-                              ? 'bg-rose-500/10 border-rose-300/50 text-slate-400 dark:text-slate-500 opacity-60'
+                              ? 'bg-rose-500/10 border-rose-300/50 text-[var(--ink-2)] dark:text-[#D8C9A8]'
                               : 'bg-cream-100 dark:bg-white/5 border-palm-900/10 dark:border-white/10 text-palm-950 dark:text-white hover:border-gold-400/70 hover:bg-gold-100/50 dark:hover:bg-gold-400/10'
                         }`}
                       >
@@ -402,7 +402,7 @@ export default function TajweedPractice() {
                   })}
                 </div>
 
-                <p className="text-center text-xs font-bold text-slate-500 dark:text-slate-400 mb-5">
+                <p className="text-center text-xs font-bold text-[var(--ink-2)] dark:text-[#D8C9A8] mb-5">
                   Surah {currentRound.surahName} • Ayah {currentRound.ayah}
                 </p>
 
@@ -411,8 +411,8 @@ export default function TajweedPractice() {
                   <p
                     className={`text-center font-black text-base md:text-lg mb-5 px-4 py-3 rounded-2xl border ${
                       feedback.kind === 'correct'
-                        ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-300'
-                        : 'bg-gold-100/70 dark:bg-gold-400/10 border-gold-400/30 text-gold-700 dark:text-gold-300'
+                        ? 'bg-emerald-500/10 border-emerald-500/30 text-[#047857] dark:text-emerald-300'
+                        : 'bg-gold-100/70 dark:bg-gold-400/10 border-gold-400/30 text-[#8A5A00] dark:text-gold-300'
                     }`}
                   >
                     {feedback.text}
@@ -425,7 +425,7 @@ export default function TajweedPractice() {
                     <button
                       type="button"
                       onClick={handleNext}
-                      className="inline-flex items-center justify-center gap-2 min-h-[52px] px-8 py-3 rounded-full bg-gradient-to-r from-palm-600 to-palm-500 text-white font-bold text-base shadow-palm-glow btn-press"
+                      className="inline-flex items-center justify-center gap-2 min-h-[52px] px-8 py-3 rounded-full bg-[var(--green)] text-white font-bold text-base  btn-press"
                     >
                       {roundIndex + 1 >= rounds.length ? (
                         <>
@@ -447,15 +447,15 @@ export default function TajweedPractice() {
                 )}
 
                 {!roundState?.answered && (
-                  <p className="text-center text-slate-500 dark:text-slate-400 text-sm font-medium">
-                    Sahi lafz par tap karo — ghalat tap par koi saza nahi, bas dobara koshish karo! 😊
+                  <p className="text-center text-[var(--ink-2)] dark:text-[#D8C9A8] text-sm font-medium">
+                    Sahi lafz par tap karo — ghalat tap par koi saza nahi, bas dobara koshish karo! 
                   </p>
                 )}
               </div>
 
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 mt-6 min-h-[44px] px-5 py-2 rounded-full text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-palm-700 dark:hover:text-white"
+                className="inline-flex items-center gap-2 mt-6 min-h-[44px] px-5 py-2 rounded-full text-sm font-bold text-[var(--ink-2)] dark:text-[#D8C9A8] hover:text-palm-700 dark:hover:text-white"
               >
                 <ArrowLeft size={16} /> Home wapas jao
               </Link>

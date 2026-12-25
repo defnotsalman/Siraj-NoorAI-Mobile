@@ -79,40 +79,14 @@ export function Stagger({ children, className = "", itemClassName = "", as = "di
  * Counts from 0 (then from the previous value) to `value` when scrolled
  * into view. Extra props: prefix, decimals, duration (seconds), className.
  */
-export function CountUp({
-  value = 0,
-  suffix = "",
-  prefix = "",
-  decimals = 0,
-  duration = 0.9,
-  className = "",
-}) {
-  const reduceMotion = useReducedMotion();
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const count = useMotionValue(0);
-  const text = useTransform(count, (v) => {
-    const n = Number(v.toFixed(decimals));
-    return `${prefix}${n.toLocaleString(undefined, {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
-    })}${suffix}`;
-  });
-
-  useEffect(() => {
-    if (!inView) return undefined;
-    if (reduceMotion) {
-      count.set(value);
-      return undefined;
-    }
-    const controls = animate(count, value, { duration, ease: [0.16, 1, 0.3, 1] });
-    return () => controls.stop();
-  }, [inView, value, duration, reduceMotion, count]);
-
+export function CountUp({ value = 0, suffix = "", prefix = "", decimals = 0, className = "" }) {
+  // Numbers are true at every frame: no count-up animation (a parent
+  // glancing mid-animation must never read a wrong number).
+  const n = Number(Number(value).toFixed(decimals));
   return (
-    <motion.span ref={ref} className={className}>
-      {text}
-    </motion.span>
+    <span className={className}>
+      {prefix}{n.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}{suffix}
+    </span>
   );
 }
 

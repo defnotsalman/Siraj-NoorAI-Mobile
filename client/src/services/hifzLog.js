@@ -164,10 +164,10 @@ export function hifzCounts(log, surahs, today = dateKey()) {
 
 /** Gentle encouragement line for the memorized count (of 38). */
 export function hifzEncouragement(memorized, total) {
-  if (memorized >= total) return 'SubhanAllah! Saari suratein yaad — tum Hifz superstar ho! 🏆';
-  if (memorized >= 10) return 'MashAllah! Kitni saari suratein yaad ho gayeen — aagay barhte raho! 🌟';
-  if (memorized >= 1) return 'Bohat khoob! Har yaad ki hui surah ek sitara hai ⭐';
-  return 'Chhoti si surah se shuru karo — roz thora thora, yaad ho jayegi 🌱';
+  if (memorized >= total) return 'SubhanAllah! Saari suratein yaad — tum Hifz superstar ho! ';
+  if (memorized >= 10) return 'MashAllah! Kitni saari suratein yaad ho gayeen — aagay barhte raho! ';
+  if (memorized >= 1) return 'Bohat khoob! Har yaad ki hui surah ek sitara hai ';
+  return 'Chhoti si surah se shuru karo — roz thora thora, yaad ho jayegi ';
 }
 
 // ── Storage wrappers (browser only; fail-silent like prayerLog.js) ──────────

@@ -193,7 +193,7 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
     <div className="max-w-4xl mx-auto flex flex-col items-center">
       
       {/* Top Header Controls Bar */}
-      <div className="w-full bg-[#131722]/80 backdrop-blur-xl border border-white/10 rounded-3xl p-4 mb-8 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+      <div className="w-full bg-[#131722]/80  border border-white/10 rounded-3xl p-4 mb-8 flex flex-wrap items-center justify-between gap-4 shadow-xl">
         
         <button
           onClick={onBackToExplorer}
@@ -204,22 +204,22 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
 
         <div className="flex items-center gap-6">
           <div className="text-center">
-            <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Score</p>
+            <p className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Score</p>
             <p className="text-xl font-black text-amber-400">{score}</p>
           </div>
 
           <div className="text-center">
-            <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Moves</p>
+            <p className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Moves</p>
             <p className="text-xl font-black text-white">{moves}</p>
           </div>
 
           <div className="text-center">
-            <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Time</p>
+            <p className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Time</p>
             <p className="text-xl font-mono font-bold text-emerald-400">{formatTimer(timer)}</p>
           </div>
 
           {streak > 1 && (
-            <div className="hidden sm:flex items-center gap-1 bg-amber-500/20 border border-amber-500/40 text-amber-400 px-3 py-1 rounded-full text-xs font-bold animate-bounce">
+            <div className="hidden sm:flex items-center gap-1 bg-amber-500/20 border border-amber-500/40 text-amber-400 px-3 py-1 rounded-full text-xs font-bold ">
               <Zap size={14} /> {streak}x Streak!
             </div>
           )}
@@ -227,7 +227,7 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
 
         <button
           onClick={startNewGame}
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-xs transition-all shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:scale-105"
+          className="flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-xs transition-all  hover:scale-105"
         >
           <RefreshCw size={14} /> Restart
         </button>
@@ -251,11 +251,11 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
                 }`}
               >
                 {/* CARD BACK (UNFLIPPED SIDE) */}
-                <div className="absolute inset-0 w-full h-full rounded-2xl bg-gradient-to-br from-[#1e2436] to-[#111420] border border-white/10 shadow-lg flex flex-col items-center justify-center [backface-visibility:hidden] group">
+                <div className="absolute inset-0 w-full h-full rounded-2xl bg-palm-700 from-[#1e2436] to-[#111420] border border-white/10 shadow-lg flex flex-col items-center justify-center [backface-visibility:hidden] group">
                   <div className="w-10 h-10 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-bold text-lg">
-                    ✨
+                    
                   </div>
-                  <span className="text-[10px] text-slate-500 uppercase tracking-widest font-bold mt-2">
+                  <span className="text-[10px] text-slate-300 uppercase tracking-widest font-bold mt-2">
                     Noor Magic
                   </span>
                 </div>
@@ -264,7 +264,7 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
                 <div
                   className={`absolute inset-0 w-full h-full rounded-2xl p-3 shadow-xl flex flex-col items-center justify-center text-center [transform:rotateY(180deg)] [backface-visibility:hidden] border transition-all ${
                     isMatched
-                      ? 'bg-emerald-950/70 border-emerald-400/60 shadow-[0_0_20px_rgba(52,211,153,0.3)]'
+                      ? 'bg-emerald-950/70 border-emerald-400/60 '
                       : 'bg-[#1c2234] border-amber-400/40'
                   }`}
                 >
@@ -304,10 +304,10 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
 
       {/* Victory Celebration Modal */}
       {isGameOver && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-300">
-          <div className="bg-[#131722] border border-amber-400/40 rounded-3xl p-8 max-w-md w-full text-center shadow-[0_0_50px_rgba(245,158,11,0.2)] animate-in zoom-in-95 duration-300">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80  animate-in fade-in duration-300">
+          <div className="bg-[#131722] border border-amber-400/40 rounded-3xl p-8 max-w-md w-full text-center  animate-in zoom-in-95 duration-300">
             
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center mx-auto mb-4 text-slate-900 shadow-[0_0_25px_rgba(245,158,11,0.5)]">
+            <div className="w-20 h-20 rounded-full bg-amber-400 flex items-center justify-center mx-auto mb-4 text-slate-900 ">
               <Trophy size={40} />
             </div>
 
@@ -322,7 +322,7 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
                   size={36}
                   className={`transition-all duration-500 ${
                     starNum <= stars
-                      ? 'text-amber-400 fill-amber-400 scale-110 drop-shadow-[0_0_10px_rgba(251,191,36,0.8)]'
+                      ? 'text-amber-400 fill-amber-400 scale-110 '
                       : 'text-slate-700'
                   }`}
                 />
@@ -331,12 +331,12 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
 
             <div className="bg-white/5 rounded-2xl p-4 border border-white/10 mb-6 flex justify-around">
               <div>
-                <p className="text-xs text-slate-400 font-bold uppercase">Final Score</p>
+                <p className="text-xs text-slate-300 font-bold uppercase">Final Score</p>
                 <p className="text-2xl font-black text-amber-300">{score}</p>
               </div>
               <div className="border-r border-white/10" />
               <div>
-                <p className="text-xs text-slate-400 font-bold uppercase">Time Taken</p>
+                <p className="text-xs text-slate-300 font-bold uppercase">Time Taken</p>
                 <p className="text-2xl font-black text-emerald-400">{formatTimer(timer)}</p>
               </div>
             </div>
@@ -344,7 +344,7 @@ function MatchingGame({ vocabList, onBackToExplorer }) {
             <div className="flex gap-3">
               <button
                 onClick={startNewGame}
-                className="flex-1 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-black text-sm hover:scale-105 transition-transform shadow-lg"
+                className="flex-1 py-3.5 rounded-full bg-amber-400 text-slate-900 font-black text-sm hover:scale-105 transition-transform shadow-lg"
               >
                 Dobara Khelo
               </button>

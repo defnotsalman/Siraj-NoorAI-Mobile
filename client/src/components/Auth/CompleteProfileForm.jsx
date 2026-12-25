@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import { updateUserProfile, createUserProfile } from '../../services/profile';
 
-const AVATARS = ["👦", "👧", "🦁", "🐢", "🐦", "🌙", "⭐", "🚀"];
+const AVATARS = ['#1F6B4A', '#B5442C', '#24506B', '#D9A441', '#22604B', '#8A5A33'];
 
 export default function CompleteProfileForm() {
   const { user, profile, refreshProfile } = useAuth();
@@ -83,9 +83,9 @@ export default function CompleteProfileForm() {
   };
 
   return (
-    <div className="bg-[#18345F] p-8 rounded-3xl shadow-xl w-full max-w-lg mx-auto text-white mt-10">
-      <h2 className="text-3xl font-bold mb-2 text-center text-blue-300">Apni Profile Mukammal Karo</h2>
-      <p className="text-center text-slate-300 mb-8">Just a few quick things before we start exploring.</p>
+    <div className="surface-paper p-6 sm:p-8 rounded-[1.1rem] w-full max-w-lg mx-auto text-[#2E2118] placeholder:text-[var(--ink-2)] mt-6">
+      <h2 className="font-paper text-[30px] font-black mb-2 text-center text-[#2E2118] placeholder:text-[var(--ink-2)]">Apni Profile Mukammal Karo</h2>
+      <p className="text-center font-bold text-[#6B5B4A] mb-8">Bas chand cheezein, phir safar shuru.</p>
       
       {errors.global && <div className="bg-red-500/20 text-red-200 p-3 rounded-lg mb-4 text-sm">{errors.global}</div>}
       
@@ -93,16 +93,17 @@ export default function CompleteProfileForm() {
         
         {/* Avatar Picker */}
         <div>
-          <label className="block text-sm font-medium mb-2">Choose an Avatar</label>
-          <div className="flex flex-wrap gap-2 justify-center bg-slate-800 p-4 rounded-2xl">
+          <label className="block text-sm font-medium mb-2">Apna rang chuno</label>
+          <div className="flex flex-wrap gap-3 justify-center bg-[#F3E5C8] p-4 rounded-[1rem]">
             {AVATARS.map((emoji) => (
               <button
                 key={emoji}
                 type="button"
                 onClick={() => setAvatar(emoji)}
-                className={`text-3xl p-3 rounded-full transition-transform ${avatar === emoji ? 'bg-blue-500 scale-110 shadow-lg' : 'hover:bg-slate-700 opacity-70'}`}
+                aria-label={`Rang ${emoji}`}
+                className={`h-14 w-14 rounded-full border-4 ${avatar === emoji ? 'border-[#10332F]' : 'border-transparent'}`}
+                style={{ backgroundColor: emoji }}
               >
-                {emoji}
               </button>
             ))}
           </div>
@@ -110,32 +111,32 @@ export default function CompleteProfileForm() {
         
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium mb-1">Kid's Name or Nickname</label>
+            <label className="block text-sm font-medium mb-1">Bache ka naam</label>
             <input
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className={`w-full px-4 py-3 rounded-xl bg-slate-700 border ${errors.displayName ? 'border-red-400' : 'border-slate-600'} focus:outline-none focus:border-blue-400 text-white`}
+              className={`w-full px-4 py-3 rounded-xl bg-[#FFFDF4] border-2 ${errors.displayName ? 'border-red-400' : 'border-[#C8A86B]'} focus:outline-none focus:border-[#1F6B4A] text-[#2E2118] placeholder:text-[var(--ink-2)] font-bold`}
               placeholder="Ali"
             />
-            {errors.displayName && <p className="text-red-400 text-xs mt-1">{errors.displayName}</p>}
+            {errors.displayName && <p className="text-[var(--red)] text-xs mt-1">{errors.displayName}</p>}
           </div>
           
           <div>
-            <label className="block text-sm font-medium mb-1">Age</label>
+            <label className="block text-sm font-medium mb-1">Umar</label>
             <input
               type="number"
               value={age}
               onChange={(e) => setAge(e.target.value)}
-              className={`w-full px-4 py-3 rounded-xl bg-slate-700 border ${errors.age ? 'border-red-400' : 'border-slate-600'} focus:outline-none focus:border-blue-400 text-white`}
+              className={`w-full px-4 py-3 rounded-xl bg-[#FFFDF4] border-2 ${errors.age ? 'border-red-400' : 'border-[#C8A86B]'} focus:outline-none focus:border-[#1F6B4A] text-[#2E2118] placeholder:text-[var(--ink-2)] font-bold`}
               placeholder="8"
             />
-            {errors.age && <p className="text-red-400 text-xs mt-1">{errors.age}</p>}
+            {errors.age && <p className="text-[var(--red)] text-xs mt-1">{errors.age}</p>}
           </div>
         </div>
         
         <div>
-          <label className="block text-sm font-medium mb-1">Language</label>
+          <label className="block text-sm font-medium mb-1">Zuban</label>
           <div className="flex gap-4">
             <label className="flex items-center gap-2 cursor-pointer">
               <input 
@@ -144,7 +145,7 @@ export default function CompleteProfileForm() {
                 value="en" 
                 checked={preferredLanguage === 'en'}
                 onChange={() => setPreferredLanguage('en')}
-                className="w-5 h-5 accent-blue-500"
+                className="w-5 h-5 accent-[#1F6B4A]"
               />
               English
             </label>
@@ -155,7 +156,7 @@ export default function CompleteProfileForm() {
                 value="ur" 
                 checked={preferredLanguage === 'ur'}
                 onChange={() => setPreferredLanguage('ur')}
-                className="w-5 h-5 accent-blue-500"
+                className="w-5 h-5 accent-[#1F6B4A]"
               />
               Urdu
             </label>
@@ -163,23 +164,23 @@ export default function CompleteProfileForm() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Parent's Email (Optional)</label>
+          <label className="block text-sm font-medium mb-1">Walidain ka email (agar chaho)</label>
           <input
             type="email"
             value={parentEmail}
             onChange={(e) => setParentEmail(e.target.value)}
-            className={`w-full px-4 py-3 rounded-xl bg-slate-700 border ${errors.parentEmail ? 'border-red-400' : 'border-slate-600'} focus:outline-none focus:border-blue-400 text-white`}
+            className={`w-full px-4 py-3 rounded-xl bg-[#FFFDF4] border-2 ${errors.parentEmail ? 'border-red-400' : 'border-[#C8A86B]'} focus:outline-none focus:border-[#1F6B4A] text-[#2E2118] placeholder:text-[var(--ink-2)] font-bold`}
             placeholder="parent@email.com"
           />
-          {errors.parentEmail && <p className="text-red-400 text-xs mt-1">{errors.parentEmail}</p>}
+          {errors.parentEmail && <p className="text-[var(--red)] text-xs mt-1">{errors.parentEmail}</p>}
         </div>
         
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-500 text-white py-4 rounded-full hover:bg-blue-400 transition font-bold text-lg shadow-lg disabled:opacity-50 mt-2"
+          className="btn-press big-thumb w-full bg-[#F5A623] text-[#10332F] py-4 disabled:opacity-50 mt-2"
         >
-          {loading ? "Saving..." : "Shuru Karo"}
+          {loading ? "Save ho raha hai…" : "Shuru Karo"}
         </button>
       </form>
     </div>

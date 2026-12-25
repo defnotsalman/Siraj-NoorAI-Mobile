@@ -18,7 +18,7 @@ function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="btn-press shrink-0 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center border border-palm-900/10 dark:border-white/15 bg-cream-100/80 dark:bg-white/10 text-gold-600 dark:text-gold-400 hover:text-gold-500 dark:hover:text-gold-300 hover:bg-cream-200 dark:hover:bg-white/20 shadow-soft transition-all duration-300"
+      className="btn-press shrink-0 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center border border-palm-900/10 dark:border-white/15 bg-cream-100/80 dark:bg-white/10 text-[#8A5A00] dark:text-gold-400 hover:text-[#8A5A00] dark:hover:text-gold-300 hover:bg-cream-200 dark:hover:bg-white/20 shadow-soft transition-all duration-300"
     >
       {isDark ? <Sun size={20} /> : <Moon size={20} />}
     </button>

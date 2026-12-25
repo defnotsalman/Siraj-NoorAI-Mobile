@@ -11,8 +11,8 @@ export const ThemeProvider = ({ children }) => {
     if (savedTheme) {
       return savedTheme;
     }
-    // Default to dark mode if no preference since the app was designed dark-first
-    return 'dark'; 
+    // Hybrid identity: paper kitaab by day, night garden on Home/recitation.
+    return 'light'; 
   });
 
   useEffect(() => {

@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { getStoryAudioUrl } from '../services/speech';
 import { Play, Pause, AlertTriangle } from 'lucide-react';
 
-function AudioPlayer({ storyId, audioUrl, onTimeUpdate: parentOnTimeUpdate, compact = false, startTime = 0 }) {
+function AudioPlayer({ storyId, audioUrl, onTimeUpdate: parentOnTimeUpdate, compact = false, startTime = 0, listenLabel = null }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -155,16 +155,16 @@ function AudioPlayer({ storyId, audioUrl, onTimeUpdate: parentOnTimeUpdate, comp
     }
   };
 
-  if (error) {
+  if (error && !listenLabel) {
     return (
-      <div className="bg-rose-500/10 border border-rose-500/30 rounded-3xl p-4 mt-6 flex items-center justify-between gap-3 text-rose-300">
+      <div className="bg-[#F9EFDA] border-2 border-[#B5442C]/50 rounded-[1.1rem] p-4 mt-4 flex items-center justify-between gap-3 text-[#7A2E1D]">
         <div className="flex items-center gap-2 text-sm">
           <AlertTriangle className="w-5 h-5 shrink-0" />
-          <span>Oops! The audio could not be loaded right now. Please check your connection.</span>
+          <span>Awaaz abhi nahi aa rahi. Internet check karke phir dabao.</span>
         </div>
         <button 
           onClick={retryLoad}
-          className="px-3 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 text-xs font-semibold transition-colors shrink-0"
+          className="btn-press min-h-[48px] px-4 rounded-full bg-[#B5442C] text-[#FFF6E0] text-[15px] font-extrabold shrink-0"
         >
           Retry
         </button>
@@ -172,8 +172,27 @@ function AudioPlayer({ storyId, audioUrl, onTimeUpdate: parentOnTimeUpdate, comp
     );
   }
 
+  if (listenLabel) {
+    return (
+      <div>
+        <audio ref={audioRef}
+          src={(audioUrl || getStoryAudioUrl(storyId)) + (startTime > 0 ? `#t=${startTime}` : '')}
+          onTimeUpdate={onTimeUpdate} onLoadedMetadata={onLoadedMetadata}
+          onEnded={() => setIsPlaying(false)}
+          onError={() => setError(true)} />
+        <button type="button" onClick={togglePlayPause} aria-pressed={isPlaying}
+          className="btn-press inline-flex min-h-[60px] items-center gap-3 rounded-full border-[3px] border-[#10332F] bg-[#FFF6E0] px-5 py-2 text-[18px] font-extrabold text-[#10332F]">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#1F6B4A] text-white">
+            {isPlaying ? <Pause fill="currentColor" size={20} /> : <Play fill="currentColor" size={20} className="ml-0.5" />}
+          </span>
+          {isPlaying ? 'Ruko' : listenLabel}
+        </button>
+        {error && <p className="mt-2 text-[14px] font-bold text-[#E8D3A2]">Awaaz abhi nahi aa rahi — internet check karke phir dabao.</p>}
+      </div>
+    );
+  }
   return (
-    <div className={`p-4 flex flex-row items-center gap-4 border border-white/5 shadow-2xl ${compact ? 'rounded-full bg-slate-900/30 backdrop-blur-md' : 'rounded-3xl mt-6 glass-panel p-6'}`}>
+    <div className={`p-4 flex flex-row items-center gap-4 border-2 border-[#2E2118]/15 ${compact ? 'rounded-full bg-[#F3E5C8]' : 'rounded-[1.1rem] mt-6 card-surface p-6'}`}>
       
       <audio
         ref={audioRef}
@@ -190,14 +209,14 @@ function AudioPlayer({ storyId, audioUrl, onTimeUpdate: parentOnTimeUpdate, comp
       {/* Play/Pause Button */}
       <button 
         onClick={togglePlayPause}
-        className={`bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 rounded-full flex items-center justify-center hover:scale-105 transition-transform shrink-0 shadow-[0_0_20px_rgba(245,158,11,0.3)] ${compact ? 'w-12 h-12' : 'w-16 h-16'}`}
+        className={`bg-amber-400 text-slate-900 rounded-full flex items-center justify-center hover:scale-105 transition-transform shrink-0  ${compact ? 'w-12 h-12' : 'w-16 h-16'}`}
       >
         {isPlaying ? <Pause fill="currentColor" size={compact ? 20 : 24} /> : <Play fill="currentColor" size={compact ? 20 : 24} className="ml-1" />}
       </button>
 
       {/* Progress Bar & Timers */}
       <div className="flex-1 w-full flex items-center gap-4">
-        <span className="text-slate-400 font-mono w-12 text-right text-sm">
+        <span className="text-[var(--ink-2)] font-mono w-12 text-right text-sm">
           {formatTime(currentTime)}
         </span>
         
@@ -213,7 +232,7 @@ function AudioPlayer({ storyId, audioUrl, onTimeUpdate: parentOnTimeUpdate, comp
           {/* Custom track */}
           <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
             <div 
-              className="h-full bg-gradient-to-r from-amber-400 to-amber-500"
+              className="h-full bg-amber-400"
               style={{ width: `${(currentTime / (duration || 1)) * 100}%` }}
             />
           </div>
@@ -224,7 +243,7 @@ function AudioPlayer({ storyId, audioUrl, onTimeUpdate: parentOnTimeUpdate, comp
           />
         </div>
         
-        <span className="text-slate-400 font-mono w-12 text-left text-sm">
+        <span className="text-[var(--ink-2)] font-mono w-12 text-left text-sm">
           {formatTime(duration)}
         </span>
       </div>

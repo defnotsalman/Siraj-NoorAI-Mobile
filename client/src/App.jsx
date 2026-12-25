@@ -171,6 +171,14 @@ function AppContent() {
             {/* Settings */}
             <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
             <Route path="/bedtime" element={<ProtectedRoute><Bedtime /></ProtectedRoute>} />
+            <Route path="*" element={
+              <div className="surface-night flex min-h-[80vh] flex-col items-center justify-center px-6 text-center">
+                <NoorMascot state="thinking" size={120} label="" />
+                <h1 className="font-display mt-4 text-[34px] font-extrabold text-[#FFF6E0]">Ye safha nahi mila</h1>
+                <p className="mt-1 max-w-sm text-[16px] font-bold text-[#E8D3A2]">Path yahan khatam ho gaya. Wapas garden ki taraf chalo.</p>
+                <a href="/" className="btn-press big-thumb mt-6 inline-flex items-center bg-[#F5A623] px-8 py-3 text-[#10332F]">Home par jao</a>
+              </div>
+            } />
           </Routes>
           </div>
         </Suspense>

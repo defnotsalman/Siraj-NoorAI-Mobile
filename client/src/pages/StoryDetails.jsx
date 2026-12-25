@@ -204,7 +204,7 @@ function StoryDetails() {
     fetch(getStoryTimingUrl(id))
       .then(res => res.json())
       .then(data => {
-        if (!data.error) {
+        if (Array.isArray(data)) {
           setTimingData(data);
         }
       })
@@ -215,32 +215,39 @@ function StoryDetails() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[70vh]">
         <NoorMascot state="thinking" size={104} className="mb-6" />
-        <h2 className="text-2xl font-bold text-amber-300">Loading your story...</h2>
+        <h2 className="font-paper text-[26px] font-black text-[#2E2118]">Kahani khul rahi hai…</h2>
       </div>
     );
   }
 
   if (!story) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[70vh] text-white">
-        <h1 className="text-4xl font-bold mb-4">Story not found</h1>
-        <button onClick={() => navigate('/stories')} className="bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 px-8 py-3 rounded-full font-bold flex items-center gap-2 hover:scale-105 transition-transform">
-          <ArrowLeft size={20} /> Go Back
+      <div className="flex flex-col items-center justify-center min-h-[70vh] text-[var(--ink)] dark:text-[var(--cream)]">
+        <h1 className="text-4xl font-bold mb-4">Ye kahani nahi mili</h1>
+        <button onClick={() => navigate('/stories')} className="bg-amber-400 text-slate-900 px-8 py-3 rounded-full font-bold flex items-center gap-2 hover:scale-105 transition-transform">
+          <ArrowLeft size={20} /> Wapas jao
         </button>
       </div>
     );
   }
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-8 text-white flex flex-col lg:flex-row gap-8 items-start pb-32 lg:pb-12">
+    <div className="surface-paper-plain min-h-screen px-4 py-6 pb-32 md:px-6 lg:pb-12"><div className="mx-auto flex max-w-[1100px] flex-col items-start gap-8 lg:flex-row">
       
       {/* MAIN CONTENT AREA */}
       <main className="flex-1 w-full min-w-0">
         
+        <button
+          onClick={() => navigate('/stories')}
+          className="btn-press mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--card)] border-2 border-[var(--border)] px-4 py-2 font-bold text-[var(--ink)]"
+        >
+          <ArrowLeft size={18} /> Wapas
+        </button>
+
         {/* HERO SECTION WITH AMBIENT VIDEO BACKDROP (RED BOX FROM SCREENSHOT) */}
         <div 
           onClick={() => videoUrl && setIsVideoModalOpen(true)}
-          className={`bg-[#1e2332] rounded-[2.5rem] p-8 md:py-10 md:px-12 relative flex flex-col items-center justify-center min-h-[320px] shadow-2xl border border-white/5 mb-8 overflow-hidden group ${
+          className={`surface-paper rounded-t-[999px] rounded-b-[1.1rem] p-8 pt-16 md:py-12 md:px-12 relative flex flex-col items-center justify-center min-h-[300px] mb-8 overflow-hidden group ${
             videoUrl ? 'cursor-pointer hover:border-amber-400/40 transition-all duration-300' : ''
           }`}
         >
@@ -248,54 +255,30 @@ function StoryDetails() {
               here: it saturates the connection and decoder before the child
               even taps Watch, then competes with the modal player. The video
               loads only when the modal opens. */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#161a26] via-[#161a26]/75 to-[#161a26]/40 pointer-events-none" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-amber-400/10 rounded-full blur-[100px] pointer-events-none" />
+          
+          
 
-          {/* Back Button */}
-          <button 
-            onClick={(e) => {
-              e.stopPropagation();
-              navigate('/stories');
-            }}
-            className="absolute top-6 left-6 md:top-8 md:left-8 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/20 transition-colors z-20"
-          >
-            <ArrowLeft size={20} />
-          </button>
-
-          {/* Watch Video Badge */}
-          {videoUrl && (
-            <div className="absolute top-6 right-6 md:top-8 md:right-8 z-20 flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs px-4 py-2 rounded-full shadow-[0_0_25px_rgba(245,158,11,0.6)] group-hover:scale-105 transition-transform">
-              <Play size={14} className="fill-slate-950" />
-              <span>Watch Animated Story</span>
-            </div>
-          )}
 
           {/* Content overlay */}
           <div className="relative z-10 flex flex-col items-center text-center">
-            <div className="w-24 h-24 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-5xl mb-6 shadow-2xl group-hover:scale-110 transition-transform">
-              🕌
-            </div>
 
-            <div className="inline-flex items-center gap-2 bg-[#131722]/80 backdrop-blur-md border border-white/10 px-4 py-1.5 rounded-full text-amber-400 font-bold text-[10px] uppercase tracking-[0.2em] mb-4 shadow-md">
+            <div className="font-hand text-[24px] text-[#B5442C] mb-2">
               <Sparkles size={12} /> {story.category}
             </div>
             
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-2 tracking-tight text-center drop-shadow-lg">
+            <h1 className="font-paper text-[38px] md:text-5xl font-black text-[#2E2118] mb-2 text-center">
               {language === 'en' ? (story.englishTitle || story.title) : (story.urduTitle || story.title)}
             </h1>
             
-            <h2 className="text-2xl md:text-3xl font-urdu text-amber-400 mb-6 tracking-wide text-center drop-shadow-lg" dir={language === 'ur' ? 'rtl' : 'ltr'}>
+            <h2 className="font-nastaliq text-[26px] md:text-3xl text-[#B5442C] mb-6 text-center leading-loose" dir={language === 'ur' ? 'rtl' : 'ltr'}>
               {language === 'en' ? (story.urduTitle || '') : (story.englishTitle || '')}
             </h2>
-
-            <div className="flex flex-wrap justify-center gap-3 items-center">
-              <div className="w-10 h-10 rounded-full bg-[#2a3041]/80 backdrop-blur-md border border-white/10 flex items-center justify-center text-xs text-slate-300 font-bold uppercase">
-                {story.difficulty?.charAt(0) || "E"}
-              </div>
-              <div className="bg-[#2a3041]/80 backdrop-blur-md border border-white/10 px-6 py-2.5 rounded-full text-sm font-bold text-slate-200 tracking-wide">
-                {story.wordCount || "1000"} Words
-              </div>
-            </div>
+            {videoUrl && (
+              <span className="inline-flex items-center gap-2 bg-[var(--gold)] text-[var(--night)] font-black text-sm px-5 py-2.5 rounded-full border-2 border-[var(--night)]/25">
+                <Play size={15} className="fill-[var(--night)]" />
+                Video dekho
+              </span>
+            )}
           </div>
         </div>
 
@@ -316,15 +299,15 @@ function StoryDetails() {
           return (
             <>
               {/* STORY TEXT (READ STORY THING) */}
-              <div className="bg-[#1e2332] rounded-[3rem] p-8 md:p-14 lg:p-20 border border-white/5 shadow-xl relative">
+              <div className="surface-paper rounded-[1.1rem] p-6 md:p-12 relative">
                 
                 {/* Language Toggle */}
                 {story.englishContent && (
-                  <div className="absolute top-8 right-8 flex items-center bg-[#131722] rounded-full p-1 border border-white/10">
+                  <div className="absolute top-8 right-8 flex items-center bg-[#F3E5C8] rounded-full p-1 border-2 border-[#2E2118]/20">
                     <button
                       onClick={() => setLanguage('ur')}
                       className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all ${
-                        language === 'ur' ? 'bg-amber-500 text-slate-900 shadow-md' : 'text-slate-400 hover:text-white'
+                        language === 'ur' ? 'bg-amber-500 text-slate-900 shadow-md' : 'text-[#6B5B4A] hover:text-[#10332F]'
                       }`}
                     >
                       اردو
@@ -332,7 +315,7 @@ function StoryDetails() {
                     <button
                       onClick={() => setLanguage('en')}
                       className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all ${
-                        language === 'en' ? 'bg-amber-500 text-slate-900 shadow-md' : 'text-slate-400 hover:text-white'
+                        language === 'en' ? 'bg-amber-500 text-slate-900 shadow-md' : 'text-[#6B5B4A] hover:text-[#10332F]'
                       }`}
                     >
                       ENG
@@ -340,13 +323,13 @@ function StoryDetails() {
                   </div>
                 )}
 
-                <h2 className="text-xl md:text-2xl font-bold text-amber-400 mb-10 pb-6 border-b border-white/5 tracking-wide">
+                <h2 className="text-xl md:text-2xl font-bold text-[#B5442C] font-paper mb-8 pb-4 border-b-2 border-dotted border-[#2E2118]/30 tracking-wide">
                   Kahani Parho
                 </h2>
                 
                 {language === 'en' && story.englishContent ? (
-                  <div className="text-justify font-sans text-slate-200">
-                    <div className="text-[2rem] md:text-[2.5rem] leading-[3.5rem] font-bold text-amber-300 text-center mb-10 pb-6 border-b border-white/10">
+                  <div className="text-left font-bold text-[#2E2118]">
+                    <div className="text-[2rem] md:text-[2.5rem] leading-[3.5rem] font-bold text-[#1F6B4A] font-paper text-center mb-8 pb-4 border-b-2 border-dotted border-[#2E2118]/30">
                       {story.englishTitle}
                     </div>
                     <div className="leading-[2.5rem] md:leading-[3.5rem] text-[1.25rem] md:text-[1.5rem] whitespace-pre-wrap">
@@ -360,7 +343,7 @@ function StoryDetails() {
                             <span
                               key={idx}
                               className={`transition-colors duration-150 rounded ${
-                                isHighlighted ? 'text-white bg-amber-500/40 shadow-[0_0_10px_rgba(251,191,36,0.3)]' : ''
+                                isHighlighted ? 'text-[#2E2118] bg-amber-300/60 ' : ''
                               }`}
                             >
                               {seg.text}
@@ -373,7 +356,7 @@ function StoryDetails() {
                     </div>
                   </div>
                 ) : (
-                  <div dir="rtl" className="text-right font-nastaliq text-[1.8rem] md:text-[2.4rem] leading-[3.5rem] md:leading-[4.8rem] text-slate-100">
+                  <div dir="rtl" className="text-right font-nastaliq text-[1.8rem] md:text-[2.4rem] leading-[3.5rem] md:leading-[4.8rem] text-[#2E2118]">
                     {(() => {
                       if (timingData && timingData.length > 0) {
                         return (
@@ -385,7 +368,7 @@ function StoryDetails() {
                                   key={index}
                                   ref={isHighlighted ? activeWordRef : null}
                                   className={`transition-all duration-200 inline-block px-1 rounded ${
-                                    isHighlighted ? "bg-amber-400 text-slate-900 font-bold scale-110 shadow-[0_0_15px_rgba(251,191,36,0.8)]" : ""
+                                    isHighlighted ? "bg-amber-400 text-slate-900 font-bold scale-110 " : ""
                                   }`}
                                 >
                                   {item.word}{" "}
@@ -404,26 +387,26 @@ function StoryDetails() {
 
               {/* MORAL LESSON */}
               {(story.moralLesson || story.englishMoralLesson) && (
-                <div className="mt-16 bg-gradient-to-br from-emerald-900/40 to-emerald-800/20 border border-emerald-500/30 rounded-3xl p-8 md:p-10 shadow-lg relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl"></div>
+                <div className="mt-16 bg-[#E4EFE2] border-2 border-[#1F6B4A]/40 rounded-[1.1rem] p-6 md:p-8 relative">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full "></div>
                   
                   <div className="flex items-center gap-4 mb-6 relative z-10">
-                    <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-2xl shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-                      💡
+                    <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-[#047857] text-2xl ">
+                      
                     </div>
-                    <h3 className="text-xl md:text-2xl font-bold text-emerald-400 tracking-wide uppercase text-shadow-sm">
+                    <h3 className="text-xl md:text-2xl font-bold text-[#1F6B4A] font-paper text-shadow-sm">
                       Moral Lesson
                     </h3>
                   </div>
                   
                   {language === 'en' && story.englishMoralLesson ? (
-                    <p className="text-slate-300 leading-relaxed font-sans text-left relative z-10 text-[1.1rem]">
+                    <p className="leading-relaxed font-bold text-left relative z-10 text-[18px] text-[#2E2118]">
                       {story.englishMoralLesson}
                     </p>
                   ) : (
                     <p 
                       dir="rtl" 
-                      className="text-right font-nastaliq text-[1.8rem] md:text-[2.2rem] leading-[3rem] md:leading-[4rem] text-emerald-100 relative z-10"
+                      className="text-right font-nastaliq text-[1.8rem] md:text-[2.2rem] leading-[3rem] md:leading-[4rem] text-[#10332F] relative z-10"
                     >
                       {story.moralLesson}
                     </p>
@@ -460,9 +443,9 @@ function StoryDetails() {
       {/* RIGHT SIDEBAR (INTERACTIVE TOOLS) */}
       <aside className="w-full lg:w-80 shrink-0 flex flex-col gap-6 lg:sticky lg:top-28 z-10">
         
-        <div className="bg-[#1e2332] rounded-[2rem] p-6 shadow-xl border border-white/5">
-          <h3 className="text-slate-400 font-bold tracking-[0.2em] text-xs uppercase mb-6 text-center">
-            Interactive Tools
+        <div className="surface-paper rounded-[1.1rem] p-6">
+          <h3 className="font-hand text-[24px] text-[#B5442C] mb-4 text-center">
+            Ab kya karein?
           </h3>
           
           <div className="flex flex-col gap-4">
@@ -471,9 +454,9 @@ function StoryDetails() {
             {videoUrl && (
               <button 
                 onClick={() => setIsVideoModalOpen(true)}
-                className="w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 font-bold bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:scale-[1.02]"
+                className="btn-press w-full flex items-center gap-4 p-4 rounded-2xl font-bold bg-[var(--gold)] text-[var(--night)] border-2 border-[var(--night)]/25"
               >
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-slate-950/20 text-slate-950">
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-[var(--night)] text-[var(--gold)]">
                   <Film size={22} />
                 </div>
                 <span className="text-sm md:text-base font-black">Watch Video</span>
@@ -482,9 +465,9 @@ function StoryDetails() {
 
             <button 
               onClick={handleListenToggle}
-              className="w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 font-bold border border-transparent hover:border-white/5 hover:bg-[#343b4e] bg-[#2a3041] text-slate-200"
+              className="btn-press w-full flex items-center gap-4 p-4 rounded-2xl font-bold border-2 border-[var(--night)]/25 bg-[var(--green)] text-[var(--cream)]"
             >
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-white/5 text-slate-300">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-[var(--cream)] text-[var(--green)]">
                 {showAudio ? <VolumeX size={20} /> : <Volume2 size={20} />}
               </div>
               <span className="text-sm md:text-base">{showAudio ? 'Close Audio' : 'Listen'}</span>
@@ -492,9 +475,9 @@ function StoryDetails() {
 
             <button 
               onClick={() => setShowAIChat(true)}
-              className="w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 font-bold border border-transparent hover:border-white/5 hover:bg-[#343b4e] bg-[#2a3041] text-slate-200"
+              className="btn-press w-full flex items-center gap-4 p-4 rounded-2xl font-bold border-2 border-[var(--border)] bg-[var(--card)] text-[var(--ink)]"
             >
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-[#294276] text-[#6090f0]">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 bg-[var(--red)] text-[var(--cream)]">
                 <Bot size={20} />
               </div>
               <span className="text-sm md:text-base">Ask AI</span>
@@ -504,30 +487,30 @@ function StoryDetails() {
               onClick={() => {
                 if (hasRead) navigate(`/quiz/${id}`);
               }}
-              className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 font-bold border border-transparent ${
-                hasRead 
-                  ? 'hover:border-white/5 hover:bg-[#343b4e] bg-[#2a3041] text-slate-200 cursor-pointer' 
-                  : 'bg-[#212636] text-slate-500 cursor-not-allowed'
+              className={`btn-press w-full flex items-center gap-4 p-4 rounded-2xl font-bold border-2 ${
+                hasRead
+                  ? 'border-[var(--border)] bg-[var(--card)] text-[var(--ink)] cursor-pointer'
+                  : 'border-[var(--border)] bg-[var(--paper-2)] text-[var(--ink-2)] cursor-not-allowed'
               }`}
             >
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${hasRead ? 'bg-[#4c2f6d] text-[#b17cee]' : 'bg-white/5 text-slate-600'}`}>
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${hasRead ? 'bg-[var(--lapis)] text-[var(--cream)]' : 'bg-[var(--card)] text-[var(--ink-2)]'}`}>
                 <ClipboardList size={20} />
               </div>
               <span className="text-sm md:text-base flex-1 text-left">
                 {quizAttempts > 0 ? `Try Again (${quizAttempts + 1}${(quizAttempts + 1) % 100 > 10 && (quizAttempts + 1) % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][((quizAttempts + 1) % 10) < 4 ? ((quizAttempts + 1) % 10) : 0]} Try)` : 'Take Quiz'}
               </span>
-              {!hasRead && <span className="text-[10px] uppercase tracking-wider text-rose-400 bg-rose-400/10 px-2 py-1 rounded border border-rose-400/20">Locked</span>}
+              {!hasRead && <span className="text-[11px] font-black uppercase tracking-wider text-[var(--cream)] bg-[var(--red)] px-2 py-1 rounded">Locked</span>}
             </button>
 
             <button 
               onClick={toggleBookmark}
-              className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 font-bold border ${
-                isBookmarked 
-                  ? 'border-[#deaa48]/30 bg-[#5c4a2a]/40 text-[#deaa48]' 
-                  : 'border-transparent hover:border-white/5 hover:bg-[#343b4e] bg-[#2a3041] text-slate-200'
+              className={`btn-press w-full flex items-center gap-4 p-4 rounded-2xl font-bold border-2 ${
+                isBookmarked
+                  ? 'border-[var(--night)]/30 bg-[var(--gold)] text-[var(--night)]'
+                  : 'border-[var(--border)] bg-[var(--card)] text-[var(--ink)]'
               }`}
             >
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${isBookmarked ? 'bg-[#deaa48] text-amber-900' : 'bg-[#5c4a2a] text-[#deaa48]'}`}>
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${isBookmarked ? 'bg-[var(--night)] text-[var(--gold)]' : 'bg-[var(--paper-2)] text-[var(--red)]'}`}>
                 <Bookmark fill={isBookmarked ? "currentColor" : "none"} size={20} />
               </div>
               <span className="text-sm md:text-base">{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
@@ -537,8 +520,8 @@ function StoryDetails() {
         </div>
 
         {/* PROGRESS TRACKER */}
-        <div className="bg-[#1e2332] rounded-[2rem] p-6 shadow-xl border border-white/5">
-          <h3 className="text-slate-400 font-bold tracking-[0.2em] text-xs uppercase mb-4 text-center">
+        <div className="surface-paper rounded-[1.1rem] p-6">
+          <h3 className="text-[var(--ink-2)] font-bold tracking-[0.2em] text-xs uppercase mb-4 text-center">
             Reading Progress
           </h3>
           <ProgressBar hasRead={hasRead} onMarkAsRead={handleMarkAsRead} updating={updating} />
@@ -558,7 +541,7 @@ function StoryDetails() {
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 bg-[#141a2e] border-b border-white/10">
               <div className="flex items-center gap-3">
-                <Film className="text-amber-400" size={22} />
+                <Film className="text-amber-300" size={22} />
                 <h3 className="font-bold text-lg text-white">
                   {story.englishTitle || story.title} — Animated Story
                 </h3>
@@ -587,6 +570,7 @@ function StoryDetails() {
         </div>
       )}
 
+     </div>
     </div>
   );
 }

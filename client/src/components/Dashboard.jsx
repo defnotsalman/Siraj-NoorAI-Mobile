@@ -1,16 +1,93 @@
-import { useContext, useEffect } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import { Flame, Star, BookOpen, Trophy } from 'lucide-react';
+import { Play, Check } from 'lucide-react';
 import { syncLocalProgress } from '../services/progress';
 import { updateUserProfile } from '../services/profile';
 import { checkAndUpdateStreak } from '../utils/streak';
+import { getTodayMission, MISSION_LOG_EVENT } from '../services/dailyMission';
+import { feedback } from '../utils/feedback';
 import NoorMascot from './NoorMascot';
-import { CountUp, ProgressRing } from './motion';
+
+// Night Garden Path (Direction 1): Home opens as a place, not a dashboard.
+// A sand path, signposts for today's stops, a string of lanterns for the
+// streak, Noor standing on the path pointing at the next stop, and ONE
+// big thumb action. Stats live in Profile/Journey, not above the fold.
+const TASK_LINKS = { dua: '#aaj-ki-dua', qaida: '/qaida', namaz: '/prayers', quiz: '/stories' };
+const TASK_SHORT = { dua: 'Dua', qaida: 'Qaida harf', namaz: 'Namaz', quiz: 'Story quiz' };
+
+function LanternString({ streak }) {
+  const lit = Math.min(streak, 3);
+  return (
+    <div className="flex flex-col items-end" aria-label={`${streak} din ki roshni`}>
+      <svg width="104" height="44" viewBox="0 0 104 44" aria-hidden="true">
+        <path d="M2 4 Q52 22 102 4" fill="none" stroke="#E8D3A2" strokeWidth="2" />
+        {[22, 52, 82].map((x, i) => (
+          <g key={x}>
+            <line x1={x} y1={i === 1 ? 14 : 9} x2={x} y2={i === 1 ? 20 : 15} stroke="#E8D3A2" strokeWidth="2" />
+            <path d={`M${x - 8} ${i === 1 ? 20 : 15} h16 l-3 16 h-10 Z`}
+              fill={i < lit ? '#FFC531' : '#16403A'} stroke="#10332F" strokeWidth="2" />
+          </g>
+        ))}
+      </svg>
+      <span className="rounded-full bg-[#0B2823] px-3 py-1 text-[13px] font-extrabold text-[#FFF6E0]">
+        {streak} din ki roshni
+      </span>
+    </div>
+  );
+}
+
+function GardenScene() {
+  return (
+    <svg className="absolute inset-0 h-full w-full" viewBox="0 0 390 560"
+      preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="390" height="560" fill="#10332F" />
+      {[[36,52],[92,30],[150,66],[300,44],[352,90],[210,28],[64,120],[330,150]].map(([x,y],i)=>(
+        <path key={i} d={`M${x} ${y-5} L${x+1.6} ${y-1.6} L${x+5} ${y} L${x+1.6} ${y+1.6} L${x} ${y+5} L${x-1.6} ${y+1.6} L${x-5} ${y} L${x-1.6} ${y-1.6} Z`} fill="#FFC531" opacity="0.85"/>
+      ))}
+      {/* mosque silhouette, lit windows */}
+      <g fill="#0B2823">
+        <rect x="262" y="196" width="86" height="70" />
+        <path d="M262 196 Q305 150 348 196Z" />
+        <rect x="344" y="140" width="12" height="126" />
+        <path d="M338 142 Q350 118 362 142Z" />
+      </g>
+      {[[282,222],[306,222],[328,222]].map(([x,y],i)=>(
+        <path key={i} d={`M${x} ${y+18} v-12 a6 6 0 0 1 12 0 v12Z`} fill="#FFC531"/>
+      ))}
+      {/* hills */}
+      <path d="M0 300 Q110 240 220 292 T390 282 V560 H0Z" fill="#1B4A3E" />
+      <path d="M0 392 Q130 336 250 384 T390 376 V560 H0Z" fill="#22604B" />
+      {/* cypress + palm */}
+      <path d="M42 392 Q26 320 42 268 Q58 320 42 392Z" fill="#0B2823" />
+      <rect x="39" y="388" width="6" height="26" fill="#5B3A24" />
+      <path d="M336 470 Q330 420 344 392" stroke="#5B3A24" strokeWidth="7" fill="none" strokeLinecap="round"/>
+      {[-52,-26,0,26,52].map((a,i)=>(
+        <path key={i} d={`M344 392 Q${344+a} ${368-Math.abs(a)/3} ${344+a*1.7} 392`} stroke="#1B4A3E" strokeWidth="7" fill="none" strokeLinecap="round"/>
+      ))}
+      {/* winding sand path */}
+      <path d="M196 560 C150 500 258 468 214 420 C176 378 150 356 196 318 C226 292 214 272 196 252 L232 252 C252 282 252 306 224 334 C188 370 214 392 250 428 C292 470 196 506 248 560Z" fill="#E8D3A2" />
+      {[[120,506],[286,520],[70,470]].map(([x,y],i)=>(
+        <g key={i}><circle cx={x} cy={y} r="26" fill="#1B4A3E"/>
+        <circle cx={x-10} cy={y-6} r="4" fill="#B5442C"/><circle cx={x+9} cy={y+4} r="4" fill="#FFC531"/>
+        <circle cx={x+2} cy={y-13} r="3.5" fill="#E8D3A2"/></g>
+      ))}
+      {[[96,340],[300,330],[150,430],[322,440]].map(([x,y],i)=>(
+        <circle key={i} cx={x} cy={y} r="3" fill="#FFC531"/>
+      ))}
+    </svg>
+  );
+}
 
 function Dashboard() {
   const { user, profile, refreshProfile } = useContext(AuthContext);
-
+  const [mission, setMission] = useState(() => getTodayMission());
+  useEffect(() => {
+    const refresh = () => setMission(getTodayMission());
+    window.addEventListener(MISSION_LOG_EVENT, refresh);
+    window.addEventListener('focus', refresh);
+    return () => { window.removeEventListener(MISSION_LOG_EVENT, refresh); window.removeEventListener('focus', refresh); };
+  }, []);
   useEffect(() => {
     if (user && profile) {
       const runSync = async () => {
@@ -23,82 +100,89 @@ function Dashboard() {
       };
       runSync();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, profile?.storiesRead]);
 
-  const displayStoriesRead = profile?.storiesRead || 0;
-  const storedLocalXp = user?.id ? Number(localStorage.getItem(`userXp_${user.id}`) || 0) : 0;
-  const displayXp = Math.max(profile?.xp || 0, storedLocalXp);
+  const streak = Math.max(profile?.streak || 0,
+    user?.id ? Number(localStorage.getItem(`userStreak_${user.id}`) || 0) : 0);
+  const next = mission.tasks.find((t) => !t.done);
+  const name = profile?.displayName || 'dost';
 
-  const storedLocalStreak = user?.id ? Number(localStorage.getItem(`userStreak_${user.id}`) || 1) : 1;
-  const displayStreak = Math.max(profile?.streak || 0, storedLocalStreak);
-  
   return (
-    <div className="">
-      <div className="relative overflow-hidden rounded-[2rem] p-6 md:p-10 shadow-lift bg-gradient-to-br from-palm-800 via-palm-600 to-teal-600 border border-gold-400/40">
-
-        {/* Islamic geometric pattern + decorative glow */}
-        <div className="absolute inset-0 pattern-islamic-gold pointer-events-none" />
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-gold-400/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-72 h-72 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col xl:flex-row gap-6 md:gap-8 justify-between items-center">
-
-          <div className="text-center xl:text-left text-white flex-1">
-            <NoorMascot state="wave" size={112} className="mx-auto xl:mx-0 mb-2" />
-            <span className="inline-block text-[11px] font-black uppercase tracking-[0.2em] text-gold-300 bg-white/10 border border-gold-400/30 px-3 py-1 rounded-full mb-3">
-              SIRAAJ
-            </span>
-            <h2 className="text-4xl md:text-5xl font-black mb-2 tracking-tight drop-shadow-sm">
-              Assalamu Alaikum, <span className="whitespace-nowrap text-gold-300">{profile?.displayName || 'Friend'} </span>
-            </h2>
-            <p className="text-xl md:text-2xl font-medium text-palm-50/85 mb-5">
-              Welcome back to your reading journey!
+    <section className="surface-night relative overflow-hidden rounded-b-[1.6rem] -mx-4 sm:-mx-6 px-5 pt-4 pb-5">
+      <GardenScene />
+      <div className="relative z-10">
+        <div className="relative">
+          <div>
+            <p className="font-display text-[15px] font-bold uppercase tracking-wide text-[#FFC531]">Assalamu alaikum!</p>
+            <h1 className="font-display text-[33px] leading-[1.05] font-extrabold text-[#FFF6E0]">
+              Aaj ka safar,<br />{name}?
+            </h1>
+            <p className="mt-2 max-w-[215px] text-[16px] font-bold text-[#E8D3A2]">
+              Path par {mission.total} qadam. Noor tumhara intezaar kar raha hai.
             </p>
-            <div className="flex items-center gap-4 justify-center xl:justify-start flex-wrap">
-            <Link
-              to="/leaderboard"
-              className="inline-flex items-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-palm-950 font-black text-sm shadow-gold-glow btn-press"
-            >
-              <Trophy size={16} /> See My Journey
-            </Link>
-            <span className="inline-flex items-center gap-2 text-sm font-bold text-palm-50/90">
-              <ProgressRing value={displayXp % 100} max={100} size={52} className="bg-white/90 rounded-full" />
-              Level {Math.floor(displayXp / 100) + 1} ki taraf
-            </span>
-            </div>
           </div>
-
-          <div className="flex gap-3 md:gap-4 flex-wrap justify-center shrink-0 pb-2 xl:pb-0 w-full xl:w-auto">
-
-            <div className="bg-white rounded-3xl px-4 md:px-6 py-4 shadow-lift flex flex-col items-center min-w-[100px] md:min-w-[120px] card-pop">
-              <div className="text-orange-500 mb-2 bg-orange-100 p-2 md:p-3 rounded-full">
-                <Flame size={24} strokeWidth={2.5} className="md:w-7 md:h-7" />
-              </div>
-              <div className="text-2xl md:text-3xl font-black text-palm-950"><CountUp value={displayStreak} /></div>
-              <div className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Day Streak</div>
-            </div>
-
-            <div className="bg-white rounded-3xl px-4 md:px-6 py-4 shadow-lift flex flex-col items-center min-w-[100px] md:min-w-[120px] card-pop">
-              <div className="text-gold-500 mb-2 bg-gold-100 p-2 md:p-3 rounded-full">
-                <Star size={24} strokeWidth={2.5} className="md:w-7 md:h-7" />
-              </div>
-              <div className="text-2xl md:text-3xl font-black text-palm-950"><CountUp value={displayXp} /></div>
-              <div className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Total XP</div>
-            </div>
-
-            <div className="bg-white rounded-3xl px-4 md:px-6 py-4 shadow-lift flex flex-col items-center min-w-[100px] md:min-w-[120px] card-pop">
-              <div className="text-palm-600 mb-2 bg-palm-100 p-2 md:p-3 rounded-full">
-                <BookOpen size={24} strokeWidth={2.5} className="md:w-7 md:h-7" />
-              </div>
-              <div className="text-2xl md:text-3xl font-black text-palm-950"><CountUp value={displayStoriesRead} /></div>
-              <div className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider text-center">Story Reads</div>
-            </div>
-
-          </div>
+          <div className="absolute right-0 top-0"><LanternString streak={streak} /></div>
         </div>
+
+        <div className="mt-2 flex items-end gap-2">
+          <p className="signpost max-w-[215px] px-4 py-3 text-[16px] font-extrabold">
+            {mission.complete
+              ? 'MashAllah! Aaj ka safar mukammal.'
+              : `Chalo! Pehle ${TASK_SHORT[next.id]} karte hain.`}
+          </p>
+          <NoorMascot state={mission.complete ? 'celebrate' : 'point'} size={104} label="" />
+        </div>
+
+        <ol className="mt-3 flex flex-col gap-2.5" aria-label="Aaj ke qadam">
+          {mission.tasks.map((task, i) => {
+            const isNext = next?.id === task.id;
+            const cls = `signpost flex items-center gap-3 px-4 py-2 min-h-[48px] ${isNext ? 'signpost-next' : ''} ${i % 2 ? 'ml-10' : 'mr-10'}`;
+            const inner = (<>
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl font-display text-lg font-extrabold ${
+                task.done ? 'bg-[#1F6B4A] text-white' : isNext ? 'bg-[#F5A623] text-[#10332F]' : 'bg-[#F3E5C8] text-[#10332F]'}`}>
+                {task.done ? <Check size={20} strokeWidth={3} /> : i + 1}
+              </span>
+              <span className="min-w-0">
+                <span className={`block truncate text-[17px] font-extrabold ${task.done ? 'line-through decoration-[#B5442C] decoration-[3px]' : ''}`}>{task.label}</span>
+                <span className="block text-[14px] font-bold text-[var(--ink-2)]">
+                  {task.done ? 'ho gaya' : isNext ? 'agli manzil' : 'baad mein'}
+                </span>
+              </span>
+            </>);
+            return (
+              <li key={task.id}>
+                {task.id === 'dua'
+                  ? <a href={TASK_LINKS.dua} className={cls} onClick={() => feedback.tap()}>{inner}</a>
+                  : <Link to={TASK_LINKS[task.id]} className={cls} onClick={() => feedback.tap()}>{inner}</Link>}
+              </li>
+            );
+          })}
+        </ol>
+
+        {next && next.id !== 'dua' ? (
+          <Link to={TASK_LINKS[next.id]} onClick={() => feedback.tap()}
+            className="btn-press big-thumb mt-4 flex items-center gap-3 bg-[#F5A623] px-5 py-3 text-[#10332F]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#10332F] text-[#FFC531]">
+              <Play size={24} fill="currentColor" />
+            </span>
+            <span>Safar shuru karo
+              <span className="block text-[15px] font-bold">{next.label}</span>
+            </span>
+          </Link>
+        ) : (
+          <a href="#aaj-ki-dua" onClick={() => feedback.tap()}
+            className="btn-press big-thumb mt-4 flex items-center gap-3 bg-[#F5A623] px-5 py-3 text-[#10332F]">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#10332F] text-[#FFC531]">
+              <Play size={24} fill="currentColor" />
+            </span>
+            <span>{mission.complete ? 'Dua phir parho' : 'Safar shuru karo'}
+              <span className="block text-[15px] font-bold">Aaj ki dua</span>
+            </span>
+          </a>
+        )}
       </div>
-    </div>
+    </section>
   );
 }
-
 export default Dashboard;

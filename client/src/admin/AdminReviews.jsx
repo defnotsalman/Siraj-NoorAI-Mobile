@@ -80,7 +80,7 @@ export default function AdminReviews() {
             <MessageSquare className="text-palm-500 w-8 h-8" />
             Manage Reviews
           </h1>
-          <p className={adminTheme === 'dark' ? 'text-slate-400' : 'text-slate-500'}>
+          <p className={adminTheme === 'dark' ? 'text-slate-300' : 'text-slate-600'}>
             Approve or reject parent testimonials before they appear on the landing page.
           </p>
         </div>
@@ -112,7 +112,7 @@ export default function AdminReviews() {
                     {review.is_approved ? 'Approved' : 'Pending Approval'}
                   </span>
                 </div>
-                <p className={`text-sm mb-3 ${adminTheme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>{review.email}</p>
+                <p className={`text-sm mb-3 ${adminTheme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>{review.email}</p>
                 <div className="flex gap-1 mb-3 text-amber-400">
                   {[...Array(5)].map((_, i) => <Star key={i} size={16} fill={i < review.rating ? "currentColor" : "none"} strokeWidth={i < review.rating ? 0 : 2} className={i >= review.rating ? "text-slate-600" : ""} />)}
                 </div>

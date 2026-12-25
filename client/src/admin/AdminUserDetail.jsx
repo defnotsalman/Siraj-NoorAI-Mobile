@@ -84,11 +84,11 @@ const AdminUserDetail = () => {
           <div className="flex items-center gap-3">
             <h1 className="text-2xl font-bold text-[var(--admin-text-primary)]">{user.displayName || 'Unknown'}'s Profile</h1>
             {user.is_active === false ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-[#BE123C] dark:bg-rose-500/10 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20">
                 <AlertTriangle size={14} /> Deactivated
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#047857] dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
                 <ShieldCheck size={14} /> Active
               </span>
             )}
@@ -115,14 +115,14 @@ const AdminUserDetail = () => {
           </div>
         </div>
         <div className="bg-[var(--admin-surface)] p-6 rounded-3xl border border-[var(--admin-border)] shadow-sm flex items-center gap-4 transition-colors duration-300">
-          <div className="p-3 bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-xl border border-amber-200 dark:border-amber-500/20"><Target size={24} /></div>
+          <div className="p-3 bg-amber-50 dark:bg-amber-500/10 text-[#92400E] dark:text-amber-400 rounded-xl border border-amber-200 dark:border-amber-500/20"><Target size={24} /></div>
           <div>
             <p className="text-sm font-bold text-[var(--admin-text-secondary)] uppercase tracking-wider mb-0.5">Total XP</p>
             <p className="text-2xl font-extrabold text-[var(--admin-text-primary)]">{user.xp || 0}</p>
           </div>
         </div>
         <div className="bg-[var(--admin-surface)] p-6 rounded-3xl border border-[var(--admin-border)] shadow-sm flex items-center gap-4 transition-colors duration-300">
-          <div className="p-3 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 rounded-xl border border-rose-200 dark:border-rose-500/20"><Clock size={24} /></div>
+          <div className="p-3 bg-rose-50 dark:bg-rose-500/10 text-[#BE123C] dark:text-rose-400 rounded-xl border border-rose-200 dark:border-rose-500/20"><Clock size={24} /></div>
           <div>
             <p className="text-sm font-bold text-[var(--admin-text-secondary)] uppercase tracking-wider mb-0.5">Day Streak</p>
             <p className="text-2xl font-extrabold text-[var(--admin-text-primary)]">{user.streak || 0}</p>
@@ -151,7 +151,7 @@ const AdminUserDetail = () => {
                   <tr key={p.id} className="hover:bg-[var(--admin-surface-hover)] transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-[var(--admin-text-primary)]">{p.story_id}</td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`px-2.5 py-1 inline-flex text-xs font-bold rounded-full border shadow-sm ${p.completed ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20' : 'bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-500/20'}`}>
+                      <span className={`px-2.5 py-1 inline-flex text-xs font-bold rounded-full border shadow-sm ${p.completed ? 'bg-emerald-50 dark:bg-emerald-500/10 text-[#047857] dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20' : 'bg-amber-50 dark:bg-amber-500/10 text-[#92400E] dark:text-amber-400 border-amber-200 dark:border-amber-500/20'}`}>
                         {p.completed ? 'Completed' : 'In Progress'}
                       </span>
                     </td>

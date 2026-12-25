@@ -77,29 +77,29 @@ export default function Prayers() {
   const count = todayDone.length;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 pt-8 md:pt-12 pb-16">
+    <div className="prayers-paper max-w-7xl mx-auto mt-6 mb-10 rounded-[2rem] border-2 border-[var(--border)] bg-[var(--paper)] px-4 pt-8 md:pt-10 pb-10">
       {/* Header */}
       <div className="text-center mb-8">
         <NoorMascot state={count === 5 ? 'celebrate' : 'happy'} size={104} className="mx-auto mb-3" />
-        <span className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-gold-700 dark:text-gold-300 bg-gold-400/15 border border-gold-400/40 px-3 py-1 rounded-full mb-3">
-          <MoonStar size={14} /> Namaz Tracker
+        <span className="font-hand text-[22px] font-bold text-[var(--red)] dark:text-[#FFC531] block mb-1">
+          <MoonStar size={14} /> namaz ka safha ~
         </span>
         <h1 className="text-4xl md:text-5xl font-black font-display text-palm-950 dark:text-white mb-2">
-          Meri Namazain 🕌
+          Meri Namazain 
         </h1>
         <p className="text-slate-600 dark:text-slate-300 text-base md:text-lg font-medium">
-          Jo namaz parh li, us par tap karo — har namaz par <Star size={15} className="inline text-gold-500 -mt-0.5" /> {XP_PER_PRAYER} XP!
+          Jo namaz parh li, us par tap karo — har namaz par <Star size={15} className="inline text-[#8A5A00] dark:text-[#FFC531] -mt-0.5" /> {XP_PER_PRAYER} XP!
         </p>
       </div>
 
       {/* Today's progress */}
       <div className="card-surface rounded-[2rem] p-6 md:p-8 relative overflow-hidden mb-6">
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-transparent" />
         <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
           <h2 className="text-xl md:text-2xl font-black font-display text-palm-950 dark:text-white">
             Aaj ki Namazain
           </h2>
-          <span className="text-sm font-black bg-palm-600/10 dark:bg-palm-400/15 text-palm-700 dark:text-palm-200 px-4 py-1.5 rounded-full border border-palm-600/20 dark:border-palm-400/30">
+          <span className="text-sm font-black bg-[#E4EFE2] text-[#146C4E] px-4 py-1.5 rounded-full border border-[#146C4E]">
             <CountUp value={count} /> of 5
           </span>
           <ProgressRing value={count} max={5} size={60} />
@@ -107,22 +107,22 @@ export default function Prayers() {
 
         <div className="w-full bg-palm-600/10 dark:bg-white/10 h-4 rounded-full overflow-hidden mb-5">
           <div
-            className="bg-gradient-to-r from-palm-500 to-palm-600 h-full rounded-full transition-all duration-500"
+            className="bg-[var(--green)] h-full rounded-full transition-all duration-500"
             style={{ width: `${(count / 5) * 100}%` }}
           />
         </div>
 
-        <p className="text-gold-700 dark:text-gold-300 font-semibold text-base md:text-lg mb-6 bg-gold-100/70 dark:bg-gold-400/10 border border-gold-400/30 rounded-2xl px-4 py-3">
+        <p className="text-[#8A5A00] dark:text-gold-300 font-semibold text-base md:text-lg mb-6 bg-gold-100/70 dark:bg-gold-400/10 border border-gold-400/30 rounded-2xl px-4 py-3">
           {encouragementFor(count)}
         </p>
 
         {justAwarded && (
           <p className="text-center text-palm-700 dark:text-palm-300 font-black text-sm mb-4 animate-fade-in-up">
-            ⭐ +{XP_PER_PRAYER} XP milay! Shabash!
+             +{XP_PER_PRAYER} XP milay! Shabash!
           </p>
         )}
 
-        <Stagger itemClassName="h-full" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <Stagger itemClassName="h-full w-full" className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
           {PRAYERS.map((prayer) => {
             const Icon = PRAYER_ICONS[prayer.id];
             const done = todayDone.includes(prayer.id);
@@ -131,22 +131,22 @@ export default function Prayers() {
                 key={prayer.id}
                 onClick={() => handleToggle(prayer.id)}
                 aria-pressed={done}
-                className={`flex items-center gap-4 min-h-[84px] rounded-3xl px-5 py-4 text-left border-2 transition-all btn-press cursor-pointer ${
+                className={`flex w-full flex-col items-center gap-3 min-h-[150px] rounded-3xl px-4 py-5 text-center border-2 transition-all btn-press cursor-pointer ${
                   done
-                    ? 'bg-gradient-to-br from-palm-600 to-palm-500 border-gold-400/70 text-white shadow-palm-glow'
+                    ? 'bg-[var(--green)] border-gold-400/70 text-white '
                     : 'bg-cream-100 dark:bg-white/5 border-palm-600/15 dark:border-white/10 text-palm-950 dark:text-white hover:border-palm-500/50'
                 }`}
               >
                 <span
                   className={`w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center ${
-                    done ? 'bg-white/15 text-gold-300' : 'bg-palm-600/10 dark:bg-white/10 text-palm-600 dark:text-gold-300'
+                    done ? 'bg-white/15 text-white' : 'bg-palm-600/10 dark:bg-white/10 text-palm-600 dark:text-gold-300'
                   }`}
                 >
                   <Icon size={26} />
                 </span>
                 <span className="flex-1 min-w-0">
                   <span className="block text-xl font-black font-display leading-tight">{prayer.name}</span>
-                  <span className={`block text-sm font-medium ${done ? 'text-palm-50/85' : 'text-slate-500 dark:text-slate-400'}`}>
+                  <span className={`block text-sm font-medium ${done ? 'text-palm-50' : 'text-[var(--ink-2)] dark:text-[#D8C9A8]'}`}>
                     {prayer.hint}
                   </span>
                 </span>
@@ -154,7 +154,7 @@ export default function Prayers() {
                   className={`w-11 h-11 shrink-0 rounded-full flex items-center justify-center border-2 ${
                     done
                       ? 'bg-gold-400 border-gold-300 text-palm-950'
-                      : 'border-slate-300 dark:border-white/25 text-transparent'
+                      : 'border-[#B9A888] text-transparent prayer-check-empty'
                   }`}
                 >
                   <Check size={24} strokeWidth={3.5} />
@@ -168,9 +168,9 @@ export default function Prayers() {
       {/* Weekly view */}
       <div className="card-surface rounded-[2rem] p-6 md:p-8 relative overflow-hidden">
         <h2 className="text-xl md:text-2xl font-black font-display text-palm-950 dark:text-white mb-1">
-          Mera Hafta 📅
+          Mera Hafta 
         </h2>
-        <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mb-5">
+        <p className="text-[var(--ink-2)] dark:text-[#D8C9A8] text-sm font-medium mb-5">
           Pichlay 7 din — har din kitni namazain parheen.
         </p>
         <div className="grid grid-cols-7 gap-2 md:gap-3">
@@ -183,7 +183,7 @@ export default function Prayers() {
                   : 'border-palm-600/10 dark:border-white/10 bg-cream-100/60 dark:bg-white/5'
               }`}
             >
-              <div className="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className="text-[11px] font-black uppercase tracking-wider text-[var(--ink-2)] dark:text-[#D8C9A8]">
                 {day.weekday}
               </div>
               <div className="text-lg md:text-xl font-black text-palm-950 dark:text-white leading-tight">
@@ -195,13 +195,13 @@ export default function Prayers() {
                     key={p.id}
                     className={`w-2 h-2 md:w-2.5 md:h-2.5 rounded-full ${
                       getDayPrayers(day.key).includes(p.id)
-                        ? 'bg-palm-500 dark:bg-gold-400'
+                        ? 'bg-[var(--green)] dark:bg-gold-400'
                         : 'bg-slate-300 dark:bg-white/15'
                     }`}
                   />
                 ))}
               </div>
-              <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              <div className="text-[11px] font-bold text-[var(--ink-2)] dark:text-[#D8C9A8]">
                 {day.count}/5
               </div>
             </div>

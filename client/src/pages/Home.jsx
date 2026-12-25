@@ -29,14 +29,12 @@ import StoryLibrary from "./StoryLibrary";
 function SectionHeader({ label, title, subtitle }) {
   return (
     <div className="mb-5">
-      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600 dark:text-gold-400">
-        {label}
-      </span>
-      <h2 className="text-2xl font-extrabold tracking-tight text-palm-900 dark:text-white mt-1">
+      <span className="font-hand text-2xl text-[var(--red)] dark:text-[#FFC531]">{label}</span>
+      <h2 className="font-paper text-[28px] font-black text-[var(--ink)] dark:text-[var(--cream)] mt-0">
         {title}
       </h2>
       {subtitle && (
-        <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
+        <p className="text-[15px] font-bold text-[#6B5B4A] dark:text-[#D8C9A8] mt-1">
           {subtitle}
         </p>
       )}
@@ -45,15 +43,15 @@ function SectionHeader({ label, title, subtitle }) {
 }
 
 const parentLinks = [
-  { to: "/parent", icon: Users, title: "Parent Dashboard", subtitle: "Weekly report aur progress" },
-  { to: "/bedtime", icon: MoonStar, title: "Bedtime Mode", subtitle: "Sone se pehle kahani aur dua" },
+  { to: "/parent", icon: Users, title: "Walidain ka safha", subtitle: "Weekly report aur progress" },
+  { to: "/bedtime", icon: MoonStar, title: "Sonay se pehle", subtitle: "Sone se pehle kahani aur dua" },
   { to: "/settings", icon: Settings, title: "Settings", subtitle: "PIN, time limit aur app update" },
 ];
 
 function Home() {
   return (
     <main className="pb-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 md:pt-10 flex flex-col gap-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-0 md:pt-6 flex flex-col gap-10">
         {/* Greeting + today's one clear job */}
         <section className="flex flex-col gap-5">
           <Dashboard />
@@ -63,7 +61,7 @@ function Home() {
         {/* Continue learning: uniform equal-height tiles */}
         <section>
           <SectionHeader
-            label="Seekho"
+            label="aage barho ~"
             title="Seekhna jaari rakho"
             subtitle="Jahan chhoda tha, wahin se aage barho"
           />
@@ -78,7 +76,7 @@ function Home() {
         {/* Daily ayah + dua: balanced pair */}
         <section>
           <SectionHeader
-            label="Roz ka Noor"
+            label="roz ka safha ~"
             title="Aaj ki ayah aur dua"
             subtitle="Ek minute parho, dil ko sukoon do"
           />
@@ -91,8 +89,8 @@ function Home() {
         {/* Stories */}
         <section>
           <SectionHeader
-            label="Kahaniyan"
-            title="Prophet stories"
+            label="kitaab kholo ~"
+            title="Kahaniyan parho"
             subtitle="Parho, suno, video dekho aur quiz khelo"
           />
           <div className="flex flex-col gap-8">
@@ -104,7 +102,7 @@ function Home() {
         {/* Progress */}
         <section>
           <SectionHeader
-            label="Progress"
+            label="meri roshni ~"
             title="Meri kamyabi"
             subtitle="Badges, aur jin galtiyon par practice karni hai"
           />
@@ -117,7 +115,7 @@ function Home() {
         {/* Grown-ups: subtle, grouped at the bottom */}
         <section>
           <SectionHeader
-            label="Baron ke liye"
+            label="baron ke liye ~"
             title="Parents aur settings"
             subtitle="Offline pack, weekly report aur app ki settings"
           />
@@ -128,16 +126,16 @@ function Home() {
                 <Link
                   key={to}
                   to={to}
-                  className="card-surface rounded-[1.75rem] p-5 min-h-[96px] h-full flex items-center gap-4 btn-press"
+                  className="surface-paper-plain rounded-[1.1rem] border-2 border-[#2E2118]/15 p-5 min-h-[96px] h-full flex items-center gap-4 btn-press"
                 >
-                  <span className="shrink-0 w-12 h-12 rounded-2xl bg-palm-600/10 dark:bg-gold-400/10 text-palm-700 dark:text-gold-400 flex items-center justify-center">
+                  <span className="shrink-0 w-12 h-12 rounded-2xl bg-palm-600/10 text-palm-700 flex items-center justify-center">
                     <Icon size={24} />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block font-bold text-palm-900 dark:text-white">{title}</span>
-                    <span className="block text-sm font-medium text-slate-500 dark:text-slate-400">{subtitle}</span>
+                    <span className="block font-bold text-[#10332F]">{title}</span>
+                    <span className="block text-sm font-medium text-[#6B5B4A]">{subtitle}</span>
                   </span>
-                  <ChevronRight size={20} className="shrink-0 text-slate-400" />
+                  <ChevronRight size={20} className="shrink-0 text-[var(--ink-2)]" />
                 </Link>
               ))}
             </div>

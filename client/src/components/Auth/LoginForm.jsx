@@ -113,38 +113,38 @@ export default function LoginForm({ isAdminMode = false }) {
       
       <form onSubmit={handleLogin} className="flex flex-col gap-4">
         <div className="space-y-1.5">
-          <label className="block text-sm font-semibold text-slate-600 dark:text-slate-300">Email address</label>
+          <label className={`block text-sm font-semibold ${isAdminMode ? 'text-slate-200' : 'text-slate-600 dark:text-slate-300'}`}>{isAdminMode ? 'Admin email' : 'Walidain ka email'}</label>
           <div className="relative group/input">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500 group-focus-within/input:text-palm-600 dark:group-focus-within/input:text-gold-400 transition-colors duration-300">
+            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--ink-2)] group-focus-within/input:text-palm-600 dark:group-focus-within/input:text-gold-400 transition-colors duration-300">
               <Mail size={18} />
             </div>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 bg-white dark:bg-[#101a15] border border-palm-900/15 dark:border-white/10 rounded-2xl focus:outline-none focus:border-palm-500 focus:ring-2 focus:ring-palm-500/25 text-palm-950 dark:text-white transition-all placeholder:text-slate-400 shadow-inner"
-              placeholder="Enter your email address"
+              className="w-full pl-11 pr-4 py-3 bg-white dark:bg-[#101a15] border border-palm-900/15 dark:border-white/10 rounded-2xl focus:outline-none focus:border-palm-500 focus:ring-2 focus:ring-palm-500/25 text-palm-950 dark:text-white transition-all placeholder:text-[var(--ink-2)] dark:placeholder:text-[#D8C9A8] shadow-inner"
+              placeholder="Email likhein"
             />
           </div>
         </div>
         
         <div className="space-y-1.5">
-          <label className="block text-sm font-semibold text-slate-600 dark:text-slate-300">Password</label>
+          <label className={`block text-sm font-semibold ${isAdminMode ? 'text-slate-200' : 'text-slate-600 dark:text-slate-300'}`}>Password</label>
           <div className="relative group/input">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500 group-focus-within/input:text-palm-600 dark:group-focus-within/input:text-gold-400 transition-colors duration-300">
+            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--ink-2)] group-focus-within/input:text-palm-600 dark:group-focus-within/input:text-gold-400 transition-colors duration-300">
               <Lock size={18} />
             </div>
             <input
               type={showPassword ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full pl-11 pr-12 py-3 bg-white dark:bg-[#101a15] border border-palm-900/15 dark:border-white/10 rounded-2xl focus:outline-none focus:border-palm-500 focus:ring-2 focus:ring-palm-500/25 text-palm-950 dark:text-white transition-all placeholder:text-slate-400 shadow-inner"
-              placeholder="Enter your password"
+              className="w-full pl-11 pr-12 py-3 bg-white dark:bg-[#101a15] border border-palm-900/15 dark:border-white/10 rounded-2xl focus:outline-none focus:border-palm-500 focus:ring-2 focus:ring-palm-500/25 text-palm-950 dark:text-white transition-all placeholder:text-[var(--ink-2)] dark:placeholder:text-[#D8C9A8] shadow-inner"
+              placeholder="Password likhein"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-palm-600 dark:hover:text-white transition-colors"
+              className="absolute inset-y-0 right-0 pr-4 flex items-center text-[var(--ink-2)] hover:text-palm-600 dark:hover:text-white transition-colors"
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
@@ -155,9 +155,9 @@ export default function LoginForm({ isAdminMode = false }) {
           <button 
             type="button" 
             onClick={handleForgotPassword}
-            className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-palm-600 dark:hover:text-gold-400 transition-colors"
+            className={`text-xs font-semibold transition-colors ${isAdminMode ? 'text-slate-300 hover:text-white' : 'text-[var(--ink-2)] dark:text-[#D8C9A8] hover:text-palm-600 dark:hover:text-gold-400'}`}
           >
-            Forgot password?
+            Password bhool gaye?
           </button>
         </div>
         
@@ -166,21 +166,23 @@ export default function LoginForm({ isAdminMode = false }) {
           disabled={loading}
           className={`relative overflow-hidden w-full py-3.5 rounded-full transition-all font-black text-[15px] disabled:opacity-50 mt-1 flex justify-center items-center gap-2 group/btn btn-press ${
             isAdminMode 
-              ? "bg-gradient-to-r from-palm-500 to-palm-600 hover:from-palm-400 hover:to-palm-500 text-white shadow-[0_4px_14px_0_rgba(99,102,241,0.39)]"
-              : "bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-palm-950 shadow-gold-glow"
+              ? "bg-[var(--green)] hover: hover: text-white shadow-[0_4px_14px_0_rgba(99,102,241,0.39)]"
+              : "bg-gold-500 hover: hover: text-palm-950 "
           }`}
         >
           {loading ? (
             <Loader2 className="w-5 h-5 animate-spin" />
           ) : (
-            isAdminMode ? "Admin Log In" : "Log In"
+            isAdminMode ? "Admin login" : "Login"
           )}
         </button>
       </form>
       
-      <p className="mt-6 text-center text-slate-500 dark:text-slate-400 text-sm">
-        Don't have an account? <Link to="/register" className="text-palm-700 dark:text-white hover:text-gold-600 dark:hover:text-gold-400 font-bold transition-colors ml-1">Sign up</Link>
+      {!isAdminMode && (
+      <p className="mt-6 text-center text-[var(--ink-2)] dark:text-[#D8C9A8] text-sm">
+        Account nahi hai? <Link to="/register" className="text-palm-700 dark:text-white hover:text-[#8A5A00] dark:hover:text-gold-400 font-bold transition-colors ml-1">Account banao</Link>
       </p>
+      )}
     </div>
   );
 }

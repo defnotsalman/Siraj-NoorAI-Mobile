@@ -93,7 +93,7 @@ const AdminUsers = () => {
         
         {/* Premium Header */}
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-[14px] bg-gradient-to-br from-palm-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-palm-500/20 p-[2px]">
+          <div className="w-12 h-12 rounded-[14px] bg-palm-500 flex items-center justify-center shadow-lg shadow-palm-500/20 p-[2px]">
             <div className="w-full h-full bg-[var(--admin-surface)] rounded-xl flex items-center justify-center overflow-hidden">
               <Users className="text-[var(--admin-accent)]" size={20} />
             </div>
@@ -120,7 +120,7 @@ const AdminUsers = () => {
           </div>
           <button 
             onClick={() => setShowRegisterModal(true)}
-            className="flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-palm-500 to-cyan-400 text-white font-medium rounded-xl hover:shadow-lg hover:shadow-palm-500/25 transition-all duration-300 transform hover:-translate-y-0.5 whitespace-nowrap"
+            className="flex items-center justify-center gap-2 px-5 py-2.5 bg-[var(--green)] text-white font-medium rounded-xl hover:shadow-lg hover:shadow-palm-500/25 transition-all duration-300 transform hover:-translate-y-0.5 whitespace-nowrap"
           >
             <UserPlus size={18} />
             <span>Register Member</span>
@@ -238,28 +238,28 @@ const AdminUsers = () => {
       
       {/* Register Modal via Portal */}
       {showRegisterModal && createPortal(
-        <div className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 ${isDark ? 'bg-[#020617]/80' : 'bg-slate-900/40'} backdrop-blur-md animate-in fade-in duration-300`}>
+        <div className={`fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 ${isDark ? 'bg-[#020617]/80' : 'bg-slate-900/40'}  animate-in fade-in duration-300`}>
           <div className="absolute inset-0 transition-opacity" onClick={() => setShowRegisterModal(false)}></div>
 
-          <div className={`${isDark ? 'bg-[#0b1021] border-white/10 shadow-[0_0_80px_rgba(0,0,0,0.6)]' : 'bg-white border-slate-200 shadow-2xl'} rounded-[2rem] border w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-300 relative group/modal`}>
+          <div className={`${isDark ? 'bg-[#0b1021] border-white/10 ' : 'bg-white border-slate-200 shadow-2xl'} rounded-[2rem] border w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-300 relative group/modal`}>
             
             {/* Glowing top accent */}
-            <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-palm-500 to-transparent ${isDark ? 'opacity-50' : 'opacity-100'}`}></div>
+            <div className={`absolute top-0 left-0 right-0 h-1 bg-transparent ${isDark ? 'opacity-50' : 'opacity-100'}`}></div>
 
             {/* Modal Header */}
             <div className={`px-8 py-6 border-b ${isDark ? 'border-white/5' : 'border-slate-100'} flex justify-between items-center relative z-10`}>
               <div className="flex items-center gap-4">
-                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br from-palm-500/20 to-cyan-400/20 flex items-center justify-center border ${isDark ? 'border-palm-500/30' : 'border-palm-200'}`}>
+                <div className={`w-12 h-12 rounded-2xl bg-palm-500/20 flex items-center justify-center border ${isDark ? 'border-palm-500/30' : 'border-palm-200'}`}>
                   <UserPlus size={24} className="text-palm-500" />
                 </div>
                 <div>
                   <h2 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-slate-900'} tracking-tight`}>Register Member</h2>
-                  <p className={`text-sm mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Create a new kid account</p>
+                  <p className={`text-sm mt-0.5 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>Create a new kid account</p>
                 </div>
               </div>
               <button 
                 onClick={() => setShowRegisterModal(false)} 
-                className={`p-2.5 rounded-xl transition-all duration-200 border ${isDark ? 'text-slate-400 hover:text-white hover:bg-white/10 bg-white/5 border-transparent hover:border-white/10' : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100 bg-slate-50 border-transparent hover:border-slate-200'}`}
+                className={`p-2.5 rounded-xl transition-all duration-200 border ${isDark ? 'text-slate-300 hover:text-white hover:bg-white/10 bg-white/5 border-transparent hover:border-white/10' : 'text-slate-600 hover:text-slate-700 hover:bg-slate-100 bg-slate-50 border-transparent hover:border-slate-200'}`}
               >
                 <X size={20} />
               </button>
@@ -268,7 +268,7 @@ const AdminUsers = () => {
             {/* Modal Body */}
             <div className="px-8 py-6 overflow-y-auto custom-scrollbar relative z-10">
               {registerError && (
-                <div className="mb-6 p-4 bg-rose-500/10 border border-rose-500/20 rounded-xl flex items-center gap-3 animate-in fade-in slide-in-from-top-2">
+                <div className="mb-6 p-4 bg-rose-500/10 border border-rose-500/20 rounded-xl flex items-center gap-3 animate-in fade-in slide-in-">
                   <div className="w-1.5 h-full bg-rose-500 rounded-full absolute left-0 top-0 bottom-0"></div>
                   <p className="text-sm font-medium text-rose-500 ml-2">{registerError}</p>
                 </div>
@@ -278,35 +278,35 @@ const AdminUsers = () => {
                 <div className="space-y-4">
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <User size={18} className={`transition-colors ${isDark ? 'text-slate-500 group-focus-within:text-palm-400' : 'text-slate-400 group-focus-within:text-palm-500'}`} />
+                      <User size={18} className={`transition-colors ${isDark ? 'text-slate-300 group-focus-within:text-palm-400' : 'text-slate-600 group-focus-within:text-palm-500'}`} />
                     </div>
                     <input required type="text" value={formData.displayName} onChange={e => setFormData({...formData, displayName: e.target.value})} className={`w-full pl-11 pr-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-palm-500/50 shadow-inner transition-all ${isDark ? 'bg-[#151a2d] border-white/10 text-white placeholder-slate-500 focus:border-palm-500' : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-palm-500 focus:bg-white'}`} placeholder="Kid's Name (e.g. Abdullah)" />
                   </div>
                   
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <Calendar size={18} className={`transition-colors ${isDark ? 'text-slate-500 group-focus-within:text-palm-400' : 'text-slate-400 group-focus-within:text-palm-500'}`} />
+                      <Calendar size={18} className={`transition-colors ${isDark ? 'text-slate-300 group-focus-within:text-palm-400' : 'text-slate-600 group-focus-within:text-palm-500'}`} />
                     </div>
                     <input type="number" value={formData.age} onChange={e => setFormData({...formData, age: e.target.value})} className={`w-full pl-11 pr-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-palm-500/50 shadow-inner transition-all ${isDark ? 'bg-[#151a2d] border-white/10 text-white placeholder-slate-500 focus:border-palm-500' : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-palm-500 focus:bg-white'}`} placeholder="Age (e.g. 8)" />
                   </div>
                   
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <Mail size={18} className={`transition-colors ${isDark ? 'text-slate-500 group-focus-within:text-palm-400' : 'text-slate-400 group-focus-within:text-palm-500'}`} />
+                      <Mail size={18} className={`transition-colors ${isDark ? 'text-slate-300 group-focus-within:text-palm-400' : 'text-slate-600 group-focus-within:text-palm-500'}`} />
                     </div>
                     <input required type="email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} className={`w-full pl-11 pr-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-palm-500/50 shadow-inner transition-all ${isDark ? 'bg-[#151a2d] border-white/10 text-white placeholder-slate-500 focus:border-palm-500' : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-palm-500 focus:bg-white'}`} placeholder="Login Email" />
                   </div>
                   
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <Lock size={18} className={`transition-colors ${isDark ? 'text-slate-500 group-focus-within:text-palm-400' : 'text-slate-400 group-focus-within:text-palm-500'}`} />
+                      <Lock size={18} className={`transition-colors ${isDark ? 'text-slate-300 group-focus-within:text-palm-400' : 'text-slate-600 group-focus-within:text-palm-500'}`} />
                     </div>
                     <input required type="password" value={formData.password} onChange={e => setFormData({...formData, password: e.target.value})} className={`w-full pl-11 pr-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-palm-500/50 shadow-inner transition-all ${isDark ? 'bg-[#151a2d] border-white/10 text-white placeholder-slate-500 focus:border-palm-500' : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-palm-500 focus:bg-white'}`} placeholder="Password (Min 6 chars)" />
                   </div>
 
                   <div className="relative group">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <Mail size={18} className={`transition-colors ${isDark ? 'text-slate-500 group-focus-within:text-palm-400' : 'text-slate-400 group-focus-within:text-palm-500'}`} />
+                      <Mail size={18} className={`transition-colors ${isDark ? 'text-slate-300 group-focus-within:text-palm-400' : 'text-slate-600 group-focus-within:text-palm-500'}`} />
                     </div>
                     <input type="email" value={formData.parentEmail} onChange={e => setFormData({...formData, parentEmail: e.target.value})} className={`w-full pl-11 pr-4 py-3.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-palm-500/50 shadow-inner transition-all ${isDark ? 'bg-[#151a2d] border-white/10 text-white placeholder-slate-500 focus:border-palm-500' : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-palm-500 focus:bg-white'}`} placeholder="Parent's Email (Optional)" />
                   </div>
@@ -319,7 +319,7 @@ const AdminUsers = () => {
               <button
                 type="button"
                 onClick={() => setShowRegisterModal(false)}
-                className={`px-6 py-3 rounded-xl font-medium transition-all ${isDark ? 'text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 border-transparent hover:border-white/10 border' : 'text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200'}`}
+                className={`px-6 py-3 rounded-xl font-medium transition-all ${isDark ? 'text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border-transparent hover:border-white/10 border' : 'text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200'}`}
               >
                 Cancel
               </button>
@@ -327,7 +327,7 @@ const AdminUsers = () => {
                 type="submit"
                 form="registerForm"
                 disabled={registering}
-                className="flex items-center justify-center gap-2 px-8 py-3 bg-gradient-to-r from-palm-500 to-palm-600 hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] text-white rounded-xl font-bold transition-all disabled:opacity-50 border border-palm-400/30"
+                className="flex items-center justify-center gap-2 px-8 py-3 bg-[var(--green)] text-white rounded-xl font-bold transition-all disabled:opacity-50 border border-palm-400/30"
               >
                 {registering ? <Loader2 className="animate-spin" size={18} /> : 'Register Member'}
               </button>

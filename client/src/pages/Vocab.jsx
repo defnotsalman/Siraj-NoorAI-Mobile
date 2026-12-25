@@ -38,26 +38,23 @@ function Vocab() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 md:px-6 py-8 text-white pb-32">
+    <div className="surface-night min-h-screen px-4 py-6 pb-28 md:px-6"><div className="mx-auto max-w-6xl">
       
       {/* HERO BANNER */}
-      <div className="relative rounded-[2.5rem] bg-gradient-to-r from-amber-500/10 via-[#191e2e] to-palm-600/10 border border-white/10 p-8 md:p-12 mb-10 overflow-hidden shadow-2xl">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-palm-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative rounded-[2.5rem] bg-amber-500/10 via-[#191e2e]  border border-white/10 p-8 md:p-12 mb-10 overflow-hidden shadow-2xl">
 
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-center md:text-left max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 font-bold text-xs uppercase tracking-widest mb-4">
-              <Sparkles size={14} /> Quranic Vocabulary Magic
+            <div className="font-hand text-[22px] font-bold text-[#FFC531] block mb-1">
+              <Sparkles size={14} /> lafz seekho ~
             </div>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-4 drop-shadow-md">
-              Word Magic <span className="text-amber-400">🔮</span>
+              Quran ke alfaaz <span className="text-amber-400"></span>
             </h1>
             
             <p className="text-slate-300 text-base md:text-lg leading-relaxed">
-              Explore beautiful words from the Holy Quran with interactive 3D flip cards, audio pronunciations, and fun matching games!
-            </p>
+              Ek lafz chuno, us ka matlab aur ayah dekho.</p>
           </div>
 
           <NoorMascot state="happy" size={110} className="shrink-0 hidden lg:block" />
@@ -67,21 +64,21 @@ function Vocab() {
               onClick={() => setMode('explorer')}
               className={`flex flex-1 sm:flex-none items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${
                 mode === 'explorer'
-                  ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 shadow-[0_0_20px_rgba(245,158,11,0.4)] scale-105'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-amber-400 text-slate-900  scale-105'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
-              <BookOpen size={18} /> Flashcards
+              <BookOpen size={18} /> Card palto
             </button>
             <button
               onClick={() => setMode('game')}
               className={`flex flex-1 sm:flex-none items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition-all duration-300 ${
                 mode === 'game'
-                  ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 shadow-[0_0_20px_rgba(245,158,11,0.4)] scale-105'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-amber-400 text-slate-900  scale-105'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
-              <Gamepad2 size={18} /> Matching Game
+              <Gamepad2 size={18} /> Jori milao
             </button>
           </div>
         </div>
@@ -95,13 +92,13 @@ function Vocab() {
             
             {/* Search Input */}
             <div className="relative w-full md:w-80">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300" size={18} />
               <input
                 type="text"
-                placeholder="Search word in English or Arabic..."
+                placeholder="Lafz likho — Urdu ya Arabic…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#131722] border border-white/10 rounded-full pl-12 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 transition-colors shadow-inner"
+                className="w-full bg-[#0B2823] border border-white/10 rounded-full pl-12 pr-4 py-3 text-sm text-white placeholder:text-[#D8C9A8] focus:outline-none focus:border-amber-400/50 transition-colors shadow-inner"
               />
             </div>
 
@@ -114,7 +111,7 @@ function Vocab() {
                   className={`px-5 py-2 rounded-full font-bold text-xs transition-all whitespace-nowrap ${
                     selectedCategory === cat
                       ? 'bg-amber-500 text-slate-900 shadow-md'
-                      : 'bg-[#131722] text-slate-400 hover:text-white border border-white/5'
+                      : 'bg-[#0B2823] text-slate-300 hover:text-white border border-white/5'
                   }`}
                 >
                   {cat}
@@ -126,7 +123,7 @@ function Vocab() {
                 className={`flex items-center gap-1.5 px-5 py-2 rounded-full font-bold text-xs transition-all whitespace-nowrap border ${
                   showOnlyFavorites
                     ? 'bg-amber-400/20 border-amber-400 text-amber-300'
-                    : 'bg-[#131722] text-slate-400 hover:text-white border-white/5'
+                    : 'bg-[#0B2823] text-slate-300 hover:text-white border-white/5'
                 }`}
               >
                 <Bookmark size={14} fill={showOnlyFavorites ? "currentColor" : "none"} />
@@ -135,7 +132,7 @@ function Vocab() {
             </div>
           </div>
 
-          {/* Flashcards Grid */}
+          {/* Card palto Grid */}
           {filteredVocab.length > 0 ? (
             <Stagger itemClassName="h-full" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredVocab.map((item) => (
@@ -148,10 +145,10 @@ function Vocab() {
               ))}
             </Stagger>
           ) : (
-            <div className="bg-[#131722] border border-white/10 rounded-3xl p-12 text-center my-12">
+            <div className="bg-[#0B2823] border border-white/10 rounded-3xl p-12 text-center my-12">
               <NoorMascot state="thinking" size={104} className="mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-white mb-2">No Words Found</h3>
-              <p className="text-slate-400 text-sm max-w-md mx-auto mb-6">
+              <h3 className="text-xl font-bold text-white mb-2">Ye lafz nahi mila</h3>
+              <p className="text-slate-300 text-sm max-w-md mx-auto mb-6">
                 Try searching for a different word or clear your category filter to explore all Quranic vocabulary.
               </p>
               <button
@@ -177,6 +174,7 @@ function Vocab() {
         />
       )}
 
+     </div>
     </div>
   );
 }

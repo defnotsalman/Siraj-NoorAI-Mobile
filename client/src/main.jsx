@@ -63,7 +63,7 @@ import "./styles/global.css";
 // Register the PWA service worker on the web only. Inside the Capacitor
 // native app, the WebView serves the bundled assets itself and a service
 // worker can fight that and serve a stale UI after updates — skip it there.
-if (!window.Capacitor) {
+if (!window.Capacitor && import.meta.env.PROD) {
   import('virtual:pwa-register')
     .then(({ registerSW }) => registerSW({ immediate: true }))
     .catch(() => { /* PWA unavailable in this context — non-fatal */ });
@@ -74,6 +74,7 @@ if (!window.Capacitor) {
 // bundle good cannot wait for the full React tree to mount.
 initOtaUpdates();
 
+try { if (localStorage.getItem('siraaj_calm_motion') === '1') document.documentElement.dataset.calm = '1'; } catch { /* ignore */ }
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <ThemeProvider>

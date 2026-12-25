@@ -160,19 +160,19 @@ function EnglishAudioPlayer({ text, onCharIndexChange, onIsPlayingChange }) {
   };
 
   return (
-    <div className="p-4 flex flex-row items-center gap-4 border border-white/5 shadow-2xl rounded-full bg-slate-900/30 backdrop-blur-md">
+    <div className="p-4 flex flex-row items-center gap-4 border border-white/5 shadow-2xl rounded-full bg-slate-900/30 ">
       
       {/* Play/Pause Button */}
       <button 
         onClick={togglePlayPause}
-        className="bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 rounded-full flex items-center justify-center hover:scale-105 transition-transform shrink-0 shadow-[0_0_20px_rgba(245,158,11,0.3)] w-12 h-12"
+        className="bg-amber-400 text-slate-900 rounded-full flex items-center justify-center hover:scale-105 transition-transform shrink-0  w-12 h-12"
       >
         {isPlaying ? <Pause fill="currentColor" size={20} /> : <Play fill="currentColor" size={20} className="ml-1" />}
       </button>
 
       {/* Progress Bar & Timers */}
       <div className="flex-1 w-full flex items-center gap-4">
-        <span className="text-slate-400 font-mono w-12 text-right text-sm">
+        <span className="text-[var(--ink-2)] font-mono w-12 text-right text-sm">
           {formatTime(currentTime)}
         </span>
         
@@ -189,7 +189,7 @@ function EnglishAudioPlayer({ text, onCharIndexChange, onIsPlayingChange }) {
           {/* Custom track */}
           <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
             <div 
-              className="h-full bg-gradient-to-r from-amber-400 to-amber-500"
+              className="h-full bg-amber-400"
               style={{ width: `${(currentTime / (duration || 1)) * 100}%` }}
             />
           </div>
@@ -200,7 +200,7 @@ function EnglishAudioPlayer({ text, onCharIndexChange, onIsPlayingChange }) {
           />
         </div>
         
-        <span className="text-slate-400 font-mono w-12 text-left text-sm">
+        <span className="text-[var(--ink-2)] font-mono w-12 text-left text-sm">
           {formatTime(duration)}
         </span>
       </div>

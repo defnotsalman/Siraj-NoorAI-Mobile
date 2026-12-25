@@ -1,13 +1,12 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { CheckCircle2, BookCheck, Lock } from 'lucide-react';
 import { CountUp } from "./motion";
 
 /**
- * Animated progress bar.
+ * Animated progress bar (merged: PC status/button + animated bar).
  *   <ProgressBar />                                  → 35% "Reading Progress"
  *   <ProgressBar value={7} max={10} label="Hifz" />  → 70%
- *
- * Legacy props from StoryDetails still work: hasRead (fills the bar),
- * onMarkAsRead + updating (render a "Mark as read" button underneath).
+ * Legacy StoryDetails props: hasRead, onMarkAsRead, updating.
  */
 function ProgressBar({
   value,
@@ -19,23 +18,41 @@ function ProgressBar({
   updating,
 }) {
   const reduceMotion = useReducedMotion();
-  const resolvedValue = value ?? (hasRead === undefined ? 35 : hasRead ? max : 35);
+  const resolvedValue = value ?? (hasRead === undefined ? 35 : hasRead ? max : 25);
   const pct = Math.max(0, Math.min(100, max > 0 ? (resolvedValue / max) * 100 : 0));
+  const legacy = hasRead !== undefined || onMarkAsRead;
 
   return (
-    <div className={className}>
-      <div className="mb-2 flex items-baseline justify-between gap-3">
-        {label && (
-          <p className="font-display text-sm font-bold text-emerald-950 dark:text-amber-50">
-            {label}
-          </p>
-        )}
-        <CountUp
-          value={Math.round(pct)}
-          suffix="%"
-          className="ml-auto font-display text-sm font-black tabular-nums text-emerald-700 dark:text-gold-300"
-        />
-      </div>
+    <div className={`flex flex-col gap-4 ${className}`}>
+      {legacy ? (
+        <div className="flex items-center justify-between text-xs font-bold">
+          <span className="text-[var(--ink-2)] uppercase tracking-wider">Parhai</span>
+          <span className={hasRead ? "text-[#047857] font-extrabold flex items-center gap-1.5 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20" : "text-[#8A5A00] font-extrabold flex items-center gap-1.5 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20"}>
+            {hasRead ? (
+              <>
+                <CheckCircle2 size={13} className="text-[#047857]" /> Parh liya
+              </>
+            ) : (
+              <>
+                <Lock size={12} className="text-[#8A5A00]" /> Parh rahe ho
+              </>
+            )}
+          </span>
+        </div>
+      ) : (
+        <div className="flex items-baseline justify-between gap-3">
+          {label && (
+            <p className="font-display text-sm font-bold text-emerald-950 dark:text-amber-50">
+              {label}
+            </p>
+          )}
+          <CountUp
+            value={Math.round(pct)}
+            suffix="%"
+            className="ml-auto font-display text-sm font-black tabular-nums text-emerald-700 dark:text-gold-300"
+          />
+        </div>
+      )}
 
       <div
         role="progressbar"
@@ -46,7 +63,7 @@ function ProgressBar({
         className="h-4 w-full overflow-hidden rounded-full bg-emerald-950/10 shadow-inner dark:bg-white/10"
       >
         <motion.div
-          className="relative h-full rounded-full bg-gradient-to-r from-palm-600 via-palm-500 to-gold-400"
+          className="relative h-full rounded-full bg-[var(--green)]"
           initial={{ width: 0 }}
           animate={{ width: `${pct}%` }}
           transition={
@@ -55,7 +72,6 @@ function ProgressBar({
               : { type: "spring", stiffness: 90, damping: 20, mass: 0.9 }
           }
         >
-          {/* Glossy top highlight */}
           <span
             aria-hidden="true"
             className="absolute inset-x-1 top-[3px] h-[5px] rounded-full bg-white/45"
@@ -68,11 +84,30 @@ function ProgressBar({
           type="button"
           onClick={onMarkAsRead}
           disabled={hasRead || updating}
-          whileTap={reduceMotion || hasRead || updating ? undefined : { scale: 0.95 }}
+          whileTap={reduceMotion || hasRead || updating ? undefined : { scale: 0.98 }}
           transition={{ type: "spring", stiffness: 520, damping: 17 }}
-          className="btn-press mt-4 min-h-[48px] w-full rounded-2xl border-b-4 border-b-palm-900/60 bg-gradient-to-br from-palm-500 to-palm-700 px-5 py-2.5 font-display font-bold text-white shadow-palm-glow disabled:cursor-default disabled:from-gold-400 disabled:to-gold-500 disabled:text-palm-950 disabled:opacity-90"
+          className={`w-full py-3.5 px-4 rounded-2xl font-black text-sm transition-all duration-300 flex items-center justify-center gap-2.5 shadow-xl ${
+            hasRead
+              ? 'bg-emerald-500/15 text-[#047857] border border-emerald-500/30 cursor-default'
+              : 'bg-emerald-400 text-slate-950 hover:scale-[1.02] cursor-pointer  border border-emerald-300/40'
+          }`}
         >
-          {hasRead ? "Completed ✓" : updating ? "Saving…" : "Mark as read"}
+          {hasRead ? (
+            <>
+              <CheckCircle2 size={20} className="text-[#047857]" />
+              <span>Marked as Read (Quiz Unlocked)</span>
+            </>
+          ) : updating ? (
+            <>
+              <span className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></span>
+              <span>Marking as Read...</span>
+            </>
+          ) : (
+            <>
+              <BookCheck size={20} className="text-slate-950" />
+              <span>Mark as Read (+50 XP)</span>
+            </>
+          )}
         </motion.button>
       )}
     </div>

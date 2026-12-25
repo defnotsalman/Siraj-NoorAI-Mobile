@@ -1,18 +1,29 @@
 import { useState } from 'react';
 import { LockKeyhole } from 'lucide-react';
-import { hasParentPin, isParentUnlocked, markParentUnlocked, verifyParentPin } from '../services/trustPack';
+import { hasParentPin, isParentUnlocked, markParentUnlocked, setParentPin, verifyParentPin } from '../services/trustPack';
+import NoorMascot from './NoorMascot';
 
-// Gates Parent Dashboard + Settings behind the parent PIN when one is set
-// (Phase 14 trust pack). No PIN set = open, exactly as before.
+// Parent gate is ON by default: with no PIN set, the first visit asks a
+// parent to create one instead of opening Parent/Settings to the child.
 export default function ParentGate({ children }) {
-  const [unlocked, setUnlocked] = useState(() => isParentUnlocked());
+  const [unlocked, setUnlocked] = useState(() => isParentUnlocked() && hasParentPin());
   const [pin, setPin] = useState('');
+  const [confirm, setConfirm] = useState('');
   const [error, setError] = useState('');
+  const creating = !hasParentPin();
 
-  if (!hasParentPin() || unlocked) return children;
+  if (unlocked) return children;
 
   const submit = async (e) => {
     e.preventDefault();
+    if (creating) {
+      if (pin.length !== 4) { setError('PIN 4 number ka rakhein.'); return; }
+      if (pin !== confirm) { setError('Dono PIN aik jaise nahi hain.'); setConfirm(''); return; }
+      await setParentPin(pin);
+      markParentUnlocked();
+      setUnlocked(true);
+      return;
+    }
     if (await verifyParentPin(pin)) {
       markParentUnlocked();
       setUnlocked(true);
@@ -22,32 +33,32 @@ export default function ParentGate({ children }) {
     }
   };
 
+  const inputCls = "w-44 mx-auto block text-center text-3xl font-black tracking-[0.5em] rounded-[1rem] border-2 border-[#C8A86B] bg-[#FFFDF4] text-[#2E2118] py-3 mb-4";
   return (
-    <div className="max-w-md mx-auto px-4 py-16">
-      <form onSubmit={submit} className="card-surface rounded-[2rem] p-8 text-center relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
-        <LockKeyhole size={40} className="mx-auto text-gold-600 dark:text-gold-400 mb-3" />
-        <h1 className="text-2xl font-black text-palm-950 dark:text-white mb-2">Walidain ka PIN</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-300 mb-6">
-          Ye hissa walidain ke liye hai. Apna 4 number ka PIN likhein.
+    <div className="surface-paper-plain min-h-[80vh] px-4 py-12">
+      <form onSubmit={submit} className="surface-paper mx-auto max-w-md rounded-[1.1rem] p-8 text-center">
+        <NoorMascot state="idle" size={72} className="mx-auto mb-2" label="" />
+        <LockKeyhole size={30} className="mx-auto mb-2 text-[#B5442C]" />
+        <h1 className="font-paper text-[28px] font-black text-[#2E2118]">
+          {creating ? 'Walidain ka PIN banayein' : 'Walidain ka PIN'}
+        </h1>
+        <p className="mb-6 mt-1 text-[15px] font-bold text-[#6B5B4A]">
+          {creating
+            ? 'Ye hissa sirf walidain ke liye hai. 4 number ka PIN chunein — Parent safha aur Settings isi se khulein ge.'
+            : 'Ye hissa walidain ke liye hai. Apna 4 number ka PIN likhein.'}
         </p>
-        <input
-          type="password"
-          inputMode="numeric"
-          autoComplete="off"
-          maxLength={4}
-          value={pin}
-          onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
-          className="w-40 mx-auto block text-center text-3xl font-black tracking-[0.5em] rounded-2xl border border-gold-400/50 bg-white/70 dark:bg-white/5 text-palm-950 dark:text-white py-3 mb-4"
-          aria-label="Parent PIN"
-        />
-        {error && <p className="text-sm font-semibold text-rose-600 dark:text-rose-400 mb-4">{error}</p>}
-        <button
-          type="submit"
-          disabled={pin.length !== 4}
-          className="inline-flex items-center justify-center min-h-[48px] px-8 py-2.5 rounded-full bg-gradient-to-r from-palm-600 to-palm-500 text-white font-bold text-sm shadow-palm-glow btn-press disabled:opacity-50"
-        >
-          Kholo
+        <input type="password" inputMode="numeric" autoComplete="off" maxLength={4}
+          value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ''))}
+          className={inputCls} aria-label="Parent PIN" placeholder="PIN" />
+        {creating && (
+          <input type="password" inputMode="numeric" autoComplete="off" maxLength={4}
+            value={confirm} onChange={(e) => setConfirm(e.target.value.replace(/\D/g, ''))}
+            className={inputCls} aria-label="PIN dobara likhein" placeholder="phir PIN" />
+        )}
+        {error && <p className="mb-4 text-[15px] font-extrabold text-[#B5442C]">{error}</p>}
+        <button type="submit" disabled={pin.length !== 4 || (creating && confirm.length !== 4)}
+          className="btn-press big-thumb w-full bg-[#1F6B4A] px-8 py-3 text-white disabled:opacity-50">
+          {creating ? 'PIN laga kar kholo' : 'Kholo'}
         </button>
       </form>
     </div>

@@ -86,85 +86,85 @@ export default function RegisterForm() {
       
       <form onSubmit={handleRegister} className="flex flex-col gap-4">
         <div className="space-y-1.5">
-          <label className="block text-sm font-semibold text-slate-600 dark:text-slate-300">Email address</label>
+          <label className="block text-sm font-semibold text-slate-600 dark:text-slate-300">Walidain ka email</label>
           <div className="relative group/input">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500 group-focus-within/input:text-palm-600 dark:group-focus-within/input:text-gold-400 transition-colors duration-300">
+            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--ink-2)] group-focus-within/input:text-palm-600 dark:group-focus-within/input:text-gold-400 transition-colors duration-300">
               <Mail size={18} />
             </div>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className={`w-full pl-11 pr-4 py-3 bg-white dark:bg-[#101a15] border ${errors.email ? 'border-rose-400' : 'border-palm-900/15 dark:border-white/10'} rounded-2xl focus:outline-none focus:border-palm-500 focus:ring-2 focus:ring-palm-500/25 text-palm-950 dark:text-white transition-all placeholder:text-slate-400 shadow-inner`}
+              className={`w-full pl-11 pr-4 py-3 bg-white dark:bg-[#101a15] border ${errors.email ? 'border-rose-400' : 'border-palm-900/15 dark:border-white/10'} rounded-2xl focus:outline-none focus:border-palm-500 focus:ring-2 focus:ring-palm-500/25 text-palm-950 dark:text-white transition-all placeholder:text-[var(--ink-2)] dark:placeholder:text-[#D8C9A8] shadow-inner`}
               placeholder="parent@example.com"
             />
           </div>
-          {errors.email && <p className="text-rose-400 text-xs mt-1 animate-fade-in-up">{errors.email}</p>}
+          {errors.email && <p className="text-[var(--red)] dark:text-rose-300 text-xs mt-1 animate-fade-in-up">{errors.email}</p>}
         </div>
         
         <div className="space-y-1.5">
           <label className="block text-sm font-semibold text-slate-600 dark:text-slate-300">Password</label>
           <div className="relative group/input">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500 group-focus-within/input:text-palm-600 dark:group-focus-within/input:text-gold-400 transition-colors duration-300">
+            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--ink-2)] group-focus-within/input:text-palm-600 dark:group-focus-within/input:text-gold-400 transition-colors duration-300">
               <Lock size={18} />
             </div>
             <input
               type={showPassword ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className={`w-full pl-11 pr-12 py-3 bg-white dark:bg-[#101a15] border ${errors.password ? 'border-rose-400' : 'border-palm-900/15 dark:border-white/10'} rounded-2xl focus:outline-none focus:border-palm-500 focus:ring-2 focus:ring-palm-500/25 text-palm-950 dark:text-white transition-all placeholder:text-slate-400 shadow-inner`}
-              placeholder="•••••••• (min 6 chars)"
+              className={`w-full pl-11 pr-12 py-3 bg-white dark:bg-[#101a15] border ${errors.password ? 'border-rose-400' : 'border-palm-900/15 dark:border-white/10'} rounded-2xl focus:outline-none focus:border-palm-500 focus:ring-2 focus:ring-palm-500/25 text-palm-950 dark:text-white transition-all placeholder:text-[var(--ink-2)] dark:placeholder:text-[#D8C9A8] shadow-inner`}
+              placeholder="Kam az kam 6 harf"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-palm-600 dark:hover:text-white transition-colors"
+              className="absolute inset-y-0 right-0 pr-4 flex items-center text-[var(--ink-2)] hover:text-palm-600 dark:hover:text-white transition-colors"
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </div>
-          {errors.password && <p className="text-rose-400 text-xs mt-1 animate-fade-in-up">{errors.password}</p>}
+          {errors.password && <p className="text-[var(--red)] dark:text-rose-300 text-xs mt-1 animate-fade-in-up">{errors.password}</p>}
         </div>
         
         <div className="space-y-1.5">
-          <label className="block text-sm font-semibold text-slate-600 dark:text-slate-300">Confirm Password</label>
+          <label className="block text-sm font-semibold text-slate-600 dark:text-slate-300">Password dobara</label>
           <div className="relative group/input">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500 group-focus-within/input:text-palm-600 dark:group-focus-within/input:text-gold-400 transition-colors duration-300">
+            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--ink-2)] group-focus-within/input:text-palm-600 dark:group-focus-within/input:text-gold-400 transition-colors duration-300">
               <Lock size={18} />
             </div>
             <input
               type={showConfirmPassword ? "text" : "password"}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className={`w-full pl-11 pr-12 py-3 bg-white dark:bg-[#101a15] border ${errors.confirmPassword ? 'border-rose-400' : 'border-palm-900/15 dark:border-white/10'} rounded-2xl focus:outline-none focus:border-palm-500 focus:ring-2 focus:ring-palm-500/25 text-palm-950 dark:text-white transition-all placeholder:text-slate-400 shadow-inner`}
-              placeholder="Confirm your password"
+              className={`w-full pl-11 pr-12 py-3 bg-white dark:bg-[#101a15] border ${errors.confirmPassword ? 'border-rose-400' : 'border-palm-900/15 dark:border-white/10'} rounded-2xl focus:outline-none focus:border-palm-500 focus:ring-2 focus:ring-palm-500/25 text-palm-950 dark:text-white transition-all placeholder:text-[var(--ink-2)] dark:placeholder:text-[#D8C9A8] shadow-inner`}
+              placeholder="Password dobara likhein"
             />
             <button
               type="button"
               onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-palm-600 dark:hover:text-white transition-colors"
+              className="absolute inset-y-0 right-0 pr-4 flex items-center text-[var(--ink-2)] hover:text-palm-600 dark:hover:text-white transition-colors"
             >
               {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
           </div>
-          {errors.confirmPassword && <p className="text-rose-400 text-xs mt-1 animate-fade-in-up">{errors.confirmPassword}</p>}
+          {errors.confirmPassword && <p className="text-[var(--red)] dark:text-rose-300 text-xs mt-1 animate-fade-in-up">{errors.confirmPassword}</p>}
         </div>
         
         <button
           type="submit"
           disabled={loading}
-          className="relative overflow-hidden w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-palm-950 py-3.5 rounded-full transition-all font-black text-[15px] shadow-gold-glow disabled:opacity-50 mt-2 flex justify-center items-center gap-2 group/btn btn-press"
+          className="relative overflow-hidden w-full bg-gold-500 hover: hover: text-palm-950 py-3.5 rounded-full transition-all font-black text-[15px]  disabled:opacity-50 mt-2 flex justify-center items-center gap-2 group/btn btn-press"
         >
           {loading ? (
             <Loader2 className="w-5 h-5 animate-spin" />
           ) : (
-            "Create Account"
+            "Account banao"
           )}
         </button>
       </form>
       
-      <p className="mt-6 text-center text-slate-500 dark:text-slate-400 text-sm">
-        Already have an account? <Link to="/login" className="text-palm-700 dark:text-white hover:text-gold-600 dark:hover:text-gold-400 font-bold transition-colors ml-1">Log in</Link>
+      <p className="mt-6 text-center text-[var(--ink-2)] dark:text-[#D8C9A8] text-sm">
+        Account pehle se hai? <Link to="/login" className="text-palm-700 dark:text-white hover:text-[#8A5A00] dark:hover:text-gold-400 font-bold transition-colors ml-1">Login</Link>
       </p>
     </div>
   );

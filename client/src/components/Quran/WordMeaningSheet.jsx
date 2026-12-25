@@ -61,7 +61,7 @@ export default function WordMeaningSheet({ selection, onClose }) {
 
   return (
     <BottomSheet open={Boolean(selection)} onClose={handleClose} title="Word Explorer">
-      <div className="relative max-h-[75dvh] overflow-y-auto bg-gradient-to-b from-[#0a4a30] to-[#053624] border border-amber-400/50 rounded-3xl px-6 pt-5 pb-8">
+      <div className="relative max-h-[75dvh] overflow-y-auto bg-palm-700 from-[#0a4a30] to-[#053624] border border-amber-400/50 rounded-3xl px-6 pt-5 pb-8">
         <button
           onClick={handleClose}
           aria-label="Close"
@@ -95,20 +95,20 @@ export default function WordMeaningSheet({ selection, onClose }) {
                 <button
                   onClick={togglePlay}
                   aria-label={playing ? 'Stop word sound' : 'Listen to this word'}
-                  className="mt-4 inline-flex items-center gap-2 min-h-[52px] px-7 py-3 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-[#053624] font-black text-base shadow-[0_0_20px_rgba(245,158,11,0.35)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+                  className="mt-4 inline-flex items-center gap-2 min-h-[52px] px-7 py-3 rounded-full bg-amber-400 text-[#053624] font-black text-base  hover:scale-105 active:scale-95 transition-transform cursor-pointer"
                 >
                   {playing ? <Square size={20} /> : <Volume2 size={22} />}
                   {playing ? 'Ruko' : 'Sunno'}
                 </button>
               )}
-              <p className="text-slate-500 text-[11px] mt-4">Source: {info.source}</p>
+              <p className="text-slate-300 text-[11px] mt-4">Source: {info.source}</p>
             </>
           ) : (
             <>
               <p className="text-white text-lg font-semibold mb-1">
                 Is lafz ka matlab jald aa raha hai.
               </p>
-              <p className="text-slate-400 text-sm">
+              <p className="text-slate-300 text-sm">
                 We are still adding this word to the Word Bank. Abhi is lafz ko zor se
                 parho — tum bohat acha kar rahe ho.
               </p>

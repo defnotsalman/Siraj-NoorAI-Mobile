@@ -68,7 +68,7 @@ const AdminDashboard = () => {
 
   if (loading) {
     return (
-      <div className="space-y-8 animate-pulse p-4 md:p-8">
+      <div className="space-y-8  p-4 md:p-8">
         <div className="h-10 w-64 bg-[var(--admin-surface)] rounded-lg"></div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[1, 2, 3, 4].map(i => (
@@ -115,8 +115,8 @@ const AdminDashboard = () => {
             <div className="w-14 h-14 bg-[var(--admin-accent-bg)] rounded-2xl flex items-center justify-center text-[var(--admin-accent)] border border-[var(--admin-accent)]/20 group-hover:scale-110 transition-transform duration-300">
               <Users size={28} />
             </div>
-            <div className="flex items-center gap-1.5 text-emerald-600 bg-emerald-500/10 px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-500/20 shadow-sm">
-              <TrendingUp size={14} /> +12.5%
+            <div className="flex items-center gap-1.5 text-[#047857] bg-emerald-500/10 px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-500/20 shadow-sm">
+              <TrendingUp size={14} /> 
             </div>
           </div>
           
@@ -147,7 +147,7 @@ const AdminDashboard = () => {
             <div className="w-14 h-14 bg-[var(--admin-accent-bg)] rounded-2xl flex items-center justify-center text-[var(--admin-accent)] border border-[var(--admin-accent)]/20 group-hover:scale-110 transition-transform duration-300">
               <CheckCircle size={28} />
             </div>
-            <div className="flex items-center gap-1.5 text-emerald-600 bg-emerald-500/10 px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-500/20 shadow-sm">
+            <div className="flex items-center gap-1.5 text-[#047857] bg-emerald-500/10 px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-500/20 shadow-sm">
               <TrendingUp size={14} /> 5%
             </div>
           </div>
@@ -164,7 +164,7 @@ const AdminDashboard = () => {
             <div className="w-14 h-14 bg-[var(--admin-accent-bg)] rounded-2xl flex items-center justify-center text-[var(--admin-accent)] border border-[var(--admin-accent)]/20 group-hover:scale-110 transition-transform duration-300">
               <Volume2 size={28} />
             </div>
-            <div className="flex items-center gap-1.5 text-emerald-600 bg-emerald-500/10 px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-500/20 shadow-sm">
+            <div className="flex items-center gap-1.5 text-[#047857] bg-emerald-500/10 px-3 py-1.5 rounded-full text-xs font-bold border border-emerald-500/20 shadow-sm">
               <TrendingUp size={14} /> 2%
             </div>
           </div>

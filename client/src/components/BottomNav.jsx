@@ -1,74 +1,41 @@
 import { Link, useLocation } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import useAuth from "../hooks/useAuth";
-import { Home, BookOpen, Sparkles, User, LogIn, BookHeart, Bookmark } from 'lucide-react';
+import { feedback } from "../utils/feedback";
+import { Home, BookOpenCheck, BookHeart, BookOpen, MoonStar } from "lucide-react";
+
+// Nav = curriculum (critique P0): Home / Qaida / Quran / Kahaniyan / Namaz.
+// Vocab, Bookmarks and Profile live inside Home/Profile, not as tabs.
+const TABS = [
+  { name: "Home", path: "/", icon: Home },
+  { name: "Qaida", path: "/qaida", icon: BookOpenCheck },
+  { name: "Quran", path: "/quran", icon: BookHeart },
+  { name: "Kahani", path: "/stories", icon: BookOpen },
+  { name: "Namaz", path: "/prayers", icon: MoonStar },
+];
 
 function BottomNav() {
   const location = useLocation();
   const { user } = useAuth();
-  const reduceMotion = useReducedMotion();
-
   if (!user) return null;
-
-  const tabs = [
-    { name: "Home", path: "/", icon: Home },
-    { name: "Stories", path: "/stories", icon: BookOpen },
-    { name: "Quran", path: "/quran", icon: BookHeart },
-    { name: "Vocab", path: "/vocab", icon: Sparkles },
-    { name: "Bookmarks", path: "/bookmarks", icon: Bookmark },
-    { name: user ? "Profile" : "Login", path: user ? "/profile" : "/login", icon: user ? User : LogIn }
-  ];
-
-  const isTabActive = (path) =>
-    path === "/"
-      ? location.pathname === "/"
-      : location.pathname === path || location.pathname.startsWith(`${path}/`);
-
+  const active = (p) => p === "/" ? location.pathname === "/"
+    : location.pathname === p || location.pathname.startsWith(`${p}/`);
   return (
-    <nav aria-label="Main" className="md:hidden fixed bottom-3 left-3 right-3 z-50 pb-[env(safe-area-inset-bottom)]">
-      <div className="glass-panel rounded-[2rem] shadow-lift flex justify-around px-1.5 py-1.5">
-        {tabs.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = isTabActive(tab.path);
+    <nav aria-label="Main" className="md:hidden fixed bottom-0 left-0 right-0 z-50 pb-[env(safe-area-inset-bottom)] bg-[#10332F] border-t-[3px] border-[#F5A623]">
+      <div className="flex justify-around px-1 py-1">
+        {TABS.map(({ name, path, icon: Icon }) => {
+          const on = active(path);
           return (
-            <Link
-              key={tab.path}
-              to={tab.path}
-              aria-current={isActive ? "page" : undefined}
-              className={`relative flex flex-col items-center justify-center min-w-[52px] min-h-[52px] px-2 rounded-full text-[11px] font-bold transition-colors duration-200 active:scale-95 ${
-                isActive
-                  ? "text-white"
-                  : "text-slate-500 dark:text-slate-400 hover:text-palm-700 dark:hover:text-white hover:bg-palm-600/10 dark:hover:bg-white/5"
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  aria-hidden="true"
-                  layoutId={reduceMotion ? undefined : "bottom-nav-pill"}
-                  className="absolute inset-0 rounded-full bg-gradient-to-br from-palm-500 to-palm-700 shadow-palm-glow"
-                  transition={{ type: "spring", stiffness: 480, damping: 34, mass: 0.8 }}
-                />
-              )}
-              <motion.span
-                key={isActive ? "active" : "idle"}
-                className="relative z-10 mb-0.5 flex"
-                initial={reduceMotion ? false : { scale: isActive ? 0.65 : 1, y: isActive ? 3 : 0 }}
-                animate={
-                  reduceMotion
-                    ? { scale: 1, y: 0 }
-                    : { scale: isActive ? [0.65, 1.28, 1] : 1, y: 0 }
-                }
-                transition={{ type: "spring", stiffness: 520, damping: 16, mass: 0.7 }}
-              >
-                <Icon size={23} strokeWidth={isActive ? 2.5 : 2} />
-              </motion.span>
-              <span className="relative z-10">{tab.name}</span>
+            <Link key={path} to={path} onClick={() => feedback.tap()}
+              aria-current={on ? "page" : undefined}
+              className={`flex flex-col items-center justify-center min-w-[60px] min-h-[56px] px-2 rounded-xl text-[13px] font-extrabold ${
+                on ? "bg-[#F5A623] text-[#10332F]" : "text-[#FFF6E0]"}`}>
+              <Icon size={24} strokeWidth={on ? 2.6 : 2} />
+              <span>{name}</span>
             </Link>
-          )
+          );
         })}
       </div>
     </nav>
   );
 }
-
 export default BottomNav;

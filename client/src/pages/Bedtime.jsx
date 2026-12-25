@@ -66,22 +66,22 @@ export default function Bedtime() {
         <div className="text-center mb-8">
           <NoorMascot state="sleeping" size={118} className="mx-auto mb-3" />
           <h1 className="text-3xl font-black mb-2">Sonay se pehle ki kahani</h1>
-          <p className="text-palm-200/80 text-sm">Screen andheri hai, bas kahani suno aur so jao.</p>
+          <p className="text-palm-200 text-sm">Screen andheri hai, bas kahani suno aur so jao.</p>
         </div>
 
         <div className="rounded-[1.5rem] border border-gold-400/30 bg-white/5 p-5 mb-6 text-center">
           <p className="text-xs font-black uppercase tracking-wider text-gold-300 mb-2">Aaj ki Dua — {dua.occasion}</p>
           <p className="text-2xl font-quran leading-[2] mb-2" dir="rtl">{dua.arabic}</p>
-          <p className="text-sm text-palm-200/90">{dua.meaning}</p>
+          <p className="text-sm text-palm-200">{dua.meaning}</p>
         </div>
 
         <div className="flex items-center justify-center gap-2.5 mb-6 flex-wrap">
-          <span className="text-sm font-bold text-palm-200/80">Sleep timer:</span>
+          <span className="text-sm font-bold text-palm-200">Neend ka timer:</span>
           {[0, 10, 20, 30].map((min) => (
             <button key={min} type="button" aria-pressed={timerMin === min}
               onClick={() => { setTimerMin(min); if (playingId !== null) setRemainingSec(min > 0 ? min * 60 : null); }}
               className={`min-h-[44px] px-4 py-2 rounded-full font-bold text-sm btn-press border ${
-                timerMin === min ? 'bg-gold-400 text-palm-950 border-gold-400' : 'border-gold-400/40 text-gold-300'
+                timerMin === min ? 'bg-[var(--gold)] text-[var(--ink)] border-gold-400' : 'border-gold-400/40 text-gold-300'
               }`}>
               {min === 0 ? 'Band' : `${min} minute`}
             </button>
@@ -105,7 +105,7 @@ export default function Bedtime() {
                   </span>
                   <span className="flex-1 min-w-0">
                     <span className="block font-bold text-lg truncate">{story.urduTitle || story.title}</span>
-                    <span className="block text-sm text-palm-200/70">{playingId === story.id ? 'Chal rahi hai…' : 'Sunne ke liye dabao'}</span>
+                    <span className="block text-sm text-palm-200">{playingId === story.id ? 'Chal rahi hai…' : 'Sunne ke liye dabao'}</span>
                   </span>
                 </button>
               </li>

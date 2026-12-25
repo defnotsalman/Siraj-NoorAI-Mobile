@@ -26,14 +26,14 @@ function GoogleLogin() {
 
   return (
     <div className="w-full">
-      {error && <p className="text-rose-400 text-xs mb-2 text-center">{error}</p>}
+      {error && <p className="text-[var(--red)] dark:text-rose-300 text-xs mb-2 text-center">{error}</p>}
       <button
         onClick={handleGoogleLogin}
         disabled={loading}
         className="w-full flex items-center justify-center gap-3 bg-white dark:bg-[#101a15] border border-palm-900/15 dark:border-white/10 text-slate-600 dark:text-slate-300 py-3.5 rounded-full hover:bg-cream-100 dark:hover:bg-white/10 hover:text-palm-800 dark:hover:text-white hover:border-palm-500/40 transition-all font-semibold disabled:opacity-50 group btn-press"
       >
         {loading ? (
-          <Loader2 className="w-5 h-5 animate-spin text-slate-400" />
+          <Loader2 className="w-5 h-5 animate-spin text-[var(--ink-2)] dark:text-[#D8C9A8]" />
         ) : (
           <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg" className="group-hover:scale-110 transition-transform">
             <g transform="matrix(1, 0, 0, 1, 27.009001, -39.238998)">

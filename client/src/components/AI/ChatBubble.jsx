@@ -10,7 +10,7 @@ function ChatBubble({ message, sender }) {
     <div className={`flex gap-3 mb-6 ${isUser ? "justify-end" : "justify-start"} items-end`}>
       
       {!isUser && (
-        <div className="w-8 h-8 md:w-10 md:h-10 rounded-2xl bg-gradient-to-br from-palm-500 to-palm-600 flex items-center justify-center text-white shrink-0 shadow-lg border border-palm-400 mb-1">
+        <div className="w-8 h-8 md:w-10 md:h-10 rounded-2xl bg-[var(--green)] flex items-center justify-center text-white shrink-0 border-2 border-[var(--border)] mb-1">
           <Sparkles size={18} className="md:w-5 md:h-5" />
         </div>
       )}
@@ -24,8 +24,8 @@ function ChatBubble({ message, sender }) {
           ${isUrdu ? 'font-nastaliq text-2xl md:text-3xl leading-[1.8] md:leading-[2]' : 'text-base md:text-lg leading-relaxed'}
           ${
             isUser
-              ? "bg-gradient-to-br from-amber-400 to-amber-500 text-slate-900 rounded-[2rem] rounded-br-sm shadow-[0_10px_25px_rgba(245,158,11,0.2)] font-medium border border-amber-300"
-              : "bg-white/10 text-slate-100 rounded-[2rem] rounded-bl-sm backdrop-blur-xl border border-white/10 shadow-lg"
+              ? "bg-[var(--gold)] text-[var(--night)] rounded-[2rem] rounded-br-sm font-semibold border-2 border-[var(--border)]"
+              : "bg-[var(--card)] text-[var(--ink)] rounded-[2rem] rounded-bl-sm border-2 border-[var(--border)]"
           }
         `}
       >
@@ -33,7 +33,7 @@ function ChatBubble({ message, sender }) {
       </div>
 
       {isUser && (
-        <div className="w-8 h-8 md:w-10 md:h-10 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center text-amber-400 shrink-0 shadow-lg border border-slate-600 mb-1">
+        <div className="w-8 h-8 md:w-10 md:h-10 rounded-2xl bg-[var(--night)] flex items-center justify-center text-[var(--gold)] shrink-0 border-2 border-[var(--border)] mb-1">
           <User size={18} className="md:w-5 md:h-5" />
         </div>
       )}

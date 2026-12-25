@@ -20,14 +20,14 @@ function Hero() {
       />
 
       <div className="relative z-10 fade-in">
-        <h1 className="text-6xl sm:text-7xl md:text-8xl font-black tracking-tight mb-6 text-transparent bg-clip-text bg-gradient-to-b from-palm-800 via-palm-600 to-gold-500 dark:from-amber-100 dark:via-amber-300 dark:to-amber-500">
+        <h1 className="text-6xl sm:text-7xl md:text-8xl font-black tracking-tight mb-6 text-[var(--ink)] dark:text-[#FFC531]">
           SIRAAJ
         </h1>
-        <div className="brand-urdu text-4xl sm:text-5xl text-gold-500 -mt-4 mb-2" dir="rtl" lang="ur">سراج</div>
+        <div className="brand-urdu text-4xl sm:text-5xl text-[#8A5A00] dark:text-[#FFC531] -mt-4 mb-2" dir="rtl" lang="ur">سراج</div>
 
         <p className="mt-6 text-xl md:text-2xl max-w-3xl mx-auto text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
           Kahaniyon, Quran aur duaon ke saath seekhne ka safar.{" "}
-          <span className="text-palm-700 dark:text-amber-200/90 font-semibold">
+          <span className="text-palm-700 dark:text-amber-200 font-semibold">
             Suno, parho, aur Noor se sawal poochho.
           </span>
         </p>
@@ -35,7 +35,7 @@ function Hero() {
         <div className="mt-10">
           <Link
             to="/stories"
-            className="inline-flex items-center gap-3 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 text-xl font-black px-10 py-5 rounded-full transition-colors duration-300 shadow-[0_10px_30px_-10px_rgba(245,158,11,0.6)]"
+            className="inline-flex items-center gap-3 bg-amber-400 hover: hover: text-slate-950 text-xl font-black px-10 py-5 rounded-full transition-colors duration-300 shadow-[0_10px_30px_-10px_rgba(245,158,11,0.6)]"
           >
             <Sparkles className="w-6 h-6" />
             <span>Kahaniyan Shuru Karo</span>

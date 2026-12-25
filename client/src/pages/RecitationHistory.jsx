@@ -22,7 +22,7 @@ function StatBars({ items, labelKey, barClass }) {
               style={{ width: `${Math.max(8, (item.count / max) * 100)}%` }}
             />
           </div>
-          <span className="text-xs font-bold text-slate-400 w-8 text-right">{item.count}×</span>
+          <span className="text-xs font-bold text-slate-300 w-8 text-right">{item.count}×</span>
         </div>
       ))}
     </div>
@@ -64,28 +64,27 @@ export default function RecitationHistory() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
+    <div className="surface-night min-h-screen px-4 py-6"><div className="mx-auto max-w-4xl">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-white mb-2 flex items-center gap-3">
           <NoorMascot state="listening" size={60} className="shrink-0" />
           <History className="text-amber-500" />
-          Recitation History
+          Meri tilawat
         </h1>
-        <p className="text-slate-400">Every practice attempt is saved here — see your scores and the sounds to work on next.</p>
+        <p className="text-slate-300">Jo parha, woh yahan hai. Pehle woh lafz dekho jo phir parhna hai.</p>
       </div>
 
       {attempts.length === 0 ? (
         <div className="bg-[#141824] rounded-2xl p-8 border border-white/5 text-center">
           <NoorMascot state="idle" size={112} className="mx-auto mb-4" />
-          <h2 className="text-white font-semibold mb-2">No practice attempts yet</h2>
-          <p className="text-slate-400 text-sm mb-6">
-            Open a Surah, press the microphone in Practice Recitation, and your graded attempts will appear here.
-          </p>
+          <h2 className="text-white font-semibold mb-2">Abhi tilawat shuru nahi hui</h2>
+          <p className="text-slate-300 text-sm mb-6">
+            Ek surah kholo, pehle suno, phir mic daba kar parho.</p>
           <Link
             to="/quran"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-black text-xs hover:scale-105 transition-transform"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-400 text-slate-900 font-black text-xs hover:scale-105 transition-transform"
           >
-            <BookOpen size={16} /> Go to Quran Practice
+            <BookOpen size={16} /> Quran kholo
           </Link>
         </div>
       ) : (
@@ -97,20 +96,20 @@ export default function RecitationHistory() {
                 <Target className="text-rose-400" size={18} />
                 My Weak Spots
               </h2>
-              <p className="text-xs text-slate-500 mb-5">
+              <p className="text-xs text-slate-300 mb-5">
                 Based on {stats.totalMistakes} saved mistake{stats.totalMistakes === 1 ? '' : 's'} — practice these to level up!
               </p>
 
               {stats.byIssue.length > 0 && (
                 <div className="mb-6">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Most common issues</h3>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">Most common issues</h3>
                   <StatBars items={stats.byIssue} labelKey="issue" barClass="bg-rose-500/80" />
                 </div>
               )}
 
               {stats.byLetter.length > 0 && (
                 <div>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Letters to practice</h3>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-3">Letters to practice</h3>
                   <StatBars items={stats.byLetter} labelKey="letter" barClass="bg-amber-500/80" />
                 </div>
               )}
@@ -119,7 +118,7 @@ export default function RecitationHistory() {
 
           {/* Attempts list */}
           <div className="bg-[#141824] rounded-2xl p-6 border border-white/5">
-            <h2 className="text-white font-semibold mb-4">Past Attempts</h2>
+            <h2 className="text-white font-semibold mb-4">Pichli koshishein</h2>
             <Stagger className="divide-y divide-white/5">
               {attempts.map((a) => (
                 <div key={a.id} className="py-3.5 flex items-center justify-between gap-4">
@@ -127,7 +126,7 @@ export default function RecitationHistory() {
                     <p className="text-white font-medium text-sm">
                       Surah {a.surah_number} · Ayah {a.ayah_number}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-300">
                       {new Date(a.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
                       {' · '}
                       {new Date(a.created_at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}
@@ -151,6 +150,7 @@ export default function RecitationHistory() {
           </div>
         </div>
       )}
+     </div>
     </div>
   );
 }

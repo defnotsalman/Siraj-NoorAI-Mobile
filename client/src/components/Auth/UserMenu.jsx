@@ -38,35 +38,35 @@ export default function UserMenu() {
     <div className="relative" ref={menuRef}>
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-3 px-2 py-1.5 rounded-full transition-all duration-300 border-2 ${isOpen ? 'bg-white/10 border-amber-400/50 shadow-[0_0_15px_rgba(251,191,36,0.2)]' : 'bg-transparent border-transparent hover:bg-white/5'}`}
+        className={`flex items-center gap-3 px-2 py-1.5 rounded-full transition-all duration-300 border-2 ${isOpen ? 'bg-white/10 border-amber-400/50 ' : 'bg-transparent border-transparent hover:bg-white/5'}`}
       >
-        <div className={`w-9 h-9 bg-slate-800 rounded-full flex items-center justify-center text-xl shadow-inner border-2 ${frameClassName}`}>
-          {profile?.avatar || "👤"}
+        <div className={`w-9 h-9 bg-[#16403A] rounded-full flex items-center justify-center text-xl font-bold text-[var(--cream)] shadow-inner border-2 ${frameClassName}`}>
+          {(profile?.displayName || "S").slice(0,1).toUpperCase()}
         </div>
         <div className="flex items-center gap-2">
           <div className="flex flex-col text-left hidden sm:block">
             <span className="text-slate-200 font-bold text-xs uppercase tracking-wide leading-tight">{profile?.displayName || 'Hero'}</span>
             <span className="text-[10px] font-black text-amber-400 flex items-center gap-0.5">
-              ⭐ {totalXp} XP
+               {totalXp} XP
             </span>
           </div>
-          <ChevronDown size={16} className={`text-slate-400 transition-transform duration-300 hidden sm:block ${isOpen ? 'rotate-180 text-amber-400' : ''}`} />
+          <ChevronDown size={16} className={`text-slate-300 transition-transform duration-300 hidden sm:block ${isOpen ? 'rotate-180 text-amber-400' : ''}`} />
         </div>
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-3 w-60 bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] py-2 z-50 border border-white/10 animate-in fade-in slide-in-from-top-2 duration-200 overflow-hidden">
+        <div className="absolute right-0 mt-3 w-60 bg-slate-900/95  rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] py-2 z-50 border border-white/10 animate-in fade-in slide-in- duration-200 overflow-hidden">
           <div className="px-4 py-3 border-b border-white/5 mb-2 bg-white/5">
             {profile?.equippedTitle && (
               <span className="text-[10px] font-bold text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-full inline-block mb-1 border border-amber-400/20">
                 {profile.equippedTitle}
               </span>
             )}
-            <p className="text-xs text-slate-400 uppercase tracking-widest font-bold">Signed in as</p>
+            <p className="text-xs text-slate-300 uppercase tracking-widest font-bold">Signed in as</p>
             <p className="text-sm text-white font-bold truncate">{profile?.displayName || 'Hero'}</p>
             <div className="mt-1 flex items-center justify-between text-xs font-bold text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-xl border border-amber-400/20">
               <span>Balance:</span>
-              <span>⭐ {totalXp} XP</span>
+              <span> {totalXp} XP</span>
             </div>
           </div>
           

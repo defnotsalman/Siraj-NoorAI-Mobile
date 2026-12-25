@@ -67,11 +67,11 @@ function Flashcard({ item, isFavorite, onToggleFavorite }) {
         }`}
       >
         {/* ================= FRONT OF CARD ================= */}
-        <div className="absolute inset-0 w-full h-full rounded-[2.5rem] p-6 bg-[#131722]/90 backdrop-blur-xl border border-white/10 shadow-2xl flex flex-col justify-between [backface-visibility:hidden] overflow-hidden group-hover:border-amber-400/40 transition-colors">
+        <div className="absolute inset-0 w-full h-full rounded-[2.5rem] p-6 bg-[#131722]/90  border border-white/10 shadow-2xl flex flex-col justify-between [backface-visibility:hidden] overflow-hidden group-hover:border-amber-400/40 transition-colors">
           
           {/* Card Ambient Background Glow */}
           <div 
-            className={`absolute top-0 right-0 w-44 h-44 rounded-full blur-3xl opacity-30 bg-gradient-to-br ${item.color} pointer-events-none`}
+            className={`absolute top-0 right-0 w-44 h-44 rounded-full  opacity-30 bg-palm-700 ${item.color} pointer-events-none`}
           />
 
           {/* Top Bar */}
@@ -87,8 +87,8 @@ function Flashcard({ item, isFavorite, onToggleFavorite }) {
               }}
               className={`p-2 rounded-full border transition-all ${
                 isFavorite 
-                  ? 'bg-amber-500/20 border-amber-400 text-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.4)]' 
-                  : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'
+                  ? 'bg-amber-500/20 border-amber-400 text-amber-400 ' 
+                  : 'bg-white/5 border-white/10 text-slate-300 hover:text-white'
               }`}
             >
               <Bookmark size={16} fill={isFavorite ? "currentColor" : "none"} />
@@ -101,7 +101,7 @@ function Flashcard({ item, isFavorite, onToggleFavorite }) {
               {item.iconVisual || item.icon}
             </div>
 
-            <h3 className="text-4xl md:text-5xl font-black text-amber-300 font-urdu tracking-wide drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+            <h3 className="text-4xl md:text-5xl font-black text-amber-300 font-urdu tracking-wide ">
               {item.arabic}
             </h3>
 
@@ -116,15 +116,15 @@ function Flashcard({ item, isFavorite, onToggleFavorite }) {
               onClick={speakArabic}
               className={`flex items-center gap-2 px-4 py-2 rounded-full font-bold text-xs transition-all ${
                 isPlayingAudio 
-                  ? 'bg-amber-500 text-slate-900 shadow-[0_0_15px_rgba(245,158,11,0.6)] animate-pulse' 
+                  ? 'bg-amber-500 text-slate-900  ' 
                   : 'bg-white/10 hover:bg-white/20 text-white border border-white/10'
               }`}
             >
-              <Volume2 size={16} className={isPlayingAudio ? 'animate-bounce' : ''} />
+              <Volume2 size={16} className={isPlayingAudio ? '' : ''} />
               <span>{isPlayingAudio ? 'Speaking...' : 'Pronounce'}</span>
             </button>
 
-            <div className="flex items-center gap-1.5 text-xs text-slate-400 font-medium group-hover:text-amber-300 transition-colors">
+            <div className="flex items-center gap-1.5 text-xs text-slate-300 font-medium group-hover:text-amber-300 transition-colors">
               <span>Flip</span>
               <RotateCw size={14} className="group-hover:rotate-180 transition-transform duration-500" />
             </div>
@@ -132,10 +132,10 @@ function Flashcard({ item, isFavorite, onToggleFavorite }) {
         </div>
 
         {/* ================= BACK OF CARD ================= */}
-        <div className="absolute inset-0 w-full h-full rounded-[2.5rem] p-6 bg-[#1a2030]/95 backdrop-blur-2xl border border-amber-400/30 shadow-2xl flex flex-col justify-between [transform:rotateY(180deg)] [backface-visibility:hidden] overflow-hidden">
+        <div className="absolute inset-0 w-full h-full rounded-[2.5rem] p-6 bg-[#1a2030]/95  border border-amber-400/30 shadow-2xl flex flex-col justify-between [transform:rotateY(180deg)] [backface-visibility:hidden] overflow-hidden">
           
           {/* Ambient Inner Glow */}
-          <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-amber-500/5 pointer-events-none" />
 
           {/* Top Bar Back */}
           <div className="flex items-center justify-between z-10 border-b border-white/10 pb-3">
@@ -150,7 +150,7 @@ function Flashcard({ item, isFavorite, onToggleFavorite }) {
           <div className="flex flex-col justify-center gap-4 my-auto z-10 text-center">
             
             <div className="bg-white/5 rounded-2xl p-3 border border-white/5">
-              <p className="text-xs uppercase tracking-widest text-slate-400 font-bold mb-1">Meaning</p>
+              <p className="text-xs uppercase tracking-widest text-slate-300 font-bold mb-1">Meaning</p>
               <h4 className="text-2xl font-black text-white">{item.englishMeaning}</h4>
               <p className="text-amber-300 font-urdu text-lg font-bold mt-0.5">{item.urduMeaning}</p>
             </div>
@@ -165,7 +165,7 @@ function Flashcard({ item, isFavorite, onToggleFavorite }) {
               <p className="text-xs text-slate-300 italic">
                 "{item.ayahTranslation}"
               </p>
-              <span className="inline-block text-[10px] text-amber-400/80 font-mono mt-2 bg-black/30 px-2.5 py-0.5 rounded-full">
+              <span className="inline-block text-[10px] text-amber-400 font-mono mt-2 bg-black/30 px-2.5 py-0.5 rounded-full">
                 {item.reference}
               </span>
             </div>

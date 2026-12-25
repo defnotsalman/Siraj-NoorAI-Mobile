@@ -77,7 +77,7 @@ const AdminStoryDetail = () => {
         <button 
           onClick={handleDelete}
           disabled={processing}
-          className="flex items-center gap-2 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-transparent hover:border-rose-200 dark:hover:border-rose-500/30 px-4 py-2 rounded-xl font-medium transition-colors"
+          className="flex items-center gap-2 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 text-[#BE123C] dark:text-rose-400 border border-transparent hover:border-rose-200 dark:hover:border-rose-500/30 px-4 py-2 rounded-xl font-medium transition-colors"
         >
           <Trash2 size={20} />
           Delete Story
@@ -108,28 +108,28 @@ const AdminStoryDetail = () => {
           <div className="space-y-4">
             <div className="flex items-center justify-between p-4 bg-[var(--admin-surface-hover)] rounded-xl border border-[var(--admin-border)]">
               <div className="flex items-center gap-3">
-                <CheckCircle className="text-emerald-600 dark:text-emerald-400" size={24} />
+                <CheckCircle className="text-[#047857] dark:text-emerald-400" size={24} />
                 <span className="font-medium text-[var(--admin-text-primary)]">Story Index & Embeddings</span>
               </div>
-              <span className="text-xs font-bold bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20 px-2.5 py-1 rounded-full shadow-sm">Generated</span>
+              <span className="text-xs font-bold bg-emerald-50 dark:bg-emerald-500/10 text-[#047857] dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20 px-2.5 py-1 rounded-full shadow-sm">Generated</span>
             </div>
             
             <div className="flex items-center justify-between p-4 bg-[var(--admin-surface-hover)] rounded-xl border border-[var(--admin-border)]">
               <div className="flex items-center gap-3">
-                {story.hasQuiz ? <CheckCircle className="text-emerald-600 dark:text-emerald-400" size={24} /> : <XCircle className="text-rose-600 dark:text-rose-400" size={24} />}
+                {story.hasQuiz ? <CheckCircle className="text-[#047857] dark:text-emerald-400" size={24} /> : <XCircle className="text-[#BE123C] dark:text-rose-400" size={24} />}
                 <span className="font-medium text-[var(--admin-text-primary)]">Quiz Content</span>
               </div>
-              <span className={`text-xs font-bold px-2.5 py-1 rounded-full border shadow-sm ${story.hasQuiz ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20' : 'bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-500/20'}`}>
+              <span className={`text-xs font-bold px-2.5 py-1 rounded-full border shadow-sm ${story.hasQuiz ? 'bg-emerald-50 dark:bg-emerald-500/10 text-[#047857] dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20' : 'bg-rose-50 dark:bg-rose-500/10 text-[#BE123C] dark:text-rose-400 border-rose-200 dark:border-rose-500/20'}`}>
                 {story.hasQuiz ? 'Generated' : 'Missing'}
               </span>
             </div>
 
             <div className="flex items-center justify-between p-4 bg-[var(--admin-surface-hover)] rounded-xl border border-[var(--admin-border)]">
               <div className="flex items-center gap-3">
-                {story.hasAudio ? <CheckCircle className="text-emerald-600 dark:text-emerald-400" size={24} /> : <XCircle className="text-rose-600 dark:text-rose-400" size={24} />}
+                {story.hasAudio ? <CheckCircle className="text-[#047857] dark:text-emerald-400" size={24} /> : <XCircle className="text-[#BE123C] dark:text-rose-400" size={24} />}
                 <span className="font-medium text-[var(--admin-text-primary)]">Audio Narration</span>
               </div>
-              <span className={`text-xs font-bold px-2.5 py-1 rounded-full border shadow-sm ${story.hasAudio ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20' : 'bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-500/20'}`}>
+              <span className={`text-xs font-bold px-2.5 py-1 rounded-full border shadow-sm ${story.hasAudio ? 'bg-emerald-50 dark:bg-emerald-500/10 text-[#047857] dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20' : 'bg-rose-50 dark:bg-rose-500/10 text-[#BE123C] dark:text-rose-400 border-rose-200 dark:border-rose-500/20'}`}>
                 {story.hasAudio ? 'Generated' : 'Missing'}
               </span>
             </div>
